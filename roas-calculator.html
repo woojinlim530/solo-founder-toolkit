@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Shopify, Amazon & Etsy Profit Margin & Break-Even ROAS Calculator</title>
+  <meta name="description" content="Calculate your exact net profit, profit margin %, and break-even ROAS across Shopify, Amazon, Etsy, and eBay in 1 second. Free browser tool, zero login." />
+  <style>
+    :root { --bg:#0F172A; --panel:#1E293B; --ink:#F8FAFC; --muted:#94A3B8; --green:#10B981; --yellow:#FACC15; --border:rgba(255,255,255,0.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .wrap { max-width:1060px; margin:0 auto; padding:26px 20px 70px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:28px; }
+    .brand { font-weight:800; font-size:1.15rem; }
+    .btn { background:var(--green); color:#052E16; padding:10px 18px; border-radius:10px; font-weight:800; text-decoration:none; font-size:0.88rem; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:24px; }
+    .card h2 { font-size:1.1rem; margin-bottom:16px; }
+    .presets { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+    .pbtn { background:#0F172A; border:1px solid var(--border); color:#CBD5E1; padding:7px 13px; border-radius:999px; font-size:0.82rem; font-weight:700; cursor:pointer; }
+    .pbtn.active { background:#064E3B; border-color:var(--green); color:#6EE7B7; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .field { margin-bottom:13px; }
+    .field label { display:block; font-size:0.82rem; font-weight:700; color:#CBD5E1; margin-bottom:5px; }
+    .field input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #334155; background:#0F172A; color:#fff; font-size:0.95rem; }
+    .kpi-main { background:linear-gradient(135deg,#064E3B,#0B1120); border:1px solid rgba(16,185,129,.4); border-radius:16px; padding:22px; margin-bottom:14px; }
+    .kpi-main .big { font-size:2.3rem; font-weight:900; color:#34D399; }
+    .mini-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px; }
+    .mini { background:#0F172A; border:1px solid var(--border); border-radius:12px; padding:13px; }
+    .mini small { display:block; font-size:0.76rem; color:var(--muted); }
+    .mini strong { font-size:1.12rem; }
+    table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+    th, td { padding:10px 8px; border-bottom:1px solid var(--border); text-align:right; }
+    th:first-child, td:first-child { text-align:left; }
+    th { color:var(--muted); font-size:0.78rem; }
+    .upsell { margin-top:28px; background:linear-gradient(135deg,#312E81,#0F172A); border:1px solid rgba(250,204,21,.4); border-radius:18px; padding:26px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    @media (max-width:820px){ .grid, .mini-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div style="background:linear-gradient(90deg,#EA580C,#4F46E5);color:#fff;text-align:center;padding:9px 14px;font-size:0.86rem;font-weight:700;">
+    🚀 Product Hunt Launch Special: Use code <span style="background:rgba(0,0,0,.28);padding:2px 7px;border-radius:5px;font-family:monospace;letter-spacing:0.5px;">PH20</span> for 20% OFF EcomProfit OS ($9.60) or All-Access Bundle ($19.20) →
+    <a href="https://sellerprohq.gumroad.com/l/ecomprofit-os-2026/PH20" target="_blank" rel="noopener" style="color:#FEF08A;text-decoration:underline;margin-left:6px;">Claim 20% Off</a>
+  </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">📈 EcomProfit Free ROAS Calculator</div>
+      <a class="btn" href="https://sellerprohq.gumroad.com/l/ecomprofit-os-2026" target="_blank" rel="noopener">Get Full Excel/Sheets OS ($12) →</a>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Product &amp; Channel Inputs</h2>
+        <div class="presets">
+          <button class="pbtn active" onclick="setFee(2.9,this)">Shopify 2.9%</button>
+          <button class="pbtn" onclick="setFee(15.0,this)">Amazon 15.0%</button>
+          <button class="pbtn" onclick="setFee(9.5,this)">Etsy 9.5%</button>
+          <button class="pbtn" onclick="setFee(13.2,this)">eBay 13.2%</button>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Selling Price ($)</label><input id="price" type="number" value="48" step="0.5" /></div>
+          <div class="field"><label>Product COGS ($)</label><input id="cogs" type="number" value="14" step="0.5" /></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Marketplace Fee (%)</label><input id="fee" type="number" value="2.9" step="0.1" /></div>
+          <div class="field"><label>Shipping + Packaging ($)</label><input id="ship" type="number" value="5.5" step="0.5" /></div>
+        </div>
+        <div class="field"><label>Ad Spend / CPA per Order ($)</label><input id="ads" type="number" value="8" step="0.5" /></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Net Profit &amp; Break-Even ROAS</h2>
+        <div class="kpi-main">
+          <small style="color:#A7F3D0;">Net Profit Per Order (After Fees, COGS, Ship &amp; Ads)</small>
+          <div id="net" class="big">$19.11</div>
+          <div id="sub" style="color:#E2E8F0; font-size:0.9rem;">Net Margin 39.8% • Break-Even ROAS 1.77x (177%)</div>
+        </div>
+        <div class="mini-grid">
+          <div class="mini"><small>Channel Fee</small><strong id="feeOut">$1.39</strong></div>
+          <div class="mini"><small>Break-Even CPA</small><strong id="beCpa" style="color:#FACC15;">$27.11</strong></div>
+          <div class="mini"><small>Break-Even ROAS</small><strong id="beRoas" style="color:#38BDF8;">1.77x</strong></div>
+        </div>
+        <table>
+          <thead><tr><th>Channel</th><th>Fee</th><th>Net Profit</th><th>BE ROAS</th></tr></thead>
+          <tbody id="cmp"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="upsell">
+      <div>
+        <div style="color:#FACC15; font-size:0.8rem; font-weight:800; margin-bottom:4px;">USE CODE PH20 FOR 20% OFF</div>
+        <h3 style="font-size:1.15rem; margin-bottom:4px;">Track Every SKU, Marketplace Fee &amp; Low-Stock Alert Automatically</h3>
+        <p style="color:#CBD5E1; font-size:0.88rem;">Grab <strong>EcomProfit OS 2026 ($12)</strong> or save 33% with the <strong>All-Access Indie Founder Bundle ($24)</strong> (includes SoloBiz OS + EcomProfit OS + PromptVault Pro).</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn" href="https://sellerprohq.gumroad.com/l/ecomprofit-os-2026" target="_blank" rel="noopener">EcomProfit OS ($12) →</a>
+        <a class="btn" style="background:#FACC15; color:#0F172A;" href="https://sellerprohq.gumroad.com/l/indie-founder-bundle" target="_blank" rel="noopener">All-Access 3-in-1 ($24) →</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    function setFee(v, btn) {
+      document.getElementById('fee').value = v;
+      document.querySelectorAll('.pbtn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      calc();
+    }
+    function runOne(p, c, f, s, a) {
+      const feeW = p * (f / 100);
+      const preAd = p - c - feeW - s;
+      const net = preAd - a;
+      const m = p > 0 ? (net / p) * 100 : 0;
+      const be = preAd > 0 ? (p / preAd) : 0;
+      return { feeW, preAd, net, m, be };
+    }
+    function calc() {
+      const p = +document.getElementById('price').value || 0;
+      const c = +document.getElementById('cogs').value || 0;
+      const f = +document.getElementById('fee').value || 0;
+      const s = +document.getElementById('ship').value || 0;
+      const a = +document.getElementById('ads').value || 0;
+      const r = runOne(p, c, f, s, a);
+      document.getElementById('net').textContent = `$${r.net.toFixed(2)}`;
+      document.getElementById('net').style.color = r.net < 0 ? '#FCA5A5' : '#34D399';
+      document.getElementById('sub').textContent = `Net Margin ${r.m.toFixed(1)}% • Break-Even ROAS ${r.be > 0 ? r.be.toFixed(2)+'x ('+Math.round(r.be*100)+'%)' : 'N/A'}`;
+      document.getElementById('feeOut').textContent = `$${r.feeW.toFixed(2)}`;
+      document.getElementById('beCpa').textContent = `$${Math.max(0, r.preAd).toFixed(2)}`;
+      document.getElementById('beRoas').textContent = r.be > 0 ? `${r.be.toFixed(2)}x` : 'N/A';
+      document.getElementById('cmp').innerHTML = [
+        ['Shopify (2.9%)', 2.9], ['Amazon (15%)', 15], ['Etsy (9.5%)', 9.5], ['eBay (13.2%)', 13.2]
+      ].map(([n, rate]) => {
+        const x = runOne(p, c, rate, s, a);
+        return `<tr><td><strong>${n}</strong></td><td>$${x.feeW.toFixed(2)}</td><td style="color:${x.net<0?'#FCA5A5':'#34D399'};font-weight:700;">$${x.net.toFixed(2)}</td><td>${x.be>0?x.be.toFixed(2)+'x':'N/A'}</td></tr>`;
+      }).join('');
+    }
+    ['price','cogs','fee','ship','ads'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+    calc();
+  </script>
+</body>
+</html>
