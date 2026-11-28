@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/solo-founder-toolkit/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free AWS VPC &amp; Kubernetes CIDR Subnet Calculator + Terraform Generator | sellerpro</title>
+  <meta name="description" content="Calculate IPv4 CIDR ranges, usable host counts, netmasks, and auto-split AWS VPCs into 3-AZ public/private subnets with ready-to-copy Terraform HCL. 100% browser-local." />
+  <style>
+    :root { --bg:#0B1120; --panel:#131C31; --ink:#F8FAFC; --muted:#94A3B8; --accent:#6366F1; --green:#10B981; --border:rgba(255,255,255,0.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .top-bar { background:linear-gradient(90deg,#EA580C,#4F46E5); color:#fff; text-align:center; padding:9px 14px; font-size:0.86rem; font-weight:700; }
+    .top-bar a { color:#FEF08A; text-decoration:underline; margin-left:6px; }
+    .wrap { max-width:1120px; margin:0 auto; padding:26px 20px 70px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+    .brand { font-weight:800; font-size:1.15rem; }
+    .cta { background:var(--green); color:#052E16; padding:10px 18px; border-radius:10px; font-weight:800; text-decoration:none; font-size:0.88rem; }
+    .hero { background:var(--panel); border:1px solid rgba(99,102,241,0.45); border-radius:18px; padding:22px; margin-bottom:20px; }
+    .input-row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:center; margin-bottom:14px; }
+    .cidr-in { font-family:ui-monospace,Consolas,monospace; font-size:1.6rem; font-weight:800; padding:11px 16px; border-radius:12px; border:2px solid #4F46E5; background:#060A14; color:#34D399; width:290px; text-align:center; }
+    .sel { font-size:0.92rem; padding:12px 14px; border-radius:10px; border:1px solid var(--border); background:#060A14; color:#F8FAFC; font-weight:700; }
+    .presets { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+    .pbtn { background:#0B1120; border:1px solid var(--border); color:#CBD5E1; padding:6px 12px; border-radius:999px; font-size:0.8rem; font-weight:700; cursor:pointer; }
+    .pbtn:hover { border-color:#818CF8; color:#fff; }
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px; }
+    .kpi { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px 16px; }
+    .kpi small { display:block; color:var(--muted); font-size:0.76rem; font-weight:700; text-transform:uppercase; }
+    .kpi strong { font-family:ui-monospace,monospace; font-size:1.05rem; color:#38BDF8; }
+    .grid { display:grid; grid-template-columns:1.1fr 1fr; gap:20px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:20px; }
+    table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+    th, td { padding:9px 8px; border-bottom:1px solid var(--border); text-align:left; font-family:ui-monospace,monospace; }
+    th { color:var(--muted); font-family:inherit; font-size:0.75rem; text-transform:uppercase; }
+    pre { background:#060A14; border:1px solid rgba(99,102,241,0.35); border-radius:12px; padding:14px; font-size:0.78rem; color:#CBD5E1; overflow-x:auto; max-height:360px; overflow-y:auto; margin-bottom:12px; }
+    .btn { background:var(--accent); color:#fff; border:none; padding:10px 16px; border-radius:10px; font-weight:800; cursor:pointer; width:100%; }
+    .upsell { margin-top:24px; background:linear-gradient(135deg,#312E81,#0F172A); border:1px solid rgba(52,211,153,.45); border-radius:18px; padding:24px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .links { margin-top:28px; text-align:center; color:var(--muted); font-size:0.86rem; line-height:1.9; }
+    .links a { color:#38BDF8; text-decoration:none; margin:0 8px; }
+    @media (max-width:880px){ .grid, .kpis { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    🚀 Product Hunt Launch Special: Use code <span style="background:rgba(0,0,0,.28);padding:2px 7px;border-radius:5px;font-family:monospace;">PH20</span> for 20% OFF our SaaS Deploy &amp; SRE Pack ($15.20) →
+    <a href="https://ko-fi.com/s/3f157dbcfe" target="_blank" rel="noopener">Ko-fi (Direct Stripe)</a> ·
+    <a href="https://sellerprohq.gumroad.com/l/sre-deploy-pack/PH20" target="_blank" rel="noopener">Gumroad</a>
+  </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">🌐 AWS VPC &amp; K8s CIDR Subnet Calculator + Terraform HCL</div>
+      <a class="cta" href="https://ko-fi.com/s/3f157dbcfe" target="_blank" rel="noopener">Full SRE Pack ($15.20 with PH20) →</a>
+    </header>
+
+    <div class="hero">
+      <div class="input-row">
+        <input id="cidr" class="cidr-in" value="10.0.0.0/16" oninput="calc()" />
+        <select id="azCount" class="sel" onchange="calc()">
+          <option value="3" selected>3 AZs (3 Public + 3 Private)</option>
+          <option value="2">2 AZs (2 Public + 2 Private)</option>
+        </select>
+        <select id="region" class="sel" onchange="calc()">
+          <option value="us-west-2">us-west-2</option>
+          <option value="us-east-1">us-east-1</option>
+          <option value="eu-west-1">eu-west-1</option>
+          <option value="ap-northeast-2">ap-northeast-2</option>
+        </select>
+      </div>
+      <div class="presets">
+        <button class="pbtn" onclick="setCidr('10.0.0.0/16')">AWS Prod VPC (10.0.0.0/16)</button>
+        <button class="pbtn" onclick="setCidr('10.20.0.0/16')">Staging VPC (10.20.0.0/16)</button>
+        <button class="pbtn" onclick="setCidr('172.16.0.0/20')">Compact EKS VPC (172.16.0.0/20)</button>
+        <button class="pbtn" onclick="setCidr('192.168.0.0/22')">Dev Subnet Block (/22)</button>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><small>Network / First Usable</small><strong id="kNet">-</strong></div>
+      <div class="kpi"><small>Broadcast / Last Usable</small><strong id="kBcast">-</strong></div>
+      <div class="kpi"><small>Subnet Mask</small><strong id="kMask">-</strong></div>
+      <div class="kpi"><small>Total / AWS Usable IPs</small><strong id="kHosts">-</strong></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2 style="font-size:1.05rem; margin-bottom:10px;">Auto-Split Public &amp; Private Subnets (AWS Reserves 5 IPs/Subnet)</h2>
+        <table>
+          <thead><tr><th>Tier &amp; AZ</th><th>CIDR</th><th>Range</th><th>AWS Usable</th></tr></thead>
+          <tbody id="subBody"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2 style="font-size:1.05rem; margin-bottom:10px;">Generated Terraform AWS VPC &amp; Subnets HCL</h2>
+        <pre id="tfOut"></pre>
+        <button class="btn" id="copyBtn" onclick="copyTf()">📋 Copy Terraform HCL</button>
+      </div>
+    </div>
+
+    <div class="upsell">
+      <div>
+        <div style="color:#34D399; font-size:0.8rem; font-weight:800; margin-bottom:4px;">SHIP COMPLETE AWS VPC + EKS + HELM + CI/CD IN 15 MINUTES</div>
+        <h3 style="font-size:1.15rem; margin-bottom:4px;">SaaS Deploy &amp; SRE Starter Pack 2026 ($15.20 with PH20)</h3>
+        <p style="color:#CBD5E1; font-size:0.9rem; max-width:580px;">Includes modular Terraform AWS VPC/EKS + IRSA, hardened multi-stage Dockerfiles, Helm charts, encrypted Postgres backups, Prometheus SLO alerts &amp; Trivy CI/CD.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="cta" href="https://ko-fi.com/s/3f157dbcfe" target="_blank" rel="noopener">Ko-fi Direct Stripe (PH20) →</a>
+        <a class="cta" style="background:#6366F1;color:#fff;" href="https://sellerprohq.gumroad.com/l/sre-deploy-pack/PH20" target="_blank" rel="noopener">Gumroad (PH20) →</a>
+      </div>
+    </div>
+
+    <div class="links">
+      More Free 100% Local sellerpro Tools:
+      <a href="/solo-founder-toolkit/jwt/">Local JWT Security Auditor</a> ·
+      <a href="/solo-founder-toolkit/chmod/">Chmod &amp; Dockerfile Calc</a> ·
+      <a href="/solo-founder-toolkit/env-k8s/">.env → K8s Secret Converter</a> ·
+      <a href="/solo-founder-toolkit/cron/">Cron &amp; K8s CronJob Builder</a> ·
+      <a href="/solo-founder-toolkit/k8s-audit/">K8s Security Auditor</a> ·
+      <a href="/solo-founder-toolkit/sre-slo/">SLO Burn-Rate Generator</a> ·
+      <a href="https://ko-fi.com/sellerpro/shop" target="_blank" rel="noopener">Ko-fi Shop</a>
+    </div>
+  </div>
+
+  <script>
+    function setCidr(c) { document.getElementById("cidr").value = c; calc(); }
+    function ipToInt(ip) {
+      const p = ip.split(".").map(Number);
+      if (p.length !== 4 || p.some(x => Number.isNaN(x) || x < 0 || x > 255)) return null;
+      return (((p[0] << 24) >>> 0) + (p[1] << 16) + (p[2] << 8) + p[3]) >>> 0;
+    }
+    function intToIp(n) {
+      return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join(".");
+    }
+    function calc() {
+      const raw = document.getElementById("cidr").value.trim();
+      const [ipStr, prefStr] = raw.split("/");
+      const ip = ipToInt(ipStr || "");
+      const pref = parseInt(prefStr, 10);
+      if (ip === null || Number.isNaN(pref) || pref < 8 || pref > 28) {
+        document.getElementById("kNet").textContent = "Invalid CIDR";
+        return;
+      }
+      const mask = pref === 0 ? 0 : (0xFFFFFFFF << (32 - pref)) >>> 0;
+      const net = (ip & mask) >>> 0;
+      const size = Math.pow(2, 32 - pref);
+      const bcast = (net + size - 1) >>> 0;
+      const awsUsable = Math.max(0, size - 5);
+
+      document.getElementById("kNet").textContent = `${intToIp(net)} / ${intToIp(net + 1)}`;
+      document.getElementById("kBcast").textContent = `${intToIp(bcast)} / ${intToIp(bcast - 1)}`;
+      document.getElementById("kMask").textContent = intToIp(mask);
+      document.getElementById("kHosts").textContent = `${size.toLocaleString()} / ${awsUsable.toLocaleString()}`;
+
+      const azs = parseInt(document.getElementById("azCount").value, 10);
+      const region = document.getElementById("region").value;
+      const needed = azs * 2;
+      const addBits = needed <= 4 ? 2 : 3;
+      const subPref = Math.min(28, pref + addBits);
+      const subSize = Math.pow(2, 32 - subPref);
+
+      const letters = ["a", "b", "c"];
+      const pubCidrs = [], privCidrs = [];
+      let rows = "";
+      for (let i = 0; i < needed; i++) {
+        const sNet = (net + i * subSize) >>> 0;
+        const sEnd = (sNet + subSize - 1) >>> 0;
+        const cidrStr = `${intToIp(sNet)}/${subPref}`;
+        const isPub = i < azs;
+        const az = `${region}${letters[i % azs]}`;
+        if (isPub) pubCidrs.push(cidrStr); else privCidrs.push(cidrStr);
+        rows += `<tr><td style="color:${isPub ? '#34D399' : '#A5B4FC'}">${isPub ? 'Public' : 'Private'} (${az})</td><td>${cidrStr}</td><td>${intToIp(sNet)} - ${intToIp(sEnd)}</td><td>${Math.max(0, subSize - 5).toLocaleString()}</td></tr>`;
+      }
+      document.getElementById("subBody").innerHTML = rows;
+
+      const azList = letters.slice(0, azs).map(l => `"${region}${l}"`).join(", ");
+      document.getElementById("tfOut").textContent = [
+        `module "vpc" {`,
+        `  source  = "terraform-aws-modules/vpc/aws"`,
+        `  version = "~> 5.0"`,
+        ``,
+        `  name = "prod-eks-vpc"`,
+        `  cidr = "${intToIp(net)}/${pref}"`,
+        ``,
+        `  azs             = [${azList}]`,
+        `  public_subnets  = [${pubCidrs.map(c => `"${c}"`).join(", ")}]`,
+        `  private_subnets = [${privCidrs.map(c => `"${c}"`).join(", ")}]`,
+        ``,
+        `  enable_nat_gateway   = true`,
+        `  single_nat_gateway   = false # 1 NAT per AZ for HA`,
+        `  enable_dns_hostnames = true`,
+        `  enable_dns_support   = true`,
+        ``,
+        `  public_subnet_tags = {`,
+        `    "kubernetes.io/role/elb" = 1`,
+        `  }`,
+        `  private_subnet_tags = {`,
+        `    "kubernetes.io/role/internal-elb" = 1`,
+        `  }`,
+        `}`
+      ].join("\n");
+    }
+    function copyTf() {
+      navigator.clipboard.writeText(document.getElementById("tfOut").textContent).then(() => {
+        const b = document.getElementById("copyBtn");
+        b.textContent = "✅ Copied Terraform HCL!";
+        setTimeout(() => b.textContent = "📋 Copy Terraform HCL", 2000);
+      });
+    }
+    calc();
+  </script>
+</body>
+</html>

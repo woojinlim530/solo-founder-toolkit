@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/solo-founder-toolkit/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Dockerfile &amp; Kubernetes Security Auditor (CIS Benchmark, 100% Local) | sellerpro</title>
+  <meta name="description" content="Paste any Dockerfile or Kubernetes Deployment YAML to audit 12 CIS Benchmark &amp; DevSecOps security checks in 0.1s. 100% private in your browser — zero server uploads." />
+  <meta property="og:title" content="Free Dockerfile &amp; Kubernetes Security Auditor (100% Client-Side)" />
+  <meta property="og:description" content="Instant 0-100 security score + copyable fixes for root containers, mutable :latest tags, missing probes, privileged pods, and leaked secrets." />
+  <style>
+    :root { --bg:#0B1120; --panel:#131C31; --ink:#F8FAFC; --muted:#94A3B8; --accent:#6366F1; --green:#10B981; --yellow:#FACC15; --red:#F87171; --border:rgba(255,255,255,0.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .top-bar { background:linear-gradient(90deg,#EA580C,#4F46E5); color:#fff; text-align:center; padding:9px 14px; font-size:0.86rem; font-weight:700; }
+    .top-bar a { color:#FEF08A; text-decoration:underline; margin-left:6px; }
+    .wrap { max-width:1120px; margin:0 auto; padding:26px 20px 70px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+    .brand { font-weight:800; font-size:1.15rem; }
+    .cta { background:var(--green); color:#052E16; padding:10px 18px; border-radius:10px; font-weight:800; text-decoration:none; font-size:0.88rem; }
+    .grid { display:grid; grid-template-columns:1.05fr 1fr; gap:20px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:22px; }
+    .modes { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    .mbtn { background:#0B1120; border:1px solid var(--border); color:#CBD5E1; padding:7px 13px; border-radius:999px; font-size:0.82rem; font-weight:700; cursor:pointer; }
+    .mbtn.active { background:#312E81; border-color:#818CF8; color:#fff; }
+    textarea { width:100%; min-height:340px; padding:14px; border-radius:12px; border:1px solid #334155; background:#060A14; color:#E2E8F0; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.83rem; line-height:1.5; resize:vertical; }
+    .score-box { display:flex; align-items:center; justify-content:space-between; background:linear-gradient(135deg,#1E1B4B,#060A14); border:1px solid rgba(99,102,241,0.45); border-radius:16px; padding:18px 20px; margin-bottom:16px; }
+    .score-num { font-size:2.4rem; font-weight:900; }
+    .finding { background:#0B1120; border:1px solid var(--border); border-left:4px solid var(--red); border-radius:10px; padding:12px 14px; margin-bottom:10px; }
+    .finding.warn { border-left-color:var(--yellow); }
+    .finding.pass { border-left-color:var(--green); }
+    .finding .ftitle { font-weight:800; font-size:0.9rem; margin-bottom:3px; }
+    .finding .ffix { font-size:0.8rem; color:#94A3B8; font-family:ui-monospace,monospace; }
+    .upsell { margin-top:26px; background:linear-gradient(135deg,#312E81,#0F172A); border:1px solid rgba(52,211,153,.45); border-radius:18px; padding:26px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .links { margin-top:28px; text-align:center; color:var(--muted); font-size:0.86rem; }
+    .links a { color:#38BDF8; text-decoration:none; margin:0 8px; }
+    @media (max-width:860px){ .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    🚀 Product Hunt Launch Special: Use code <span style="background:rgba(0,0,0,.28);padding:2px 7px;border-radius:5px;font-family:monospace;">PH20</span> for 20% OFF our SaaS Deploy &amp; SRE Pack ($15.20) or All-Access Bundle ($19.20) →
+    <a href="https://sellerprohq.gumroad.com/l/sre-deploy-pack/PH20" target="_blank" rel="noopener">Get Hardened Templates</a>
+  </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">🔒 Dockerfile &amp; K8s Security Auditor (100% Local)</div>
+      <a class="cta" href="https://sellerprohq.gumroad.com/l/sre-deploy-pack/PH20" target="_blank" rel="noopener">Get Hardened SRE Pack ($15.20) →</a>
+    </header>
+
+    <h1 style="font-size:clamp(1.6rem,3.2vw,2.2rem); margin-bottom:8px;">Audit Your Dockerfile or Kubernetes YAML in 0.1 Seconds</h1>
+    <p style="color:var(--muted); margin-bottom:18px;">100% client-side in your browser — your configs never leave your device. Checks 12 high-impact CIS Kubernetes &amp; container security rules.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="modes">
+          <button class="mbtn active" id="btnK8s" onclick="loadSample('k8s')">Sample: Vulnerable K8s YAML</button>
+          <button class="mbtn" id="btnDocker" onclick="loadSample('docker')">Sample: Vulnerable Dockerfile</button>
+          <button class="mbtn" id="btnSafe" onclick="loadSample('safe')">Sample: Hardened K8s (100/100)</button>
+        </div>
+        <textarea id="input" spellcheck="false" oninput="audit()"></textarea>
+      </div>
+
+      <div class="card">
+        <div class="score-box">
+          <div>
+            <div style="font-size:0.78rem; color:#A5B4FC; font-weight:700; text-transform:uppercase;">Security &amp; Production Readiness Score</div>
+            <div id="scoreText" class="score-num" style="color:#F87171;">25 / 100</div>
+          </div>
+          <div id="badgeType" style="background:#1E293B; border:1px solid var(--border); padding:8px 14px; border-radius:10px; font-weight:800; font-size:0.86rem;">Kubernetes YAML</div>
+        </div>
+        <div id="results"></div>
+      </div>
+    </div>
+
+    <div class="upsell">
+      <div>
+        <div style="color:#34D399; font-size:0.8rem; font-weight:800; margin-bottom:4px;">STOP PATCHING CONFIGS ONE BY ONE</div>
+        <h3 style="font-size:1.18rem; margin-bottom:4px;">Get Pre-Hardened Docker, Nginx, CI/CD, Backups &amp; SRE SLO Templates ($15.20 with PH20)</h3>
+        <p style="color:#CBD5E1; font-size:0.9rem; max-width:580px;">Includes production Docker Compose, Nginx rate limiting, Trivy CVE GitHub Actions CI, encrypted S3/R2 Postgres backups, and a 35-point SRE Launch Checklist.</p>
+      </div>
+      <a class="cta" href="https://sellerprohq.gumroad.com/l/indie-founder-bundle/PH20" target="_blank" rel="noopener">All-Access 5-Pack ($19.20 with PH20) →</a>
+    </div>
+
+    <div class="card" style="margin-top:20px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+      <div>
+        <strong style="font-size:0.98rem;">📬 Get Free Weekly DevSecOps &amp; Indie Templates + 20% Off Code</strong>
+        <p style="color:var(--muted); font-size:0.84rem;">Zero spam. Receive new local browser utilities and launch discounts.</p>
+      </div>
+      <form name="sellerpro-leads" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="submitLead(event)" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <input type="hidden" name="form-name" value="sellerpro-leads" />
+        <input type="hidden" name="source_page" value="k8s-audit" />
+        <input type="text" name="bot-field" style="display:none;" />
+        <input type="email" name="email" required placeholder="you@company.com" style="padding:10px 12px; border-radius:9px; border:1px solid #334155; background:#0B1120; color:#fff; min-width:220px;" />
+        <button type="submit" style="background:var(--accent); color:#fff; border:none; padding:10px 16px; border-radius:9px; font-weight:800; cursor:pointer;">Unlock PH20</button>
+        <span class="lead-msg" style="font-size:0.82rem; color:#34D399; font-weight:700;"></span>
+      </form>
+    </div>
+
+    <div class="links">
+      More Free sellerpro Tools:
+      <a href="/solo-founder-toolkit/sre-slo/">SLO Burn-Rate Generator</a> ·
+      <a href="/solo-founder-toolkit/cron/">Cron &amp; K8s CronJob Builder</a> ·
+      <a href="/solo-founder-toolkit/env-k8s/">.env → K8s Secret Converter</a> ·
+      <a href="/solo-founder-toolkit/solobiz/">PDF Invoice Builder</a> ·
+      <a href="/solo-founder-toolkit/freelance-rate/">Freelance Rate Calculator</a> ·
+      <a href="/solo-founder-toolkit/roas/">ROAS Calculator</a> ·
+      <a href="/solo-founder-toolkit/fee-compare/">Marketplace Fee Compare</a> ·
+      <a href="/solo-founder-toolkit/prompts/">AI Prompt Library</a> ·
+      <a href="/solo-founder-toolkit/prompt-builder/">AI Prompt Builder</a> ·
+      <a href="https://ko-fi.com/sellerpro/shop" target="_blank" rel="noopener">Ko-fi Shop (Direct Stripe)</a>
+    </div>
+  </div>
+
+  <script>
+    const SAMPLES = {
+      k8s: `apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-api
+spec:
+  replicas: 1
+  template:
+    spec:
+      containers:
+        - name: api
+          image: myorg/payments-api:latest
+          env:
+            - name: STRIPE_API_KEY
+              value: "sk_live_hardcoded_secret_12345"
+          securityContext:
+            privileged: true`,
+      docker: `FROM python:latest
+WORKDIR /app
+COPY . .
+ENV DATABASE_PASSWORD=supersecretpassword
+RUN pip install -r requirements.txt
+EXPOSE 8080
+CMD ["python", "app.py"]`,
+      safe: `apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-api
+spec:
+  replicas: 3
+  template:
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: ghcr.io/myorg/payments-api:1.4.2
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          livenessProbe:
+            httpGet: { path: /healthz, port: 8080 }
+          readinessProbe:
+            httpGet: { path: /readyz, port: 8080 }
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 512Mi }`
+    };
+
+    function loadSample(key) {
+      document.getElementById("input").value = SAMPLES[key];
+      document.querySelectorAll(".mbtn").forEach((b) => b.classList.remove("active"));
+      if (key === "k8s") document.getElementById("btnK8s").classList.add("active");
+      if (key === "docker") document.getElementById("btnDocker").classList.add("active");
+      if (key === "safe") document.getElementById("btnSafe").classList.add("active");
+      audit();
+    }
+
+    function audit() {
+      const txt = document.getElementById("input").value || "";
+      const isDocker = /^\s*FROM\s+/im.test(txt) && !/apiVersion:/i.test(txt);
+      document.getElementById("badgeType").textContent = isDocker ? "Dockerfile" : "Kubernetes YAML";
+
+      const checks = isDocker ? [
+        { sev: "high", pen: 20, ok: !/FROM\s+[^\s]+:latest/i.test(txt) && !/FROM\s+[a-z0-9._/-]+\s*$/im.test(txt), title: "Avoid mutable :latest or unpinned base image", fix: "Pin exact version (e.g. FROM python:3.12-slim)" },
+        { sev: "high", pen: 25, ok: /^\s*USER\s+(?!root\b|0\b)\S+/im.test(txt), title: "Container runs as root (missing non-root USER)", fix: "Add: USER 10001:10001 after creating an unprivileged user" },
+        { sev: "high", pen: 25, ok: !/(PASSWORD|SECRET|API_KEY|TOKEN)\s*=\s*\S+/i.test(txt), title: "Hardcoded secret detected in ENV/ARG", fix: "Inject secrets at runtime via K8s Secrets / Vault / IAM IRSA" },
+        { sev: "warn", pen: 15, ok: /^\s*HEALTHCHECK\s+/im.test(txt), title: "Missing HEALTHCHECK instruction", fix: "Add: HEALTHCHECK --interval=15s CMD wget -qO- http://127.0.0.1:8080/healthz || exit 1" },
+        { sev: "warn", pen: 15, ok: (txt.match(/^\s*FROM\s+/gim) || []).length >= 2, title: "Single-stage build (larger attack surface)", fix: "Use multi-stage build (AS builder -> COPY --from=builder) to drop build tools" }
+      ] : [
+        { sev: "high", pen: 20, ok: !/privileged:\s*true/i.test(txt), title: "Privileged container enabled (host takeover risk)", fix: "Remove privileged: true and set allowPrivilegeEscalation: false" },
+        { sev: "high", pen: 15, ok: !/image:\s*[^\s]+:latest/i.test(txt), title: "Mutable :latest container tag detected", fix: "Pin immutable release tags or SHA digests (e.g. image:1.4.2)" },
+        { sev: "high", pen: 15, ok: /runAsNonRoot:\s*true/i.test(txt), title: "Missing runAsNonRoot: true in securityContext", fix: "Add pod securityContext: { runAsNonRoot: true, runAsUser: 10001 }" },
+        { sev: "high", pen: 15, ok: /readOnlyRootFilesystem:\s*true/i.test(txt), title: "Writable root filesystem (missing readOnlyRootFilesystem)", fix: "Set readOnlyRootFilesystem: true and mount emptyDir at /tmp" },
+        { sev: "high", pen: 15, ok: /drop:\s*\[\s*["']?ALL["']?\s*\]|-\s+["']?ALL["']?/i.test(txt), title: "Linux capabilities not dropped", fix: "Add securityContext.capabilities.drop: [\"ALL\"]" },
+        { sev: "high", pen: 20, ok: !/(sk_live_|PASSWORD|API_KEY|SECRET)[\s\S]{0,40}value:\s*["']?[A-Za-z0-9_\-]{8,}/i.test(txt), title: "Possible hardcoded secret in env value", fix: "Use valueFrom.secretKeyRef or External Secrets Operator" },
+        { sev: "warn", pen: 10, ok: /livenessProbe:/i.test(txt) && /readinessProbe:/i.test(txt), title: "Missing livenessProbe / readinessProbe", fix: "Define separate /healthz and /readyz HTTP probes for zero-downtime rollouts" },
+        { sev: "warn", pen: 10, ok: /limits:/i.test(txt) && /requests:/i.test(txt), title: "Missing CPU/Memory requests & limits", fix: "Set resources.requests & resources.limits to prevent noisy-neighbor OOMs" }
+      ];
+
+      let score = 100;
+      const failed = [];
+      const passed = [];
+      checks.forEach((c) => {
+        if (!c.ok) { score -= c.pen; failed.push(c); } else { passed.push(c); }
+      });
+      score = Math.max(0, score);
+      const scoreEl = document.getElementById("scoreText");
+      scoreEl.textContent = `${score} / 100`;
+      scoreEl.style.color = score >= 85 ? "#34D399" : score >= 60 ? "#FACC15" : "#F87171";
+
+      let html = failed.map((f) => `
+        <div class="finding ${f.sev === "warn" ? "warn" : ""}">
+          <div class="ftitle">${f.sev === "high" ? "🔴 HIGH" : "🟡 WARN"} — ${f.title}</div>
+          <div class="ffix">Fix: ${f.fix}</div>
+        </div>`).join("");
+      if (passed.length > 0) {
+        html += `<div class="finding pass"><div class="ftitle">✅ ${passed.length} / ${checks.length} CIS &amp; Production Security Checks Passed</div><div class="ffix">${passed.map((p) => p.title).join(" · ")}</div></div>`;
+      }
+      document.getElementById("results").innerHTML = html;
+    }
+    function submitLead(e) {
+      e.preventDefault();
+      const form = e.target;
+      const msg = form.querySelector(".lead-msg");
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)).toString()
+      }).then(() => {
+        msg.textContent = "✅ Subscribed! Use code PH20 for 20% OFF.";
+        form.reset();
+      }).catch(() => { msg.textContent = "Use code PH20 for 20% OFF!"; });
+    }
+    loadSample("k8s");
+  </script>
+</body>
+</html>

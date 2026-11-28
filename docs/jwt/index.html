@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/solo-founder-toolkit/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free 100% Local JWT Decoder, Expiry Checker &amp; Security Auditor | sellerpro</title>
+  <meta name="description" content="Decode and audit JSON Web Tokens (JWT) 100% locally in your browser with zero network requests. Flags alg:none, missing exp, long TTLs, and leaked PII/secrets in payloads." />
+  <style>
+    :root { --bg:#0B1120; --panel:#131C31; --ink:#F8FAFC; --muted:#94A3B8; --accent:#6366F1; --green:#10B981; --yellow:#FACC15; --red:#F87171; --border:rgba(255,255,255,0.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .top-bar { background:linear-gradient(90deg,#EA580C,#4F46E5); color:#fff; text-align:center; padding:9px 14px; font-size:0.86rem; font-weight:700; }
+    .top-bar a { color:#FEF08A; text-decoration:underline; margin-left:6px; }
+    .wrap { max-width:1120px; margin:0 auto; padding:26px 20px 70px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+    .brand { font-weight:800; font-size:1.15rem; }
+    .trust { display:inline-block; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.45); color:#6EE7B7; font-size:0.78rem; font-weight:700; padding:4px 10px; border-radius:999px; margin-left:8px; }
+    .cta { background:var(--green); color:#052E16; padding:10px 18px; border-radius:10px; font-weight:800; text-decoration:none; font-size:0.88rem; }
+    .grid { display:grid; grid-template-columns:1fr 1.15fr; gap:20px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:20px; }
+    textarea { width:100%; min-height:220px; background:#060A14; border:1px solid rgba(99,102,241,0.45); border-radius:12px; padding:14px; color:#A7F3D0; font-family:ui-monospace,Consolas,monospace; font-size:0.84rem; resize:vertical; word-break:break-all; line-height:1.55; }
+    pre { background:#060A14; border:1px solid rgba(99,102,241,0.35); border-radius:12px; padding:14px; font-size:0.8rem; color:#CBD5E1; overflow-x:auto; margin-bottom:12px; line-height:1.5; }
+    .tbtn { background:#0B1120; border:1px solid var(--border); color:#CBD5E1; padding:6px 12px; border-radius:8px; font-size:0.8rem; font-weight:700; cursor:pointer; }
+    .tbtn:hover { border-color:#818CF8; color:#fff; }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:0.78rem; font-weight:800; margin-right:6px; margin-bottom:8px; }
+    .b-ok { background:rgba(16,185,129,0.16); color:#6EE7B7; border:1px solid rgba(16,185,129,0.4); }
+    .b-warn { background:rgba(250,204,21,0.14); color:#FDE047; border:1px solid rgba(250,204,21,0.4); }
+    .b-crit { background:rgba(248,113,113,0.16); color:#FCA5A5; border:1px solid rgba(248,113,113,0.45); }
+    .finding { padding:9px 12px; border-radius:10px; font-size:0.82rem; font-weight:600; margin-bottom:8px; }
+    .upsell { margin-top:24px; background:linear-gradient(135deg,#312E81,#0F172A); border:1px solid rgba(52,211,153,.45); border-radius:18px; padding:24px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .links { margin-top:28px; text-align:center; color:var(--muted); font-size:0.86rem; line-height:1.9; }
+    .links a { color:#38BDF8; text-decoration:none; margin:0 8px; }
+    @media (max-width:860px){ .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    🚀 Product Hunt Launch Special: Use code <span style="background:rgba(0,0,0,.28);padding:2px 7px;border-radius:5px;font-family:monospace;">PH20</span> for 20% OFF our SaaS Deploy &amp; SRE Pack ($15.20) →
+    <a href="https://ko-fi.com/s/3f157dbcfe" target="_blank" rel="noopener">Ko-fi (Direct Stripe)</a> ·
+    <a href="https://sellerprohq.gumroad.com/l/sre-deploy-pack/PH20" target="_blank" rel="noopener">Gumroad</a>
+  </div>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="brand">🔑 Local JWT Decoder &amp; Security Auditor</span>
+        <span class="trust">100% Browser-Local · Zero Server Calls</span>
+      </div>
+      <a class="cta" href="https://ko-fi.com/s/3f157dbcfe" target="_blank" rel="noopener">Full SRE Pack ($15.20 with PH20) →</a>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+          <h2 style="font-size:1.05rem;">Paste Encoded JWT</h2>
+          <div style="display:flex; gap:6px;">
+            <button class="tbtn" onclick="loadSample('safe')">Safe RS256 Sample</button>
+            <button class="tbtn" onclick="loadSample('risky')">Risky Token Sample</button>
+          </div>
+        </div>
+        <textarea id="jwtIn" oninput="decodeJwt()"></textarea>
+        <div id="auditBox" style="margin-top:14px;"></div>
+      </div>
+
+      <div class="card">
+        <div id="statusBadges" style="margin-bottom:10px;"></div>
+        <h3 style="font-size:0.9rem; color:#94A3B8; margin-bottom:6px; text-transform:uppercase;">Header (JOSE)</h3>
+        <pre id="headerOut">{}</pre>
+        <h3 style="font-size:0.9rem; color:#94A3B8; margin-bottom:6px; text-transform:uppercase;">Payload (Claims)</h3>
+        <pre id="payloadOut">{}</pre>
+        <h3 style="font-size:0.9rem; color:#94A3B8; margin-bottom:6px; text-transform:uppercase;">Decoded Timestamps</h3>
+        <pre id="timeOut">No iat / nbf / exp claims found.</pre>
+      </div>
+    </div>
+
+    <div class="upsell">
+      <div>
+        <div style="color:#34D399; font-size:0.8rem; font-weight:800; margin-bottom:4px;">HARDEN AUTH, DOCKER, KUBERNETES &amp; CI/CD IN 15 MINUTES</div>
+        <h3 style="font-size:1.15rem; margin-bottom:4px;">SaaS Deploy &amp; SRE Starter Pack 2026 ($15.20 with PH20)</h3>
+        <p style="color:#CBD5E1; font-size:0.9rem; max-width:580px;">Production Docker + Nginx security headers, AWS Terraform VPC/EKS modules, Helm charts, encrypted Postgres backup scripts, Prometheus SLO alerts, and Trivy CI/CD.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="cta" href="https://ko-fi.com/s/3f157dbcfe" target="_blank" rel="noopener">Ko-fi Direct Stripe (PH20) →</a>
+        <a class="cta" style="background:#6366F1;color:#fff;" href="https://sellerprohq.gumroad.com/l/sre-deploy-pack/PH20" target="_blank" rel="noopener">Gumroad (PH20) →</a>
+      </div>
+    </div>
+
+    <div class="links">
+      More Free 100% Local sellerpro Tools:
+      <a href="/solo-founder-toolkit/env-k8s/">.env → K8s Secret Converter</a> ·
+      <a href="/solo-founder-toolkit/cron/">Cron &amp; K8s CronJob Builder</a> ·
+      <a href="/solo-founder-toolkit/chmod/">Chmod &amp; Dockerfile Permissions</a> ·
+      <a href="/solo-founder-toolkit/k8s-audit/">K8s Security Auditor</a> ·
+      <a href="/solo-founder-toolkit/sre-slo/">SLO Burn-Rate Generator</a> ·
+      <a href="/solo-founder-toolkit/solobiz/">PDF Invoice Builder</a> ·
+      <a href="/solo-founder-toolkit/prompts/">AI Prompt Library</a> ·
+      <a href="https://ko-fi.com/sellerpro/shop" target="_blank" rel="noopener">Ko-fi Shop</a>
+    </div>
+  </div>
+
+  <script>
+    function b64urlDecode(str) {
+      let s = str.replace(/-/g, "+").replace(/_/g, "/");
+      while (s.length % 4) s += "=";
+      return decodeURIComponent(escape(atob(s)));
+    }
+    function b64urlEncode(obj) {
+      return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+    function loadSample(kind) {
+      const now = Math.floor(Date.now() / 1000);
+      if (kind === "safe") {
+        const h = { alg: "RS256", typ: "JWT", kid: "prod-2026-key-1" };
+        const p = { sub: "usr_98421", iss: "https://auth.cloudpulse.io", aud: "cloudpulse-api", role: "engineer", iat: now - 120, exp: now + 3480 };
+        document.getElementById("jwtIn").value = `${b64urlEncode(h)}.${b64urlEncode(p)}.example_rsa_signature_bytes_verify_on_server`;
+      } else {
+        const h = { alg: "none", typ: "JWT" };
+        const p = { sub: "admin", email: "ops@example.com", password_hash: "leaked_secret_value", iat: now - 86400 * 40, exp: now + 86400 * 180 };
+        document.getElementById("jwtIn").value = `${b64urlEncode(h)}.${b64urlEncode(p)}.`;
+      }
+      decodeJwt();
+    }
+    function fmtTs(sec) {
+      const d = new Date(sec * 1000);
+      return `${d.toISOString()} (${d.toLocaleString()})`;
+    }
+    function decodeJwt() {
+      const raw = document.getElementById("jwtIn").value.trim().replace(/^Bearer\s+/i, "");
+      const parts = raw.split(".");
+      const badges = document.getElementById("statusBadges");
+      const audit = document.getElementById("auditBox");
+      if (parts.length !== 3) {
+        badges.innerHTML = `<span class="badge b-crit">Invalid JWT format (expected 3 dot-separated segments)</span>`;
+        document.getElementById("headerOut").textContent = "{}";
+        document.getElementById("payloadOut").textContent = "{}";
+        document.getElementById("timeOut").textContent = "";
+        audit.innerHTML = "";
+        return;
+      }
+      let header, payload;
+      try {
+        header = JSON.parse(b64urlDecode(parts[0]));
+        payload = JSON.parse(b64urlDecode(parts[1]));
+      } catch (e) {
+        badges.innerHTML = `<span class="badge b-crit">Base64URL / JSON parse error: ${e.message}</span>`;
+        return;
+      }
+      document.getElementById("headerOut").textContent = JSON.stringify(header, null, 2);
+      document.getElementById("payloadOut").textContent = JSON.stringify(payload, null, 2);
+
+      const now = Math.floor(Date.now() / 1000);
+      const findings = [];
+      const bList = [];
+
+      const alg = String(header.alg || "missing");
+      if (alg.toLowerCase() === "none" || !parts[2]) {
+        bList.push(`<span class="badge b-crit">CRITICAL: alg=${alg} / Unsigned</span>`);
+        findings.push({ cls: "b-crit", msg: "CRITICAL: Algorithm is 'none' or signature segment is empty. Reject unsigned tokens server-side." });
+      } else if (alg.startsWith("HS")) {
+        bList.push(`<span class="badge b-warn">alg: ${alg} (Symmetric)</span>`);
+        findings.push({ cls: "b-warn", msg: `Note: ${alg} uses a shared secret. Prefer asymmetric RS256/ES256/EdDSA for multi-service verification.` });
+      } else {
+        bList.push(`<span class="badge b-ok">alg: ${alg}</span>`);
+      }
+
+      const times = [];
+      if (typeof payload.iat === "number") times.push(`iat (Issued At):  ${fmtTs(payload.iat)}`);
+      if (typeof payload.nbf === "number") times.push(`nbf (Not Before): ${fmtTs(payload.nbf)}`);
+      if (typeof payload.exp === "number") {
+        const diff = payload.exp - now;
+        const hrs = (Math.abs(diff) / 3600).toFixed(1);
+        if (diff <= 0) {
+          bList.push(`<span class="badge b-crit">EXPIRED (${hrs}h ago)</span>`);
+          times.push(`exp (Expires):    ${fmtTs(payload.exp)}  [EXPIRED ${hrs}h ago]`);
+        } else {
+          bList.push(`<span class="badge b-ok">VALID (expires in ${hrs}h)</span>`);
+          times.push(`exp (Expires):    ${fmtTs(payload.exp)}  [valid for ${hrs}h]`);
+        }
+        if (typeof payload.iat === "number" && (payload.exp - payload.iat) > 86400 * 7) {
+          const days = Math.round((payload.exp - payload.iat) / 86400);
+          findings.push({ cls: "b-warn", msg: `Long-lived token TTL (${days} days). Use short-lived access tokens (15m–1h) + rotating refresh tokens.` });
+        }
+      } else {
+        bList.push(`<span class="badge b-crit">No exp claim</span>`);
+        findings.push({ cls: "b-crit", msg: "CRITICAL: Missing 'exp' claim — this token never expires if leaked." });
+      }
+      if (!payload.iss || !payload.aud) {
+        findings.push({ cls: "b-warn", msg: "Missing standard 'iss' (issuer) or 'aud' (audience) claim — verify both server-side to prevent cross-service replay." });
+      }
+
+      const payloadStr = JSON.stringify(payload);
+      if (/(password|secret|private_key|sk_live_|AKIA[0-9A-Z]{16}|ssn)/i.test(payloadStr)) {
+        findings.push({ cls: "b-crit", msg: "CRITICAL: Sensitive keyword/secret pattern detected in JWT payload! JWT payloads are base64-encoded, NOT encrypted." });
+      }
+
+      document.getElementById("timeOut").textContent = times.length ? times.join("\n") : "No standard numeric iat / nbf / exp claims found.";
+      badges.innerHTML = bList.join("");
+      if (!findings.length) {
+        audit.innerHTML = `<div class="finding b-ok">✓ Passed all local JWT hygiene checks (asymmetric alg, bounded exp, iss/aud present, no obvious secret leaks).</div>`;
+      } else {
+        audit.innerHTML = findings.map(f => `<div class="finding ${f.cls}">⚠ ${f.msg}</div>`).join("");
+      }
+    }
+    loadSample("safe");
+  </script>
+</body>
+</html>

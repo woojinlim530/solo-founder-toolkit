@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/solo-founder-toolkit/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free .env to Kubernetes Secret &amp; ConfigMap YAML Converter + Leak Auditor | sellerpro</title>
+  <meta name="description" content="Convert .env files into base64 Kubernetes Secret and ConfigMap YAML 100% locally in your browser. Auto-splits secrets vs config and flags exposed AWS, Stripe, and GitHub keys." />
+  <style>
+    :root { --bg:#0B1120; --panel:#131C31; --ink:#F8FAFC; --muted:#94A3B8; --accent:#6366F1; --green:#10B981; --yellow:#FACC15; --red:#F87171; --border:rgba(255,255,255,0.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .top-bar { background:linear-gradient(90deg,#EA580C,#4F46E5); color:#fff; text-align:center; padding:9px 14px; font-size:0.86rem; font-weight:700; }
+    .top-bar a { color:#FEF08A; text-decoration:underline; margin-left:6px; }
+    .wrap { max-width:1120px; margin:0 auto; padding:26px 20px 70px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+    .brand { font-weight:800; font-size:1.15rem; }
+    .trust { display:inline-block; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.45); color:#6EE7B7; font-size:0.78rem; font-weight:700; padding:4px 10px; border-radius:999px; margin-left:8px; }
+    .cta { background:var(--green); color:#052E16; padding:10px 18px; border-radius:10px; font-weight:800; text-decoration:none; font-size:0.88rem; }
+    .controls { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:18px; }
+    .ctrl label { display:block; font-size:0.75rem; font-weight:700; color:var(--muted); margin-bottom:5px; text-transform:uppercase; letter-spacing:0.5px; }
+    .ctrl input, .ctrl select { width:100%; background:#060A14; color:#F8FAFC; border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:0.88rem; }
+    .grid { display:grid; grid-template-columns:1fr 1.15fr; gap:20px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:20px; }
+    textarea { width:100%; min-height:290px; background:#060A14; border:1px solid rgba(99,102,241,0.45); border-radius:12px; padding:14px; color:#A7F3D0; font-family:ui-monospace,Consolas,monospace; font-size:0.84rem; resize:vertical; line-height:1.55; }
+    pre { background:#060A14; border:1px solid rgba(99,102,241,0.35); border-radius:12px; padding:14px; font-size:0.8rem; color:#CBD5E1; overflow-x:auto; max-height:360px; overflow-y:auto; margin-bottom:12px; line-height:1.5; }
+    .tabs { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+    .tbtn { background:#0B1120; border:1px solid var(--border); color:#CBD5E1; padding:7px 14px; border-radius:9px; font-size:0.82rem; font-weight:700; cursor:pointer; }
+    .tbtn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .btn { background:var(--accent); color:#fff; border:none; padding:10px 16px; border-radius:10px; font-weight:800; cursor:pointer; width:100%; }
+    .alerts { margin-top:14px; display:flex; flex-direction:column; gap:8px; }
+    .alert { padding:9px 12px; border-radius:10px; font-size:0.82rem; font-weight:600; }
+    .alert.warn { background:rgba(250,204,21,0.12); border:1px solid rgba(250,204,21,0.4); color:#FDE047; }
+    .alert.crit { background:rgba(248,113,113,0.14); border:1px solid rgba(248,113,113,0.45); color:#FCA5A5; }
+    .alert.ok { background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.4); color:#6EE7B7; }
+    .stats { display:flex; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+    .pill { background:#0B1120; border:1px solid var(--border); padding:5px 12px; border-radius:999px; font-size:0.8rem; color:#CBD5E1; font-weight:700; }
+    .upsell { margin-top:24px; background:linear-gradient(135deg,#312E81,#0F172A); border:1px solid rgba(52,211,153,.45); border-radius:18px; padding:24px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .links { margin-top:28px; text-align:center; color:var(--muted); font-size:0.86rem; }
+    .links a { color:#38BDF8; text-decoration:none; margin:0 8px; }
+    @media (max-width:860px){ .grid, .controls { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    🚀 Product Hunt Launch Special: Use code <span style="background:rgba(0,0,0,.28);padding:2px 7px;border-radius:5px;font-family:monospace;">PH20</span> for 20% OFF our SaaS Deploy &amp; SRE Pack ($15.20) →
+    <a href="https://sellerprohq.gumroad.com/l/sre-deploy-pack/PH20" target="_blank" rel="noopener">Gumroad</a> ·
+    <a href="https://ko-fi.com/s/3f157dbcfe" target="_blank" rel="noopener">Ko-fi (Direct Stripe)</a>
+  </div>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="brand">🔐 .env → Kubernetes Secret &amp; ConfigMap Generator</span>
+        <span class="trust">100% Browser-Local · Zero Network Requests</span>
+      </div>
+      <a class="cta" href="https://ko-fi.com/s/3f157dbcfe" target="_blank" rel="noopener">Full SRE Pack ($15.20 with PH20) →</a>
+    </header>
+
+    <div class="controls">
+      <div class="ctrl">
+        <label>App / Resource Name</label>
+        <input id="appName" value="cloudpulse-api" oninput="convert()" />
+      </div>
+      <div class="ctrl">
+        <label>Namespace</label>
+        <input id="ns" value="production" oninput="convert()" />
+      </div>
+      <div class="ctrl">
+        <label>Secret Encoding</label>
+        <select id="encMode" onchange="convert()">
+          <option value="base64">data (base64 encoded)</option>
+          <option value="stringData">stringData (plain text)</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label>Smart Split Mode</label>
+        <select id="splitMode" onchange="convert()">
+          <option value="auto">Auto-split Secret vs ConfigMap</option>
+          <option value="secret">All keys → Secret</option>
+          <option value="configmap">All keys → ConfigMap</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h2 style="font-size:1.05rem;">Paste <code>.env</code> Content (Never Leaves Your Browser)</h2>
+          <button class="tbtn" onclick="loadSample()">Load Sample</button>
+        </div>
+        <textarea id="envInput" oninput="convert()">NODE_ENV=production
+PORT=8080
+LOG_LEVEL=info
+APP_URL=https://api.example.com
+DATABASE_URL=postgres://app:s3cr3tPass@db.internal:5432/prod
+REDIS_PASSWORD=r3d1s-prod-auth-key
+STRIPE_SECRET_KEY=replace_with_your_stripe_key
+JWT_SECRET=super-long-random-256bit-jwt-signing-secret
+AWS_REGION=us-west-2</textarea>
+        <div id="alerts" class="alerts"></div>
+      </div>
+
+      <div class="card">
+        <div class="stats" id="stats"></div>
+        <div class="tabs">
+          <button class="tbtn active" id="tab-yaml" onclick="setTab('yaml')">Combined K8s YAML</button>
+          <button class="tbtn" id="tab-eso" onclick="setTab('eso')">ExternalSecret (AWS SM)</button>
+          <button class="tbtn" id="tab-envfrom" onclick="setTab('envfrom')">Deployment envFrom Snippet</button>
+        </div>
+        <pre id="yamlOut"></pre>
+        <button class="btn" id="copyBtn" onclick="copyOut()">📋 Copy Generated Manifest</button>
+      </div>
+    </div>
+
+    <div class="upsell">
+      <div>
+        <div style="color:#34D399; font-size:0.8rem; font-weight:800; margin-bottom:4px;">SHIP PRODUCTION KUBERNETES &amp; TERRAFORM IN 15 MINUTES</div>
+        <h3 style="font-size:1.15rem; margin-bottom:4px;">SaaS Deploy &amp; SRE Starter Pack 2026 ($15.20 with PH20)</h3>
+        <p style="color:#CBD5E1; font-size:0.9rem; max-width:580px;">Includes hardened Docker+Nginx stack, Terraform AWS VPC/EKS modules, Helm charts with IRSA &amp; NetworkPolicy, encrypted Postgres backups, and Prometheus SLO alerts.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="cta" href="https://ko-fi.com/s/3f157dbcfe" target="_blank" rel="noopener">Ko-fi Direct Stripe (PH20) →</a>
+        <a class="cta" style="background:#6366F1;color:#fff;" href="https://sellerprohq.gumroad.com/l/sre-deploy-pack/PH20" target="_blank" rel="noopener">Gumroad (PH20) →</a>
+      </div>
+    </div>
+
+    <div class="links">
+      More Free sellerpro DevOps &amp; Founder Tools:
+      <a href="/solo-founder-toolkit/cron/">Cron &amp; K8s CronJob Builder</a> ·
+      <a href="/solo-founder-toolkit/k8s-audit/">K8s Security Auditor</a> ·
+      <a href="/solo-founder-toolkit/sre-slo/">SLO Burn-Rate Generator</a> ·
+      <a href="/solo-founder-toolkit/solobiz/">PDF Invoice Builder</a> ·
+      <a href="/solo-founder-toolkit/roas/">ROAS Calculator</a> ·
+      <a href="/solo-founder-toolkit/prompts/">AI Prompt Library</a> ·
+      <a href="https://ko-fi.com/sellerpro/shop" target="_blank" rel="noopener">Ko-fi Shop</a>
+    </div>
+  </div>
+
+  <script>
+    let currentTab = "yaml";
+    let outputs = { yaml: "", eso: "", envfrom: "" };
+
+    const SECRET_KEY_RE = /(SECRET|PASS|PWD|TOKEN|KEY|AUTH|PRIVATE|CERT|CREDENTIAL|DATABASE_URL|DSN|WEBHOOK|SMTP|API)/i;
+    const LEAK_PATTERNS = [
+      { re: /^AKIA[0-9A-Z]{16}$/, label: "Live AWS Access Key ID detected (AKIA...)" },
+      { re: /^sk_live_[0-9a-zA-Z]{10,}/, label: "Live Stripe Secret Key detected (sk_live_...)" },
+      { re: /^ghp_[0-9a-zA-Z]{20,}/, label: "GitHub Personal Access Token detected (ghp_...)" },
+      { re: /^xox[baprs]-[0-9a-zA-Z-]+/, label: "Slack Token detected (xox...)" },
+      { re: /^AIza[0-9A-Za-z\-_]{35}$/, label: "Google API Key detected (AIza...)" }
+    ];
+
+    function b64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+    function yamlEscape(v) {
+      return '"' + String(v).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+    }
+    function setTab(t) {
+      currentTab = t;
+      ["yaml", "eso", "envfrom"].forEach(id => {
+        document.getElementById("tab-" + id).classList.toggle("active", id === t);
+      });
+      document.getElementById("yamlOut").textContent = outputs[t];
+    }
+    function loadSample() {
+      document.getElementById("envInput").value = [
+        "NODE_ENV=production",
+        "PORT=8080",
+        "LOG_LEVEL=info",
+        "APP_URL=https://api.example.com",
+        "DATABASE_URL=postgres://app:s3cr3tPass@db.internal:5432/prod",
+        "REDIS_PASSWORD=r3d1s-prod-auth-key",
+        "STRIPE_SECRET_KEY=replace_with_your_stripe_key",
+        "JWT_SECRET=super-long-random-256bit-jwt-signing-secret",
+        "AWS_REGION=us-west-2"
+      ].join("\n");
+      convert();
+    }
+
+    function convert() {
+      const raw = document.getElementById("envInput").value;
+      const app = (document.getElementById("appName").value.trim() || "my-app").toLowerCase().replace(/[^a-z0-9-]/g, "-");
+      const ns = (document.getElementById("ns").value.trim() || "default").toLowerCase().replace(/[^a-z0-9-]/g, "-");
+      const enc = document.getElementById("encMode").value;
+      const split = document.getElementById("splitMode").value;
+
+      const secrets = [];
+      const configs = [];
+      const alerts = [];
+
+      for (const lineRaw of raw.split(/\r?\n/)) {
+        const line = lineRaw.trim();
+        if (!line || line.startsWith("#")) continue;
+        const eq = line.indexOf("=");
+        if (eq <= 0) continue;
+        const k = line.slice(0, eq).replace(/^export\s+/, "").trim();
+        let v = line.slice(eq + 1).trim();
+        if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+          v = v.slice(1, -1);
+        }
+        for (const p of LEAK_PATTERNS) {
+          if (p.re.test(v)) {
+            alerts.push({ level: "crit", msg: `${k}: ${p.label} — Never commit raw Secret YAML to Git! Use External Secrets Operator or SOPS.` });
+          }
+        }
+        const isSecret = split === "secret" ? true : split === "configmap" ? false : SECRET_KEY_RE.test(k);
+        if (isSecret) {
+          secrets.push([k, v]);
+          if (v.length < 12 && /(SECRET|PASS|KEY|TOKEN)/i.test(k)) {
+            alerts.push({ level: "warn", msg: `${k}: Short credential (${v.length} chars) — consider >= 32 random chars in production.` });
+          }
+        } else {
+          configs.push([k, v]);
+        }
+      }
+
+      document.getElementById("stats").innerHTML =
+        `<span class="pill">Total Keys: ${secrets.length + configs.length}</span>` +
+        `<span class="pill" style="border-color:rgba(248,113,113,0.45);color:#FCA5A5;">Secret Keys: ${secrets.length}</span>` +
+        `<span class="pill" style="border-color:rgba(56,189,248,0.45);color:#7DD3FC;">ConfigMap Keys: ${configs.length}</span>`;
+
+      const alertEl = document.getElementById("alerts");
+      if (!alerts.length) {
+        alertEl.innerHTML = `<div class="alert ok">✓ Zero high-risk hardcoded cloud/payment token signatures detected. All processing ran 100% locally.</div>`;
+      } else {
+        alertEl.innerHTML = alerts.map(a => `<div class="alert ${a.level}">⚠ ${a.msg}</div>`).join("");
+      }
+
+      const docs = [];
+      if (configs.length) {
+        const lines = [
+          "apiVersion: v1",
+          "kind: ConfigMap",
+          "metadata:",
+          `  name: ${app}-config`,
+          `  namespace: ${ns}`,
+          "data:"
+        ];
+        for (const [k, v] of configs) lines.push(`  ${k}: ${yamlEscape(v)}`);
+        docs.push(lines.join("\n"));
+      }
+      if (secrets.length) {
+        const lines = [
+          "# WARNING: Do not commit unencrypted Secret manifests to Git.",
+          "apiVersion: v1",
+          "kind: Secret",
+          "metadata:",
+          `  name: ${app}-secrets`,
+          `  namespace: ${ns}`,
+          "type: Opaque",
+          enc === "base64" ? "data:" : "stringData:"
+        ];
+        for (const [k, v] of secrets) {
+          lines.push(enc === "base64" ? `  ${k}: ${b64(v)}` : `  ${k}: ${yamlEscape(v)}`);
+        }
+        docs.push(lines.join("\n"));
+      }
+      outputs.yaml = docs.join("\n---\n") || "# Paste KEY=VALUE lines on the left to generate YAML";
+
+      const esoLines = [
+        "apiVersion: external-secrets.io/v1beta1",
+        "kind: ExternalSecret",
+        "metadata:",
+        `  name: ${app}-external-secrets`,
+        `  namespace: ${ns}`,
+        "spec:",
+        "  refreshInterval: 1h",
+        "  secretStoreRef:",
+        "    name: aws-secretsmanager",
+        "    kind: ClusterSecretStore",
+        "  target:",
+        `    name: ${app}-secrets`,
+        "    creationPolicy: Owner",
+        "  data:"
+      ];
+      for (const [k] of secrets) {
+        esoLines.push(`    - secretKey: ${k}`);
+        esoLines.push("      remoteRef:");
+        esoLines.push(`        key: ${ns}/${app}`);
+        esoLines.push(`        property: ${k}`);
+      }
+      outputs.eso = secrets.length ? esoLines.join("\n") : "# No secret keys detected for ExternalSecret";
+
+      const envFromLines = [
+        "# Add inside Deployment spec.template.spec.containers[0]:",
+        "envFrom:"
+      ];
+      if (configs.length) {
+        envFromLines.push("  - configMapRef:");
+        envFromLines.push(`      name: ${app}-config`);
+      }
+      if (secrets.length) {
+        envFromLines.push("  - secretRef:");
+        envFromLines.push(`      name: ${app}-secrets`);
+      }
+      outputs.envfrom = envFromLines.join("\n");
+
+      document.getElementById("yamlOut").textContent = outputs[currentTab];
+    }
+
+    function copyOut() {
+      navigator.clipboard.writeText(outputs[currentTab]).then(() => {
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "✅ Copied to Clipboard!";
+        setTimeout(() => btn.textContent = "📋 Copy Generated Manifest", 2000);
+      });
+    }
+
+    convert();
+  </script>
+</body>
+</html>

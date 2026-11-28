@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/solo-founder-toolkit/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Shopify vs Amazon vs Etsy vs eBay Fee Comparison Calculator (2026)</title>
+  <meta name="description" content="Compare real 2026 seller fees, net profit per unit, profit margin, and monthly take-home across Shopify, Amazon FBA, Etsy, eBay, and Gumroad instantly." />
+  <style>
+    :root { --bg:#0F172A; --panel:#1E293B; --ink:#F8FAFC; --muted:#94A3B8; --green:#10B981; --yellow:#FACC15; --border:rgba(255,255,255,0.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .top-bar { background:linear-gradient(90deg,#EA580C,#4F46E5); color:#fff; text-align:center; padding:9px 14px; font-size:0.86rem; font-weight:700; }
+    .top-bar a { color:#FEF08A; text-decoration:underline; margin-left:6px; }
+    .wrap { max-width:1080px; margin:0 auto; padding:26px 20px 70px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:24px; }
+    .brand { font-weight:800; font-size:1.15rem; }
+    .cta { background:var(--green); color:#052E16; padding:10px 18px; border-radius:10px; font-weight:800; text-decoration:none; font-size:0.88rem; }
+    .inputs { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:20px; margin-bottom:22px; }
+    .field label { display:block; font-size:0.78rem; font-weight:700; color:#CBD5E1; margin-bottom:5px; }
+    .field input { width:100%; padding:10px; border-radius:9px; border:1px solid #334155; background:#0F172A; color:#fff; font-size:0.95rem; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:22px; overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+    th, td { padding:13px 10px; border-bottom:1px solid var(--border); text-align:right; }
+    th:first-child, td:first-child { text-align:left; font-weight:700; }
+    th { color:var(--muted); font-size:0.78rem; text-transform:uppercase; }
+    .best { background:rgba(16,185,129,0.12); }
+    .badge { display:inline-block; background:#065F46; color:#A7F3D0; font-size:0.7rem; padding:2px 7px; border-radius:999px; margin-left:6px; font-weight:800; }
+    .upsell { margin-top:26px; background:linear-gradient(135deg,#312E81,#0F172A); border:1px solid rgba(250,204,21,.4); border-radius:18px; padding:26px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .links { margin-top:28px; text-align:center; color:var(--muted); font-size:0.86rem; }
+    .links a { color:#38BDF8; text-decoration:none; margin:0 8px; }
+    @media (max-width:860px){ .inputs { grid-template-columns:1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    🚀 Product Hunt Launch Special: Use code <span style="background:rgba(0,0,0,.28);padding:2px 7px;border-radius:5px;font-family:monospace;">PH20</span> for 20% OFF EcomProfit OS ($9.60) or All-Access Bundle ($19.20) →
+    <a href="https://sellerprohq.gumroad.com/l/ecomprofit-os-2026/PH20" target="_blank" rel="noopener">Get EcomProfit OS</a>
+  </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">⚖️ Marketplace Fee Comparison Calculator (2026)</div>
+      <a class="cta" href="https://sellerprohq.gumroad.com/l/ecomprofit-os-2026/PH20" target="_blank" rel="noopener">Download Full Excel/Sheets OS ($9.60) →</a>
+    </header>
+
+    <h1 style="font-size:clamp(1.6rem,3.2vw,2.2rem); margin-bottom:8px;">Shopify vs. Amazon vs. Etsy vs. eBay: Where Do You Keep the Most Profit?</h1>
+    <p style="color:var(--muted); margin-bottom:20px;">Enter your product economics once and instantly compare net profit per order and monthly take-home across 5 major channels.</p>
+
+    <div class="inputs">
+      <div class="field"><label>Selling Price ($)</label><input id="price" type="number" value="49" step="1" /></div>
+      <div class="field"><label>Product COGS ($)</label><input id="cogs" type="number" value="13" step="0.5" /></div>
+      <div class="field"><label>Shipping + Pack ($)</label><input id="ship" type="number" value="5.5" step="0.5" /></div>
+      <div class="field"><label>Ad CPA / Order ($)</label><input id="ads" type="number" value="8" step="0.5" /></div>
+      <div class="field"><label>Monthly Orders</label><input id="orders" type="number" value="250" step="10" /></div>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Channel (2026 Std. Fee)</th>
+            <th>Fee / Order</th>
+            <th>Fixed Monthly</th>
+            <th>Net / Order</th>
+            <th>Net Margin</th>
+            <th>Monthly Net Profit</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <div class="upsell">
+      <div>
+        <div style="color:#FACC15; font-size:0.8rem; font-weight:800; margin-bottom:4px;">BUILT FOR MULTI-CHANNEL E-COMMERCE SELLERS</div>
+        <h3 style="font-size:1.18rem; margin-bottom:4px;">Manage 100+ SKUs, Break-Even ROAS, Ad Spend &amp; Reorder Alerts in One Sheet</h3>
+        <p style="color:#CBD5E1; font-size:0.9rem; max-width:580px;"><strong>EcomProfit OS 2026</strong> works in Excel &amp; Google Sheets with pre-wired channel fee tables, P&amp;L dashboard, and inventory reorder triggers.</p>
+      </div>
+      <a class="cta" href="https://sellerprohq.gumroad.com/l/ecomprofit-os-2026/PH20" target="_blank" rel="noopener">Get EcomProfit OS ($9.60 with PH20) →</a>
+    </div>
+
+    <div class="links">
+      More Free sellerpro Tools:
+      <a href="/solo-founder-toolkit/roas/">ROAS Calculator</a> ·
+      <a href="/solo-founder-toolkit/solobiz/">PDF Invoice Builder</a> ·
+      <a href="/solo-founder-toolkit/freelance-rate/">Freelance Rate Calculator</a> ·
+      <a href="/solo-founder-toolkit/prompts/">AI Prompt Library</a> ·
+      <a href="/solo-founder-toolkit/prompt-builder/">AI Prompt Builder</a>
+    </div>
+  </div>
+
+  <script>
+    const CHANNELS = [
+      { name: "Shopify Basic (2.9% + $0.30)", pct: 0.029, flat: 0.30, monthly: 39 },
+      { name: "Etsy (6.5% + 3% + $0.45)", pct: 0.095, flat: 0.45, monthly: 0 },
+      { name: "Gumroad (10% + $0.50)", pct: 0.10, flat: 0.50, monthly: 0 },
+      { name: "eBay Standard (13.25% + $0.30)", pct: 0.1325, flat: 0.30, monthly: 0 },
+      { name: "Amazon Referral (15% + FBA est.)", pct: 0.15, flat: 3.40, monthly: 39.99 }
+    ];
+    function render() {
+      const price = Number(document.getElementById("price").value) || 0;
+      const cogs = Number(document.getElementById("cogs").value) || 0;
+      const ship = Number(document.getElementById("ship").value) || 0;
+      const ads = Number(document.getElementById("ads").value) || 0;
+      const orders = Math.max(1, Number(document.getElementById("orders").value) || 1);
+      const calcRows = CHANNELS.map((c) => {
+        const fee = price * c.pct + c.flat;
+        const netOrder = price - cogs - ship - ads - fee;
+        const monthlyNet = netOrder * orders - c.monthly;
+        const margin = price > 0 ? ((monthlyNet / (price * orders)) * 100) : 0;
+        return { ...c, fee, netOrder, monthlyNet, margin };
+      });
+      const maxMonthly = Math.max(...calcRows.map((r) => r.monthlyNet));
+      document.getElementById("rows").innerHTML = calcRows.map((r) => `
+        <tr class="${r.monthlyNet === maxMonthly ? "best" : ""}">
+          <td>${r.name}${r.monthlyNet === maxMonthly ? '<span class="badge">HIGHEST PROFIT</span>' : ""}</td>
+          <td>$${r.fee.toFixed(2)}</td>
+          <td>$${r.monthly.toFixed(2)}</td>
+          <td style="color:${r.netOrder >= 0 ? "#34D399" : "#F87171"};font-weight:800;">$${r.netOrder.toFixed(2)}</td>
+          <td>${r.margin.toFixed(1)}%</td>
+          <td style="color:${r.monthlyNet >= 0 ? "#34D399" : "#F87171"};font-weight:900;">$${Math.round(r.monthlyNet).toLocaleString("en-US")}</td>
+        </tr>`).join("");
+    }
+    document.querySelectorAll("input").forEach((el) => el.addEventListener("input", render));
+    render();
+  </script>
+</body>
+</html>

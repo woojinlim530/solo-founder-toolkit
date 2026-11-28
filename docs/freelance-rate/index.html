@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/solo-founder-toolkit/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Freelance Hourly Rate &amp; Tax Reserve Calculator (2026) | sellerpro</title>
+  <meta name="description" content="Calculate your exact freelance hourly rate, day rate, and quarterly tax reserve from your target annual income. Free 2026 browser calculator with zero signup." />
+  <meta property="og:title" content="Free Freelance Hourly Rate &amp; Salary-to-Freelance Calculator (2026)" />
+  <meta property="og:description" content="Convert your target net income into exact freelance hourly/day rates after self-employment taxes, non-billable time, vacation, and overhead." />
+  <style>
+    :root { --bg:#0B1120; --panel:#131C31; --ink:#F8FAFC; --muted:#94A3B8; --accent:#6366F1; --green:#10B981; --yellow:#FACC15; --border:rgba(255,255,255,0.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .top-bar { background:linear-gradient(90deg,#EA580C,#4F46E5); color:#fff; text-align:center; padding:9px 14px; font-size:0.86rem; font-weight:700; }
+    .top-bar a { color:#FEF08A; text-decoration:underline; margin-left:6px; }
+    .wrap { max-width:1060px; margin:0 auto; padding:26px 20px 70px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:26px; }
+    .brand { font-weight:800; font-size:1.15rem; }
+    .cta { background:var(--green); color:#052E16; padding:10px 18px; border-radius:10px; font-weight:800; text-decoration:none; font-size:0.88rem; }
+    .hero { margin-bottom:24px; }
+    .hero h1 { font-size:clamp(1.7rem,3.4vw,2.35rem); margin-bottom:8px; }
+    .hero p { color:var(--muted); max-width:720px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:24px; }
+    .card h2 { font-size:1.08rem; margin-bottom:16px; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .field { margin-bottom:13px; }
+    .field label { display:block; font-size:0.82rem; font-weight:700; color:#CBD5E1; margin-bottom:5px; }
+    .field input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #334155; background:#0B1120; color:#fff; font-size:0.95rem; }
+    .kpi { background:linear-gradient(135deg,#312E81,#0B1120); border:1px solid rgba(99,102,241,.45); border-radius:16px; padding:22px; margin-bottom:14px; }
+    .kpi .big { font-size:2.4rem; font-weight:900; color:#34D399; }
+    .mini-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:16px; }
+    .mini { background:#0B1120; border:1px solid var(--border); border-radius:12px; padding:14px; }
+    .mini small { display:block; font-size:0.76rem; color:var(--muted); }
+    .mini strong { font-size:1.18rem; }
+    .upsell { margin-top:28px; background:linear-gradient(135deg,#1E1B4B,#0F172A); border:1px solid rgba(250,204,21,.35); border-radius:18px; padding:26px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .links { margin-top:28px; text-align:center; color:var(--muted); font-size:0.86rem; }
+    .links a { color:#38BDF8; text-decoration:none; margin:0 8px; }
+    @media (max-width:820px){ .grid,.row2 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    🚀 Product Hunt Launch Special: Use code <span style="background:rgba(0,0,0,.28);padding:2px 7px;border-radius:5px;font-family:monospace;">PH20</span> for 20% OFF SoloBiz OS ($12) or All-Access Bundle ($19.20) →
+    <a href="https://sellerprohq.gumroad.com/l/solobiz-os-2026/PH20" target="_blank" rel="noopener">Get SoloBiz OS (20% Off)</a>
+  </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">💼 Freelance Hourly Rate Calculator (2026)</div>
+      <a class="cta" href="https://sellerprohq.gumroad.com/l/solobiz-os-2026/PH20" target="_blank" rel="noopener">Get Full SoloBiz OS ($12 with PH20) →</a>
+    </header>
+
+    <div class="hero">
+      <h1>Stop Undercharging: Calculate Your True Freelance Hourly &amp; Day Rate</h1>
+      <p>Most freelancers divide a target salary by 2,080 hours and forget self-employment taxes, non-billable sales/admin time, and PTO. Enter your real numbers below.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Your Income &amp; Schedule Targets</h2>
+        <div class="row2">
+          <div class="field"><label>Target Net Take-Home / Year ($)</label><input id="netTarget" type="number" value="90000" step="1000" /></div>
+          <div class="field"><label>Annual Business Expenses ($)</label><input id="expenses" type="number" value="6000" step="250" /></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Effective Tax Rate (%)</label><input id="taxRate" type="number" value="28" step="1" min="0" max="60" /></div>
+          <div class="field"><label>Profit / Cushion Margin (%)</label><input id="margin" type="number" value="15" step="1" min="0" max="50" /></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Vacation + Holidays (Weeks/Yr)</label><input id="vacWeeks" type="number" value="4" step="1" min="0" max="20" /></div>
+          <div class="field"><label>Billable Hours / Week</label><input id="billHrs" type="number" value="25" step="1" min="5" max="60" /></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Recommended Freelance Rates</h2>
+        <div class="kpi">
+          <small style="color:#C7D2FE;">Recommended Minimum Hourly Rate</small>
+          <div id="hourlyOut" class="big">$126 / hr</div>
+          <div id="subOut" style="color:#E2E8F0; font-size:0.9rem;">Based on 1,200 billable hours/year (48 working weeks × 25 hrs)</div>
+        </div>
+        <div class="mini-grid">
+          <div class="mini"><small>Recommended Day Rate (7h)</small><strong id="dayOut" style="color:#38BDF8;">$882</strong></div>
+          <div class="mini"><small>Gross Revenue Needed / Yr</small><strong id="grossOut">$151,042</strong></div>
+          <div class="mini"><small>Quarterly Tax Reserve</small><strong id="qTaxOut" style="color:#FACC15;">$10,150 / qtr</strong></div>
+          <div class="mini"><small>Monthly Billing Target</small><strong id="monthOut" style="color:#34D399;">$12,587 / mo</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="upsell">
+      <div>
+        <div style="color:#FACC15; font-size:0.8rem; font-weight:800; margin-bottom:4px;">ALL-IN-ONE FREELANCE OPERATING SYSTEM</div>
+        <h3 style="font-size:1.18rem; margin-bottom:4px;">Track Invoices, Client Retainers, Profit Margin &amp; Quarterly Taxes Automatically</h3>
+        <p style="color:#CBD5E1; font-size:0.9rem; max-width:580px;"><strong>SoloBiz OS 2026</strong> gives you Excel + Google Sheets dashboards + offline PDF invoice builder in a one-time download — zero monthly subscriptions.</p>
+      </div>
+      <a class="cta" href="https://sellerprohq.gumroad.com/l/indie-founder-bundle/PH20" target="_blank" rel="noopener">All-Access Bundle ($19.20 with PH20) →</a>
+    </div>
+
+    <div class="links">
+      More Free sellerpro Tools:
+      <a href="/solo-founder-toolkit/solobiz/">PDF Invoice Builder</a> ·
+      <a href="/solo-founder-toolkit/roas/">ROAS Calculator</a> ·
+      <a href="/solo-founder-toolkit/fee-compare/">Marketplace Fee Compare</a> ·
+      <a href="/solo-founder-toolkit/prompts/">AI Prompt Library</a> ·
+      <a href="/solo-founder-toolkit/prompt-builder/">AI Prompt Builder</a>
+    </div>
+  </div>
+
+  <script>
+    const fmt = (n) => "$" + Math.round(n).toLocaleString("en-US");
+    function calc() {
+      const net = Number(document.getElementById("netTarget").value) || 0;
+      const exp = Number(document.getElementById("expenses").value) || 0;
+      const tax = Math.min(0.65, Math.max(0, (Number(document.getElementById("taxRate").value) || 0) / 100));
+      const margin = Math.max(0, (Number(document.getElementById("margin").value) || 0) / 100);
+      const vac = Math.min(50, Math.max(0, Number(document.getElementById("vacWeeks").value) || 0));
+      const hrsWk = Math.max(1, Number(document.getElementById("billHrs").value) || 1);
+      const workWeeks = Math.max(1, 52 - vac);
+      const billableHours = workWeeks * hrsWk;
+      const preTaxProfit = net / Math.max(0.1, 1 - tax);
+      const baseGross = preTaxProfit + exp;
+      const targetGross = baseGross * (1 + margin);
+      const hourly = targetGross / billableHours;
+      const annualTax = (targetGross - exp) * tax;
+      document.getElementById("hourlyOut").textContent = `${fmt(hourly)} / hr`;
+      document.getElementById("subOut").textContent = `Based on ${billableHours.toLocaleString()} billable hours/year (${workWeeks} working weeks × ${hrsWk} hrs)`;
+      document.getElementById("dayOut").textContent = fmt(hourly * 7);
+      document.getElementById("grossOut").textContent = fmt(targetGross);
+      document.getElementById("qTaxOut").textContent = `${fmt(annualTax / 4)} / qtr`;
+      document.getElementById("monthOut").textContent = `${fmt(targetGross / 12)} / mo`;
+    }
+    document.querySelectorAll("input").forEach((el) => el.addEventListener("input", calc));
+    calc();
+  </script>
+</body>
+</html>

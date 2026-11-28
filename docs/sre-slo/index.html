@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/solo-founder-toolkit/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free SLO Error Budget Calculator &amp; Prometheus Burn-Rate Alert Generator (2026)</title>
+  <meta name="description" content="Calculate allowed monthly downtime, error budget, and instantly generate Google SRE multi-window Prometheus burn-rate alert rules for 99.9%, 99.95%, or 99.99% SLOs." />
+  <style>
+    :root { --bg:#0B1120; --panel:#131C31; --ink:#F8FAFC; --muted:#94A3B8; --accent:#6366F1; --green:#10B981; --yellow:#FACC15; --border:rgba(255,255,255,0.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .top-bar { background:linear-gradient(90deg,#EA580C,#4F46E5); color:#fff; text-align:center; padding:9px 14px; font-size:0.86rem; font-weight:700; }
+    .top-bar a { color:#FEF08A; text-decoration:underline; margin-left:6px; }
+    .wrap { max-width:1080px; margin:0 auto; padding:26px 20px 70px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:24px; }
+    .brand { font-weight:800; font-size:1.15rem; }
+    .cta { background:var(--green); color:#052E16; padding:10px 18px; border-radius:10px; font-weight:800; text-decoration:none; font-size:0.88rem; }
+    .grid { display:grid; grid-template-columns:1fr 1.15fr; gap:22px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:22px; }
+    .presets { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .pbtn { background:#0B1120; border:1px solid var(--border); color:#CBD5E1; padding:6px 12px; border-radius:999px; font-size:0.82rem; font-weight:700; cursor:pointer; }
+    .pbtn.active { background:#312E81; border-color:#818CF8; color:#fff; }
+    .field { margin-bottom:12px; }
+    .field label { display:block; font-size:0.8rem; font-weight:700; color:#CBD5E1; margin-bottom:4px; }
+    .field input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #334155; background:#0B1120; color:#fff; font-size:0.94rem; }
+    .mini-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+    .mini { background:#0B1120; border:1px solid var(--border); border-radius:12px; padding:13px; }
+    .mini small { display:block; font-size:0.75rem; color:var(--muted); }
+    .mini strong { font-size:1.12rem; color:#34D399; }
+    pre { background:#060A14; border:1px solid rgba(99,102,241,0.4); border-radius:12px; padding:14px; font-size:0.8rem; color:#CBD5E1; overflow-x:auto; max-height:360px; margin-bottom:12px; }
+    .btn { background:var(--accent); color:#fff; border:none; padding:10px 16px; border-radius:10px; font-weight:800; cursor:pointer; width:100%; }
+    .upsell { margin-top:26px; background:linear-gradient(135deg,#312E81,#0F172A); border:1px solid rgba(52,211,153,.45); border-radius:18px; padding:26px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .links { margin-top:28px; text-align:center; color:var(--muted); font-size:0.86rem; }
+    .links a { color:#38BDF8; text-decoration:none; margin:0 8px; }
+    @media (max-width:840px){ .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    🚀 New DevOps Release: Get the complete SaaS Deploy &amp; SRE Starter Pack ($15.20 with code PH20 — 20% OFF) →
+    <a href="https://sellerprohq.gumroad.com/l/sre-deploy-pack/PH20" target="_blank" rel="noopener">Get Starter Pack</a>
+  </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">🛡️ SLO Error Budget &amp; Prometheus Burn-Rate Generator</div>
+      <a class="cta" href="https://sellerprohq.gumroad.com/l/sre-deploy-pack/PH20" target="_blank" rel="noopener">Full SRE Starter Pack ($15.20) →</a>
+    </header>
+
+    <h1 style="font-size:clamp(1.6rem,3.2vw,2.2rem); margin-bottom:8px;">Calculate Error Budgets &amp; Generate Production Prometheus Burn-Rate Alerts</h1>
+    <p style="color:var(--muted); margin-bottom:20px;">Pick your availability SLO target and service metric name to compute allowed downtime and copy-ready Google SRE multi-window burn-rate YAML rules.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="presets">
+          <button class="pbtn" onclick="setSlo(99.5,this)">99.5%</button>
+          <button class="pbtn active" onclick="setSlo(99.9,this)">99.9% (Three 9s)</button>
+          <button class="pbtn" onclick="setSlo(99.95,this)">99.95%</button>
+          <button class="pbtn" onclick="setSlo(99.99,this)">99.99% (Four 9s)</button>
+        </div>
+        <div class="field"><label>Availability SLO Target (%)</label><input id="slo" type="number" value="99.9" step="0.01" min="90" max="99.999" /></div>
+        <div class="field"><label>Service Name</label><input id="svc" value="api-gateway" /></div>
+        <div class="field"><label>Prometheus Request Counter Metric</label><input id="metric" value="http_requests_total" /></div>
+        <div class="mini-grid">
+          <div class="mini"><small>Allowed Downtime / 30d</small><strong id="down30">43.2 min</strong></div>
+          <div class="mini"><small>Allowed Downtime / Year</small><strong id="down365">8.77 hrs</strong></div>
+          <div class="mini"><small>14.4x Fast-Burn Error Threshold</small><strong id="fastErr" style="color:#F87171;">1.440%</strong></div>
+          <div class="mini"><small>6.0x Slow-Burn Error Threshold</small><strong id="slowErr" style="color:#FACC15;">0.600%</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800; margin-bottom:8px;">Generated Prometheus Multi-Window Burn-Rate Rules (YAML)</div>
+        <pre id="yamlOut"></pre>
+        <button class="btn" id="copyBtn" onclick="copyYaml()">📋 Copy Prometheus alerts.yml</button>
+      </div>
+    </div>
+
+    <div class="upsell">
+      <div>
+        <div style="color:#34D399; font-size:0.8rem; font-weight:800; margin-bottom:4px;">SHIP PRODUCTION INFRASTRUCTURE IN 15 MINUTES</div>
+        <h3 style="font-size:1.18rem; margin-bottom:4px;">SaaS Deploy &amp; SRE Starter Pack 2026 ($15.20 with PH20)</h3>
+        <p style="color:#CBD5E1; font-size:0.9rem; max-width:580px;">Includes hardened Docker Compose + Nginx rate-limiting, Prometheus + Grafana SLO stack, encrypted S3/R2 Postgres backups, GitHub Actions Trivy DevSecOps CI, and a 35-Point Launch Readiness Checklist.</p>
+      </div>
+      <a class="cta" href="https://sellerprohq.gumroad.com/l/sre-deploy-pack/PH20" target="_blank" rel="noopener">Download Starter Pack ($15.20) →</a>
+    </div>
+
+    <div class="card" style="margin-top:20px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+      <div>
+        <strong style="font-size:0.98rem;">📬 Get Free Weekly DevOps &amp; Indie Founder Templates + Instant 20% Off Code</strong>
+        <p style="color:var(--muted); font-size:0.84rem;">Zero spam. Drop your email to get new free browser tools &amp; launch discounts first.</p>
+      </div>
+      <form name="sellerpro-leads" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="submitLead(event)" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <input type="hidden" name="form-name" value="sellerpro-leads" />
+        <input type="hidden" name="source_page" value="sre-slo" />
+        <input type="text" name="bot-field" style="display:none;" />
+        <input type="email" name="email" required placeholder="you@company.com" style="padding:10px 12px; border-radius:9px; border:1px solid #334155; background:#0B1120; color:#fff; min-width:220px;" />
+        <button type="submit" style="background:var(--accent); color:#fff; border:none; padding:10px 16px; border-radius:9px; font-weight:800; cursor:pointer;">Unlock PH20</button>
+        <span class="lead-msg" style="font-size:0.82rem; color:#34D399; font-weight:700;"></span>
+      </form>
+    </div>
+
+    <div class="links">
+      More Free sellerpro Tools:
+      <a href="/solo-founder-toolkit/k8s-audit/">K8s Security Auditor</a> ·
+      <a href="/solo-founder-toolkit/cron/">Cron &amp; K8s CronJob Builder</a> ·
+      <a href="/solo-founder-toolkit/env-k8s/">.env → K8s Secret Converter</a> ·
+      <a href="/solo-founder-toolkit/solobiz/">PDF Invoice Builder</a> ·
+      <a href="/solo-founder-toolkit/freelance-rate/">Freelance Rate Calculator</a> ·
+      <a href="/solo-founder-toolkit/roas/">ROAS Calculator</a> ·
+      <a href="/solo-founder-toolkit/fee-compare/">Marketplace Fee Compare</a> ·
+      <a href="/solo-founder-toolkit/prompts/">AI Prompt Library</a> ·
+      <a href="/solo-founder-toolkit/prompt-builder/">AI Prompt Builder</a> ·
+      <a href="https://ko-fi.com/sellerpro/shop" target="_blank" rel="noopener">Ko-fi Shop (Direct Stripe)</a>
+    </div>
+  </div>
+
+  <script>
+    function setSlo(v, btn) {
+      document.getElementById("slo").value = v;
+      document.querySelectorAll(".pbtn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+    function render() {
+      const slo = Math.min(99.999, Math.max(90, Number(document.getElementById("slo").value) || 99.9));
+      const svc = (document.getElementById("svc").value || "api-gateway").trim();
+      const metric = (document.getElementById("metric").value || "http_requests_total").trim();
+      const budget = (100 - slo) / 100;
+      const min30 = budget * 30 * 24 * 60;
+      const hrs365 = budget * 365 * 24;
+      const fastThresh = budget * 14.4;
+      const slowThresh = budget * 6.0;
+      document.getElementById("down30").textContent = min30 < 60 ? `${min30.toFixed(1)} min` : `${(min30 / 60).toFixed(2)} hrs`;
+      document.getElementById("down365").textContent = hrs365 < 2 ? `${(hrs365 * 60).toFixed(1)} min` : `${hrs365.toFixed(2)} hrs`;
+      document.getElementById("fastErr").textContent = `${(fastThresh * 100).toFixed(3)}%`;
+      document.getElementById("slowErr").textContent = `${(slowThresh * 100).toFixed(3)}%`;
+      document.getElementById("yamlOut").textContent = `groups:
+  - name: ${svc}_slo_burn_rate
+    rules:
+      # ${slo}% Availability SLO — 14.4x Fast Burn (2% monthly budget in 1h)
+      - alert: ${svc.replace(/[^a-zA-Z0-9]/g, "")}ErrorBudgetFastBurn
+        expr: |
+          (sum(rate(${metric}{service="${svc}",status=~"5.."}[5m])) / clamp_min(sum(rate(${metric}{service="${svc}"}[5m])), 1e-9)) > ${fastThresh.toFixed(6)}
+          and
+          (sum(rate(${metric}{service="${svc}",status=~"5.."}[1h])) / clamp_min(sum(rate(${metric}{service="${svc}"}[1h])), 1e-9)) > ${fastThresh.toFixed(6)}
+        for: 2m
+        labels:
+          severity: critical
+          service: ${svc}
+        annotations:
+          summary: "${svc} critical SLO burn rate (>14.4x)"
+
+      # ${slo}% Availability SLO — 6.0x Slow Burn (5% monthly budget in 6h)
+      - alert: ${svc.replace(/[^a-zA-Z0-9]/g, "")}ErrorBudgetSlowBurn
+        expr: |
+          (sum(rate(${metric}{service="${svc}",status=~"5.."}[30m])) / clamp_min(sum(rate(${metric}{service="${svc}"}[30m])), 1e-9)) > ${slowThresh.toFixed(6)}
+          and
+          (sum(rate(${metric}{service="${svc}",status=~"5.."}[6h])) / clamp_min(sum(rate(${metric}{service="${svc}"}[6h])), 1e-9)) > ${slowThresh.toFixed(6)}
+        for: 15m
+        labels:
+          severity: warning
+          service: ${svc}
+        annotations:
+          summary: "${svc} elevated SLO burn rate (>6x)"`;
+    }
+    function copyYaml() {
+      navigator.clipboard.writeText(document.getElementById("yamlOut").textContent);
+      const b = document.getElementById("copyBtn");
+      b.textContent = "✅ Copied alerts.yml!";
+      setTimeout(() => { b.textContent = "📋 Copy Prometheus alerts.yml"; }, 2000);
+    }
+    function submitLead(e) {
+      e.preventDefault();
+      const form = e.target;
+      const msg = form.querySelector(".lead-msg");
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)).toString()
+      }).then(() => {
+        msg.textContent = "✅ Subscribed! Use code PH20 for 20% OFF.";
+        form.reset();
+      }).catch(() => { msg.textContent = "Use code PH20 for 20% OFF!"; });
+    }
+    document.querySelectorAll("input").forEach((el) => el.addEventListener("input", render));
+    render();
+  </script>
+</body>
+</html>

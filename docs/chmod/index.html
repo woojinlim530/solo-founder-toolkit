@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/solo-founder-toolkit/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Linux Chmod Calculator &amp; Dockerfile Non-Root Permission Generator | sellerpro</title>
+  <meta name="description" content="Interactive Unix chmod octal & symbolic permission calculator with security warnings (777) and ready-to-copy hardened Dockerfile COPY --chown --chmod snippets. 100% local." />
+  <style>
+    :root { --bg:#0B1120; --panel:#131C31; --ink:#F8FAFC; --muted:#94A3B8; --accent:#6366F1; --green:#10B981; --red:#F87171; --border:rgba(255,255,255,0.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .top-bar { background:linear-gradient(90deg,#EA580C,#4F46E5); color:#fff; text-align:center; padding:9px 14px; font-size:0.86rem; font-weight:700; }
+    .top-bar a { color:#FEF08A; text-decoration:underline; margin-left:6px; }
+    .wrap { max-width:1060px; margin:0 auto; padding:26px 20px 70px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+    .brand { font-weight:800; font-size:1.15rem; }
+    .cta { background:var(--green); color:#052E16; padding:10px 18px; border-radius:10px; font-weight:800; text-decoration:none; font-size:0.88rem; }
+    .hero-box { background:var(--panel); border:1px solid rgba(99,102,241,0.45); border-radius:18px; padding:24px; margin-bottom:20px; text-align:center; }
+    .big-readout { display:flex; justify-content:center; gap:20px; flex-wrap:wrap; align-items:center; margin-bottom:14px; }
+    .octal { font-family:ui-monospace,Consolas,monospace; font-size:2.8rem; font-weight:900; color:#34D399; background:#060A14; padding:10px 26px; border-radius:14px; border:2px solid #4F46E5; }
+    .sym { font-family:ui-monospace,Consolas,monospace; font-size:2rem; font-weight:800; color:#38BDF8; background:#060A14; padding:14px 24px; border-radius:14px; border:1px solid var(--border); }
+    .presets { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+    .pbtn { background:#0B1120; border:1px solid var(--border); color:#CBD5E1; padding:6px 12px; border-radius:999px; font-size:0.8rem; font-weight:700; cursor:pointer; }
+    .pbtn:hover { border-color:#818CF8; color:#fff; }
+    .grid { display:grid; grid-template-columns:1fr 1.1fr; gap:20px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:20px; }
+    table { width:100%; border-collapse:collapse; margin-top:8px; }
+    th, td { padding:12px 8px; border-bottom:1px solid var(--border); text-align:center; }
+    th:first-child, td:first-child { text-align:left; font-weight:700; }
+    input[type="checkbox"] { width:20px; height:20px; accent-color:#10B981; cursor:pointer; }
+    pre { background:#060A14; border:1px solid rgba(99,102,241,0.35); border-radius:12px; padding:14px; font-size:0.82rem; color:#CBD5E1; overflow-x:auto; margin-bottom:12px; }
+    .btn { background:var(--accent); color:#fff; border:none; padding:10px 16px; border-radius:10px; font-weight:800; cursor:pointer; width:100%; }
+    .warn-box { margin-top:14px; padding:10px 14px; border-radius:10px; font-size:0.84rem; font-weight:700; }
+    .upsell { margin-top:24px; background:linear-gradient(135deg,#312E81,#0F172A); border:1px solid rgba(52,211,153,.45); border-radius:18px; padding:24px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .links { margin-top:28px; text-align:center; color:var(--muted); font-size:0.86rem; line-height:1.9; }
+    .links a { color:#38BDF8; text-decoration:none; margin:0 8px; }
+    @media (max-width:820px){ .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    🚀 Product Hunt Launch Special: Use code <span style="background:rgba(0,0,0,.28);padding:2px 7px;border-radius:5px;font-family:monospace;">PH20</span> for 20% OFF our SaaS Deploy &amp; SRE Pack ($15.20) →
+    <a href="https://ko-fi.com/s/3f157dbcfe" target="_blank" rel="noopener">Ko-fi (Direct Stripe)</a> ·
+    <a href="https://sellerprohq.gumroad.com/l/sre-deploy-pack/PH20" target="_blank" rel="noopener">Gumroad</a>
+  </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">🛡️ Linux Chmod &amp; Dockerfile Permission Calculator</div>
+      <a class="cta" href="https://ko-fi.com/s/3f157dbcfe" target="_blank" rel="noopener">Full SRE Pack ($15.20 with PH20) →</a>
+    </header>
+
+    <div class="hero-box">
+      <div class="big-readout">
+        <div class="octal" id="octalOut">0644</div>
+        <div class="sym" id="symOut">-rw-r--r--</div>
+      </div>
+      <div class="presets">
+        <button class="pbtn" onclick="applyOctal('600')">600 (SSH Private Key / .env)</button>
+        <button class="pbtn" onclick="applyOctal('400')">400 (Read-Only Cert)</button>
+        <button class="pbtn" onclick="applyOctal('644')">644 (Config / Web Static)</button>
+        <button class="pbtn" onclick="applyOctal('755')">755 (Executable / Dir)</button>
+        <button class="pbtn" onclick="applyOctal('750')">750 (Private Team App)</button>
+        <button class="pbtn" onclick="applyOctal('777')">777 (Danger Demo)</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2 style="font-size:1.05rem;">Permission Matrix</h2>
+        <table>
+          <thead><tr><th>Scope</th><th>Read (4)</th><th>Write (2)</th><th>Execute (1)</th></tr></thead>
+          <tbody>
+            <tr><td>Owner (u)</td><td><input type="checkbox" id="u4" onchange="calc()"></td><td><input type="checkbox" id="u2" onchange="calc()"></td><td><input type="checkbox" id="u1" onchange="calc()"></td></tr>
+            <tr><td>Group (g)</td><td><input type="checkbox" id="g4" onchange="calc()"></td><td><input type="checkbox" id="g2" onchange="calc()"></td><td><input type="checkbox" id="g1" onchange="calc()"></td></tr>
+            <tr><td>Public / Other (o)</td><td><input type="checkbox" id="o4" onchange="calc()"></td><td><input type="checkbox" id="o2" onchange="calc()"></td><td><input type="checkbox" id="o1" onchange="calc()"></td></tr>
+          </tbody>
+        </table>
+        <div id="secNote" class="warn-box"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:1.05rem; margin-bottom:10px;">CLI &amp; Hardened Dockerfile Snippets</h2>
+        <pre id="cmdOut"></pre>
+        <button class="btn" id="copyBtn" onclick="copyCmd()">📋 Copy Commands &amp; Dockerfile Snippet</button>
+      </div>
+    </div>
+
+    <div class="upsell">
+      <div>
+        <div style="color:#34D399; font-size:0.8rem; font-weight:800; margin-bottom:4px;">STOP DEBUGGING PRODUCTION DOCKER &amp; K8s PERMISSIONS</div>
+        <h3 style="font-size:1.15rem; margin-bottom:4px;">SaaS Deploy &amp; SRE Starter Pack 2026 ($15.20 with PH20)</h3>
+        <p style="color:#CBD5E1; font-size:0.9rem; max-width:580px;">Includes multi-stage non-root Dockerfiles, Terraform AWS VPC/EKS modules, hardened Helm charts, encrypted Postgres backups, and Prometheus SLO alerts.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="cta" href="https://ko-fi.com/s/3f157dbcfe" target="_blank" rel="noopener">Ko-fi Direct Stripe (PH20) →</a>
+        <a class="cta" style="background:#6366F1;color:#fff;" href="https://sellerprohq.gumroad.com/l/sre-deploy-pack/PH20" target="_blank" rel="noopener">Gumroad (PH20) →</a>
+      </div>
+    </div>
+
+    <div class="links">
+      More Free 100% Local sellerpro Tools:
+      <a href="/solo-founder-toolkit/jwt/">Local JWT Security Auditor</a> ·
+      <a href="/solo-founder-toolkit/env-k8s/">.env → K8s Secret Converter</a> ·
+      <a href="/solo-founder-toolkit/cron/">Cron &amp; K8s CronJob Builder</a> ·
+      <a href="/solo-founder-toolkit/k8s-audit/">K8s Security Auditor</a> ·
+      <a href="/solo-founder-toolkit/sre-slo/">SLO Burn-Rate Generator</a> ·
+      <a href="/solo-founder-toolkit/solobiz/">PDF Invoice Builder</a> ·
+      <a href="/solo-founder-toolkit/prompts/">AI Prompt Library</a> ·
+      <a href="https://ko-fi.com/sellerpro/shop" target="_blank" rel="noopener">Ko-fi Shop</a>
+    </div>
+  </div>
+
+  <script>
+    function applyOctal(code) {
+      const [u, g, o] = code.split("").map(Number);
+      [["u", u], ["g", g], ["o", o]].forEach(([p, val]) => {
+        document.getElementById(p + "4").checked = !!(val & 4);
+        document.getElementById(p + "2").checked = !!(val & 2);
+        document.getElementById(p + "1").checked = !!(val & 1);
+      });
+      calc();
+    }
+    function symFor(v) {
+      return (v & 4 ? "r" : "-") + (v & 2 ? "w" : "-") + (v & 1 ? "x" : "-");
+    }
+    function calc() {
+      const get = p => (document.getElementById(p + "4").checked ? 4 : 0) + (document.getElementById(p + "2").checked ? 2 : 0) + (document.getElementById(p + "1").checked ? 1 : 0);
+      const u = get("u"), g = get("g"), o = get("o");
+      const oct = `${u}${g}${o}`;
+      const sym = `-${symFor(u)}${symFor(g)}${symFor(o)}`;
+      document.getElementById("octalOut").textContent = "0" + oct;
+      document.getElementById("symOut").textContent = sym;
+
+      const note = document.getElementById("secNote");
+      if (o & 2) {
+        note.style.background = "rgba(248,113,113,0.16)";
+        note.style.border = "1px solid rgba(248,113,113,0.45)";
+        note.style.color = "#FCA5A5";
+        note.textContent = "⚠ CRITICAL SECURITY RISK: World-writable (Other Write) is enabled! Never deploy chmod 777 or 666 in production.";
+      } else if (oct === "600" || oct === "400") {
+        note.style.background = "rgba(16,185,129,0.14)";
+        note.style.border = "1px solid rgba(16,185,129,0.4)";
+        note.style.color = "#6EE7B7";
+        note.textContent = "✓ Least-privilege mode — ideal for SSH keys, TLS private keys, and .env secrets.";
+      } else {
+        note.style.background = "rgba(56,189,248,0.12)";
+        note.style.border = "1px solid rgba(56,189,248,0.35)";
+        note.style.color = "#7DD3FC";
+        note.textContent = `Standard non-world-writable mode (${oct}). Safe for typical app/config files when owned by a non-root UID.`;
+      }
+
+      document.getElementById("cmdOut").textContent = [
+        `# Apply to file or directory`,
+        `chmod ${oct} ./target-file`,
+        ``,
+        `# Recursive apply (be careful on directories vs files)`,
+        `chmod -R ${oct} ./app-dir`,
+        ``,
+        `# Hardened Multi-Stage Dockerfile (BuildKit --chown & --chmod)`,
+        `COPY --chown=10001:10001 --chmod=${oct} ./app /app`,
+        `USER 10001:10001`
+      ].join("\n");
+    }
+    function copyCmd() {
+      navigator.clipboard.writeText(document.getElementById("cmdOut").textContent).then(() => {
+        const b = document.getElementById("copyBtn");
+        b.textContent = "✅ Copied!";
+        setTimeout(() => b.textContent = "📋 Copy Commands & Dockerfile Snippet", 2000);
+      });
+    }
+    applyOctal("644");
+  </script>
+</body>
+</html>

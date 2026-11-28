@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/solo-founder-toolkit/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Freelance PDF Invoice Builder & Tax Reserve Calculator | SoloBiz Tools</title>
+  <meta name="description" content="Free 30-second freelance PDF invoice generator and quarterly tax reserve calculator. Zero signups, 100% private in your browser." />
+  <meta property="og:title" content="SoloBiz Free Tools — Instant PDF Invoice Builder & Freelance Tax Calculator" />
+  <meta property="og:description" content="Generate clean PDF invoices in 30 seconds and calculate your true freelance take-home pay & tax reserve for free." />
+  <style>
+    :root {
+      --bg: #F8FAFC; --surface: #FFFFFF; --ink: #0F172A; --muted: #64748B;
+      --accent: #4F46E5; --green: #059669; --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+    header { background: #0F172A; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 1.1rem; font-weight: 800; }
+    header span { font-size: 0.78rem; background: #4F46E5; padding: 4px 10px; border-radius: 999px; font-weight: 700; }
+    .wrap { max-width: 1100px; margin: 24px auto; padding: 0 20px 60px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+    .tab { padding: 10px 20px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; color: var(--muted); }
+    .tab.active { background: #0F172A; color: #fff; border-color: #0F172A; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .card h2 { font-size: 1.08rem; margin-bottom: 16px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .field input, .field select { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 9px; font-size: 0.94rem; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn { padding: 10px 16px; border-radius: 9px; border: none; font-weight: 700; cursor: pointer; font-size: 0.88rem; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-outline { background: #F1F5F9; color: var(--ink); }
+    .paper { background: #fff; border: 1px solid #CBD5E1; border-radius: 14px; padding: 32px; }
+    .paper-head { display: flex; justify-content: space-between; border-bottom: 2px solid #0F172A; padding-bottom: 16px; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 12px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: #F8FAFC; font-size: 0.78rem; color: var(--muted); text-transform: uppercase; }
+    .kpi-box { background: linear-gradient(135deg, #312E81, #0F172A); color: #fff; border-radius: 14px; padding: 22px; margin-bottom: 16px; }
+    .kpi-box .big { font-size: 2.2rem; font-weight: 900; color: #34D399; }
+    .mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .mini { background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .mini small { display: block; font-size: 0.76rem; color: var(--muted); }
+    .mini strong { font-size: 1.15rem; }
+    @media (max-width: 820px) { .grid, .mini-grid { grid-template-columns: 1fr; } }
+    @media print { .no-print { display: none !important; } body { background: #fff; } .paper { border: none; padding: 0; } }
+  </style>
+</head>
+<body>
+  <div class="no-print" style="background:linear-gradient(90deg,#EA580C,#4F46E5);color:#fff;text-align:center;padding:9px 14px;font-size:0.86rem;font-weight:700;">
+    🚀 Product Hunt Launch Special: Use code <span style="background:rgba(0,0,0,.28);padding:2px 7px;border-radius:5px;font-family:monospace;letter-spacing:0.5px;">PH20</span> for 20% OFF SoloBiz OS ($12) or All-Access Bundle ($19.20) →
+    <a href="https://sellerprohq.gumroad.com/l/indie-founder-bundle/PH20" target="_blank" rel="noopener" style="color:#FEF08A;text-decoration:underline;margin-left:6px;">Claim 20% Off</a>
+  </div>
+  <header class="no-print">
+    <h1>⚡ SoloBiz OS — Offline Invoice & Profit Toolkit</h1>
+    <span>100% Local · Zero Subscriptions</span>
+  </header>
+
+  <main class="wrap">
+    <div class="tabs no-print">
+      <button class="tab active" onclick="showTab('inv', this)">🧾 Instant PDF Invoice Builder</button>
+      <button class="tab" onclick="showTab('tax', this)">💰 Freelance Tax & Hourly Rate Calculator</button>
+    </div>
+
+    <section id="tab-inv" class="panel active">
+      <div class="grid">
+        <div class="card no-print">
+          <h2>Invoice Details</h2>
+          <div class="row2">
+            <div class="field"><label>Your Business / Name</label><input id="fromName" value="Studio Flow LLC" oninput="renderInv()" /></div>
+            <div class="field"><label>Your Email</label><input id="fromEmail" value="billing@studioflow.co" oninput="renderInv()" /></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label>Bill To (Client)</label><input id="toClient" value="Acme Ventures Inc." oninput="renderInv()" /></div>
+            <div class="field"><label>Invoice #</label><input id="invNo" value="INV-2026-041" oninput="renderInv()" /></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label>Issue Date</label><input id="invDate" type="date" oninput="renderInv()" /></div>
+            <div class="field"><label>Tax Rate (%)</label><input id="taxPct" type="number" value="0" min="0" max="30" step="0.5" oninput="renderInv()" /></div>
+          </div>
+          <div class="field"><label>Currency</label>
+            <select id="curr" onchange="renderInv()">
+              <option value="$">USD ($)</option>
+              <option value="€">EUR (€)</option>
+              <option value="£">GBP (£)</option>
+            </select>
+          </div>
+          <div id="invItems"></div>
+          <div style="display:flex; gap:10px; margin-top:14px;">
+            <button class="btn btn-outline" onclick="addLine()">+ Add Line Item</button>
+            <button class="btn btn-primary" onclick="window.print()">🖨 Save as PDF / Print</button>
+          </div>
+        </div>
+        <div class="paper" id="invPaper"></div>
+      </div>
+    </section>
+
+    <section id="tab-tax" class="panel">
+      <div class="grid">
+        <div class="card">
+          <h2>Annual Income & Tax Reserve Planner</h2>
+          <div class="row2">
+            <div class="field"><label>Monthly Gross Revenue ($)</label><input id="mRev" type="number" value="6500" oninput="calcTax()" /></div>
+            <div class="field"><label>Monthly Business Expenses ($)</label><input id="mExp" type="number" value="850" oninput="calcTax()" /></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label>Tax Reserve Rate (%)</label><input id="tRate" type="number" value="25" oninput="calcTax()" /></div>
+            <div class="field"><label>Billable Hours / Week</label><input id="bHrs" type="number" value="28" oninput="calcTax()" /></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Your True Take-Home Numbers</h2>
+          <div class="kpi-box">
+            <small>Monthly Net Take-Home (After Expenses & Tax Reserve)</small>
+            <div class="big" id="netTake">$4,238</div>
+            <div id="effRate" style="font-size:0.9rem; color:#CBD5E1;">Effective Net Hourly Rate: $37.84/hr</div>
+          </div>
+          <div class="mini-grid">
+            <div class="mini"><small>Monthly Profit</small><strong id="mProf">$5,650</strong></div>
+            <div class="mini"><small>Set Aside for Taxes</small><strong id="mTax" style="color:#DC2626;">$1,413</strong></div>
+            <div class="mini"><small>Projected Annual Net</small><strong id="aNet" style="color:#059669;">$50,850</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="no-print" style="margin-top:28px; background:linear-gradient(135deg,#1E1B4B,#0F172A); color:#fff; border-radius:16px; padding:26px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap;">
+      <div>
+        <div style="color:#FACC15; font-size:0.8rem; font-weight:800; margin-bottom:4px;">ZERO-SUBSCRIPTION TOOLKITS</div>
+        <h3 style="font-size:1.15rem; margin-bottom:4px;">Want the Full 4-Tab Excel &amp; Google Sheets Profit/Tax OS ($15) or 1-Click AI Prompt Chrome Extension ($9)?</h3>
+        <p style="color:#CBD5E1; font-size:0.88rem;">One-time payment. Own your spreadsheet, offline invoice app, and local Chrome extension forever.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="https://sellerprohq.gumroad.com/l/solobiz-os-2026" target="_blank" rel="noopener" style="background:#4F46E5; color:#fff; padding:11px 18px; border-radius:10px; font-weight:800; text-decoration:none; font-size:0.88rem;">SoloBiz OS ($15) →</a>
+        <a href="https://sellerprohq.gumroad.com/l/ecomprofit-os-2026" target="_blank" rel="noopener" style="background:#0EA5E9; color:#fff; padding:11px 18px; border-radius:10px; font-weight:800; text-decoration:none; font-size:0.88rem;">EcomProfit OS ($12) →</a>
+        <a href="https://sellerprohq.gumroad.com/l/promptvault-pro" target="_blank" rel="noopener" style="background:#10B981; color:#052E16; padding:11px 18px; border-radius:10px; font-weight:800; text-decoration:none; font-size:0.88rem;">PromptVault Pro ($9) →</a>
+        <a href="/solo-founder-toolkit/prompts/" style="background:#334155; color:#fff; padding:11px 16px; border-radius:10px; font-weight:700; text-decoration:none; font-size:0.88rem;">Free AI Prompts →</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showTab(id, el) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      el.classList.add('active');
+    }
+
+    let lines = [
+      { desc: 'Landing Page Design & Responsive Build', qty: 1, rate: 850 },
+      { desc: 'Google Sheets Automation & CRM Sync', qty: 1, rate: 350 }
+    ];
+    document.getElementById('invDate').value = new Date().toISOString().slice(0, 10);
+
+    function renderEditor() {
+      document.getElementById('invItems').innerHTML = lines.map((l, i) => `
+        <div style="display:grid; grid-template-columns:2fr 0.6fr 1fr auto; gap:6px; margin-bottom:8px;">
+          <input value="${l.desc}" oninput="lines[${i}].desc=this.value;renderInv()" style="padding:8px;border:1px solid #E2E8F0;border-radius:8px;" />
+          <input type="number" value="${l.qty}" min="1" oninput="lines[${i}].qty=Number(this.value)||1;renderInv()" style="padding:8px;border:1px solid #E2E8F0;border-radius:8px;" />
+          <input type="number" value="${l.rate}" oninput="lines[${i}].rate=Number(this.value)||0;renderInv()" style="padding:8px;border:1px solid #E2E8F0;border-radius:8px;" />
+          <button onclick="lines.splice(${i},1);renderEditor();renderInv()" style="padding:6px 10px;border:none;background:#FEE2E2;color:#991B1B;border-radius:8px;cursor:pointer;">✕</button>
+        </div>
+      `).join('');
+    }
+    function addLine() { lines.push({ desc: 'Consulting / Extra Deliverable', qty: 1, rate: 200 }); renderEditor(); renderInv(); }
+
+    function renderInv() {
+      const c = document.getElementById('curr').value;
+      const sub = lines.reduce((s, l) => s + l.qty * l.rate, 0);
+      const tPct = Number(document.getElementById('taxPct').value) || 0;
+      const tax = sub * (tPct / 100);
+      const tot = sub + tax;
+      document.getElementById('invPaper').innerHTML = `
+        <div class="paper-head">
+          <div><h2 style="font-size:1.7rem;letter-spacing:0.08em;">INVOICE</h2><div style="color:#64748B;font-size:0.86rem;">#${document.getElementById('invNo').value} · ${document.getElementById('invDate').value}</div></div>
+          <div style="text-align:right;"><strong>${document.getElementById('fromName').value}</strong><div style="color:#64748B;font-size:0.86rem;">${document.getElementById('fromEmail').value}</div></div>
+        </div>
+        <p style="margin-bottom:16px;"><strong>Bill To:</strong> ${document.getElementById('toClient').value}</p>
+        <table>
+          <thead><tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead>
+          <tbody>${lines.map(l => `<tr><td>${l.desc}</td><td>${l.qty}</td><td>${c}${l.rate.toLocaleString()}</td><td><strong>${c}${(l.qty*l.rate).toLocaleString()}</strong></td></tr>`).join('')}</tbody>
+        </table>
+        <div style="margin-top:20px; text-align:right; font-size:0.95rem;">
+          <div>Subtotal: ${c}${sub.toLocaleString()}</div>
+          ${tPct > 0 ? `<div>Tax (${tPct}%): ${c}${tax.toFixed(2)}</div>` : ''}
+          <div style="font-size:1.35rem; font-weight:900; color:#4F46E5; margin-top:6px;">Total Due: ${c}${tot.toLocaleString(undefined,{maximumFractionDigits:2})}</div>
+        </div>
+        <p style="margin-top:28px; padding-top:12px; border-top:1px solid #E2E8F0; font-size:0.82rem; color:#64748B;">Payment due within 14 days. Thank you for your business!</p>
+      `;
+    }
+
+    function calcTax() {
+      const rev = Number(document.getElementById('mRev').value) || 0;
+      const exp = Number(document.getElementById('mExp').value) || 0;
+      const tr = Number(document.getElementById('tRate').value) || 0;
+      const hrs = Math.max(1, Number(document.getElementById('bHrs').value) || 1);
+      const prof = Math.max(0, rev - exp);
+      const tax = Math.round(prof * (tr / 100));
+      const net = prof - tax;
+      const hrly = net / (hrs * 4);
+      document.getElementById('mProf').textContent = '$' + prof.toLocaleString();
+      document.getElementById('mTax').textContent = '$' + tax.toLocaleString();
+      document.getElementById('netTake').textContent = '$' + net.toLocaleString();
+      document.getElementById('aNet').textContent = '$' + (net * 12).toLocaleString();
+      document.getElementById('effRate').textContent = `Effective Net Hourly Rate: $${hrly.toFixed(2)}/hr`;
+    }
+
+    renderEditor(); renderInv(); calcTax();
+  </script>
+</body>
+</html>
