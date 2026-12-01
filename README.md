@@ -12,6 +12,7 @@ Three lightweight, 100% local, zero-dependency browser tools for freelancers, in
 - **GitHub Pages (Primary Unlimited Mirror — 22 URLs):** https://woojinlim530.github.io/solo-founder-toolkit/
 - **AWS VPC & EKS CIDR Calculator:** https://woojinlim530.github.io/solo-founder-toolkit/cidr/
 - **100% Local YAML ↔ JSON & Kubernetes Validator (New!):** https://woojinlim530.github.io/solo-founder-toolkit/yaml-json/
+- **Local AI Hardware Lab (New!):** [localaihardware.dev](https://localaihardware.dev/) — Find local AI models your PC can run & match GPU/VRAM/RAM specs to open-weight LLMs
 - **Private CBT Journal & Breathing Timer — Refruna Web Companion ([EN](https://woojinlim530.github.io/solo-founder-toolkit/cbt-journal/) · [ES](https://woojinlim530.github.io/solo-founder-toolkit/es/cbt-journal/) · [PT-BR](https://woojinlim530.github.io/solo-founder-toolkit/pt/cbt-journal/) · [KR](https://woojinlim530.github.io/solo-founder-toolkit/kr/cbt-journal/))** — paired with [Refruna: AI Reflection on iOS](https://apps.apple.com/app/id6834296619) (`refruna.com`)
 
 ## 🛠️ Included Free Tools
