@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/solo-founder-toolkit/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free 100% Local YAML ↔ JSON Converter &amp; Kubernetes Syntax Validator | sellerpro</title>
+  <meta name="description" content="Convert YAML to JSON and JSON to YAML 100% locally in your browser with zero network requests. Detects tabs, indentation errors, and validates Kubernetes / Docker Compose configs offline." />
+  <style>
+    :root { --bg:#0B1120; --panel:#131C31; --ink:#F8FAFC; --muted:#94A3B8; --accent:#6366F1; --green:#10B981; --red:#F87171; --border:rgba(255,255,255,0.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .top-bar { background:linear-gradient(90deg,#EA580C,#4F46E5); color:#fff; text-align:center; padding:9px 14px; font-size:0.86rem; font-weight:700; }
+    .top-bar a { color:#FEF08A; text-decoration:underline; margin-left:6px; }
+    .wrap { max-width:1120px; margin:0 auto; padding:26px 20px 70px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+    .brand { font-weight:800; font-size:1.15rem; }
+    .trust { display:inline-block; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.45); color:#6EE7B7; font-size:0.78rem; font-weight:700; padding:4px 10px; border-radius:999px; margin-left:8px; }
+    .cta { background:var(--green); color:#052E16; padding:10px 18px; border-radius:10px; font-weight:800; text-decoration:none; font-size:0.88rem; }
+    .toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px 18px; margin-bottom:18px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:20px; }
+    textarea { width:100%; min-height:360px; background:#060A14; border:1px solid rgba(99,102,241,0.45); border-radius:12px; padding:14px; color:#A7F3D0; font-family:ui-monospace,Consolas,monospace; font-size:0.83rem; resize:vertical; line-height:1.55; }
+    .tbtn { background:#0B1120; border:1px solid var(--border); color:#CBD5E1; padding:7px 14px; border-radius:9px; font-size:0.82rem; font-weight:700; cursor:pointer; }
+    .tbtn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .btn { background:var(--accent); color:#fff; border:none; padding:10px 16px; border-radius:10px; font-weight:800; cursor:pointer; width:100%; margin-top:10px; }
+    .status { padding:9px 12px; border-radius:10px; font-size:0.82rem; font-weight:700; margin-top:10px; }
+    .st-ok { background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.4); color:#6EE7B7; }
+    .st-err { background:rgba(248,113,113,0.16); border:1px solid rgba(248,113,113,0.45); color:#FCA5A5; }
+    .upsell { margin-top:24px; background:linear-gradient(135deg,#312E81,#0F172A); border:1px solid rgba(52,211,153,.45); border-radius:18px; padding:24px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .links { margin-top:28px; text-align:center; color:var(--muted); font-size:0.86rem; line-height:1.9; }
+    .links a { color:#38BDF8; text-decoration:none; margin:0 8px; }
+    @media (max-width:860px){ .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    🚀 Launch Special: Use code <span style="background:rgba(0,0,0,.28);padding:2px 7px;border-radius:5px;font-family:monospace;">PH20</span> for 20% OFF our SaaS Deploy &amp; SRE Pack ($15.20) →
+    <a href="https://ko-fi.com/s/3f157dbcfe" target="_blank" rel="noopener">Ko-fi (Direct Stripe)</a> ·
+    <a href="https://sellerprohq.gumroad.com/l/sre-deploy-pack/PH20" target="_blank" rel="noopener">Gumroad</a>
+  </div>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="brand">🔁 100% Local YAML ↔ JSON Converter &amp; K8s Validator</span>
+        <span class="trust">Zero Network Calls · Pure Client-Side JS</span>
+      </div>
+      <a class="cta" href="https://ko-fi.com/s/3f157dbcfe" target="_blank" rel="noopener">Full SRE Pack ($15.20 with PH20) →</a>
+    </header>
+
+    <div class="toolbar">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="tbtn active" id="mode-y2j" onclick="setMode('y2j')">YAML → JSON</button>
+        <button class="tbtn" id="mode-j2y" onclick="setMode('j2y')">JSON → YAML</button>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="tbtn" onclick="loadPreset('k8s')">K8s Deployment Preset</button>
+        <button class="tbtn" onclick="loadPreset('compose')">Docker Compose Preset</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2 id="inTitle" style="font-size:1.02rem; margin-bottom:10px;">Input YAML</h2>
+        <textarea id="inBox" oninput="convert()"></textarea>
+        <div id="statusBox" class="status st-ok">✓ Valid YAML parsed 100% locally.</div>
+      </div>
+
+      <div class="card">
+        <h2 id="outTitle" style="font-size:1.02rem; margin-bottom:10px;">Output JSON</h2>
+        <textarea id="outBox" readonly style="color:#CBD5E1;"></textarea>
+        <button class="btn" id="copyBtn" onclick="copyOut()">📋 Copy Output</button>
+      </div>
+    </div>
+
+    <div class="upsell">
+      <div>
+        <div style="color:#34D399; font-size:0.8rem; font-weight:800; margin-bottom:4px;">SHIP PRODUCTION KUBERNETES, HELM &amp; TERRAFORM IN 15 MINUTES</div>
+        <h3 style="font-size:1.15rem; margin-bottom:4px;">SaaS Deploy &amp; SRE Starter Pack 2026 ($15.20 with PH20)</h3>
+        <p style="color:#CBD5E1; font-size:0.9rem; max-width:580px;">Hardened Docker + Nginx stack, modular Terraform AWS VPC/EKS + IRSA, hardened Helm charts, encrypted S3/R2 Postgres backups, and Prometheus SLO burn-rate alerts.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="cta" href="https://ko-fi.com/s/3f157dbcfe" target="_blank" rel="noopener">Ko-fi Direct Stripe (PH20) →</a>
+        <a class="cta" style="background:#6366F1;color:#fff;" href="https://sellerprohq.gumroad.com/l/sre-deploy-pack/PH20" target="_blank" rel="noopener">Gumroad (PH20) →</a>
+      </div>
+    </div>
+
+    <div class="links">
+      More Free 100% Local sellerpro Tools:
+      <a href="/solo-founder-toolkit/env-k8s/">.env → K8s Secret Converter</a> ·
+      <a href="/solo-founder-toolkit/cron/">Cron &amp; K8s CronJob Builder</a> ·
+      <a href="/solo-founder-toolkit/k8s-audit/">K8s Security Auditor</a> ·
+      <a href="/solo-founder-toolkit/jwt/">JWT Security Auditor</a> ·
+      <a href="/solo-founder-toolkit/chmod/">Chmod &amp; Dockerfile Calc</a> ·
+      <a href="/solo-founder-toolkit/cidr/">AWS VPC CIDR Calc</a> ·
+      <a href="/solo-founder-toolkit/cbt-journal/">Private CBT Journal (Refruna)</a> ·
+      <a href="https://ko-fi.com/sellerpro/shop" target="_blank" rel="noopener">Ko-fi Shop</a>
+    </div>
+  </div>
+
+  <script>
+    let mode = "y2j";
+
+    function stripComment(line) {
+      let inS = false, inD = false;
+      for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (c === "'" && !inD) inS = !inS;
+        else if (c === '"' && !inS) inD = !inD;
+        else if (c === "#" && !inS && !inD && (i === 0 || line[i - 1] === " ")) return line.slice(0, i);
+      }
+      return line;
+    }
+
+    function parseScalar(raw) {
+      const s = raw.trim();
+      if (s === "" || s === "null" || s === "~") return null;
+      if (s === "true") return true;
+      if (s === "false") return false;
+      if (/^-?\d+(\.\d+)?$/.test(s)) return Number(s);
+      if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) return s.slice(1, -1);
+      if (s.startsWith("[") && s.endsWith("]")) {
+        const inner = s.slice(1, -1).trim();
+        return inner ? inner.split(",").map(x => parseScalar(x)) : [];
+      }
+      if (s.startsWith("{") && s.endsWith("}")) {
+        try { return JSON.parse(s); } catch { return s; }
+      }
+      return s;
+    }
+
+    function splitKV(text) {
+      let inS = false, inD = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (c === "'" && !inD) inS = !inS;
+        else if (c === '"' && !inS) inD = !inD;
+        else if (c === ":" && !inS && !inD && (i + 1 === text.length || text[i + 1] === " ")) {
+          return [text.slice(0, i).trim(), text.slice(i + 1).trim()];
+        }
+      }
+      return null;
+    }
+
+    function parseYamlLines(text) {
+      const lines = [];
+      const rawLines = text.split(/\r?\n/);
+      for (let idx = 0; idx < rawLines.length; idx++) {
+        const raw = rawLines[idx];
+        if (/^\s*\t/.test(raw)) throw new Error(`Tab indentation detected at line ${idx + 1} (YAML requires spaces).`);
+        const cleaned = stripComment(raw);
+        if (!cleaned.trim() || cleaned.trim() === "---") continue;
+        const indent = cleaned.match(/^ */)[0].length;
+        lines.push({ indent, text: cleaned.trim(), lineNo: idx + 1 });
+      }
+      let pos = 0;
+
+      function parseBlock(minIndent) {
+        if (pos >= lines.length) return {};
+        if (lines[pos].text.startsWith("- ") || lines[pos].text === "-") return parseSeq(lines[pos].indent);
+        return parseMap(lines[pos].indent);
+      }
+
+      function parseSeq(baseIndent) {
+        const arr = [];
+        while (pos < lines.length && lines[pos].indent === baseIndent && (lines[pos].text.startsWith("- ") || lines[pos].text === "-")) {
+          const itemLine = lines[pos];
+          const after = itemLine.text.slice(1).trim();
+          pos++;
+          if (!after) {
+            if (pos < lines.length && lines[pos].indent > baseIndent) arr.push(parseBlock(lines[pos].indent));
+            else arr.push(null);
+          } else {
+            const kv = splitKV(after);
+            if (kv) {
+              const obj = {};
+              const [k, v] = kv;
+              if (v === "") {
+                if (pos < lines.length && lines[pos].indent > baseIndent) obj[k] = parseBlock(lines[pos].indent);
+                else obj[k] = null;
+              } else {
+                obj[k] = parseScalar(v);
+              }
+              if (pos < lines.length && lines[pos].indent > baseIndent) {
+                const rest = parseMap(lines[pos].indent);
+                Object.assign(obj, rest);
+              }
+              arr.push(obj);
+            } else {
+              arr.push(parseScalar(after));
+            }
+          }
+        }
+        return arr;
+      }
+
+      function parseMap(baseIndent) {
+        const obj = {};
+        while (pos < lines.length && lines[pos].indent >= baseIndent) {
+          if (lines[pos].indent > baseIndent) throw new Error(`Unexpected indentation near line ${lines[pos].lineNo}: "${lines[pos].text}"`);
+          if (lines[pos].text.startsWith("- ") || lines[pos].text === "-") break;
+          const cur = lines[pos];
+          const kv = splitKV(cur.text);
+          if (!kv) throw new Error(`Invalid key:value syntax at line ${cur.lineNo}: "${cur.text}"`);
+          pos++;
+          const [k, v] = kv;
+          if (v === "") {
+            if (pos < lines.length && lines[pos].indent > baseIndent) obj[k] = parseBlock(lines[pos].indent);
+            else obj[k] = null;
+          } else {
+            obj[k] = parseScalar(v);
+          }
+        }
+        return obj;
+      }
+
+      return lines.length ? parseBlock(lines[0].indent) : {};
+    }
+
+    function toYaml(val, indent = 0) {
+      const sp = "  ".repeat(indent);
+      if (val === null || val === undefined) return "null";
+      if (typeof val === "boolean" || typeof val === "number") return String(val);
+      if (typeof val === "string") {
+        return (/[:#\[\]\{\},&*!|>'"%@`]|^\s|\s$/.test(val) || val === "") ? JSON.stringify(val) : val;
+      }
+      if (Array.isArray(val)) {
+        if (!val.length) return "[]";
+        return val.map(item => {
+          if (item && typeof item === "object" && !Array.isArray(item)) {
+            const keys = Object.keys(item);
+            if (!keys.length) return `${sp}- {}`;
+            const first = `${sp}- ${keys[0]}: ${isPrim(item[keys[0]]) ? toYaml(item[keys[0]]) : "\n" + toYaml(item[keys[0]], indent + 2)}`;
+            const rest = keys.slice(1).map(k => `${sp}  ${k}: ${isPrim(item[k]) ? toYaml(item[k]) : "\n" + toYaml(item[k], indent + 2)}`);
+            return [first, ...rest].join("\n");
+          }
+          return `${sp}- ${isPrim(item) ? toYaml(item) : "\n" + toYaml(item, indent + 1)}`;
+        }).join("\n");
+      }
+      const keys = Object.keys(val);
+      if (!keys.length) return "{}";
+      return keys.map(k => {
+        const v = val[k];
+        if (isPrim(v) || (Array.isArray(v) && !v.length) || (v && typeof v === "object" && !Array.isArray(v) && !Object.keys(v).length)) {
+          return `${sp}${k}: ${toYaml(v)}`;
+        }
+        return `${sp}${k}:\n${toYaml(v, indent + 1)}`;
+      }).join("\n");
+    }
+    function isPrim(v) { return v === null || typeof v !== "object"; }
+
+    function setMode(m) {
+      mode = m;
+      document.getElementById("mode-y2j").classList.toggle("active", m === "y2j");
+      document.getElementById("mode-j2y").classList.toggle("active", m === "j2y");
+      document.getElementById("inTitle").textContent = m === "y2j" ? "Input YAML" : "Input JSON";
+      document.getElementById("outTitle").textContent = m === "y2j" ? "Output JSON" : "Output YAML";
+      const curOut = document.getElementById("outBox").value.trim();
+      if (curOut && !curOut.startsWith("// Error")) document.getElementById("inBox").value = curOut;
+      convert();
+    }
+
+    function loadPreset(kind) {
+      const k8sYaml = [
+        "apiVersion: apps/v1",
+        "kind: Deployment",
+        "metadata:",
+        "  name: cloudpulse-api",
+        "  namespace: production",
+        "spec:",
+        "  replicas: 3",
+        "  selector:",
+        "    matchLabels:",
+        "      app: cloudpulse-api",
+        "  template:",
+        "    spec:",
+        "      securityContext:",
+        "        runAsNonRoot: true",
+        "        runAsUser: 10001",
+        "      containers:",
+        "        - name: api",
+        "          image: ghcr.io/org/cloudpulse-api:1.4.2",
+        "          ports:",
+        "            - containerPort: 8000"
+      ].join("\n");
+      const composeYaml = [
+        "services:",
+        "  api:",
+        "    build: .",
+        "    ports:",
+        "      - \"8000:8000\"",
+        "    environment:",
+        "      PORT: 8000",
+        "      LOG_LEVEL: info",
+        "    restart: unless-stopped",
+        "  redis:",
+        "    image: redis:7-alpine",
+        "    restart: unless-stopped"
+      ].join("\n");
+      const src = kind === "k8s" ? k8sYaml : composeYaml;
+      if (mode === "y2j") {
+        document.getElementById("inBox").value = src;
+      } else {
+        document.getElementById("inBox").value = JSON.stringify(parseYamlLines(src), null, 2);
+      }
+      convert();
+    }
+
+    function convert() {
+      const raw = document.getElementById("inBox").value;
+      const st = document.getElementById("statusBox");
+      const out = document.getElementById("outBox");
+      try {
+        if (mode === "y2j") {
+          const obj = parseYamlLines(raw);
+          out.value = JSON.stringify(obj, null, 2);
+          st.className = "status st-ok";
+          st.textContent = "✓ Valid YAML parsed cleanly (0 tab errors, 100% browser-local).";
+        } else {
+          const obj = JSON.parse(raw);
+          out.value = toYaml(obj);
+          st.className = "status st-ok";
+          st.textContent = "✓ Valid JSON converted to clean 2-space YAML locally.";
+        }
+      } catch (e) {
+        st.className = "status st-err";
+        st.textContent = `⚠ Syntax Error: ${e.message}`;
+        out.value = `// Error: ${e.message}`;
+      }
+    }
+
+    function copyOut() {
+      navigator.clipboard.writeText(document.getElementById("outBox").value).then(() => {
+        const b = document.getElementById("copyBtn");
+        b.textContent = "✅ Copied!";
+        setTimeout(() => b.textContent = "📋 Copy Output", 2000);
+      });
+    }
+
+    loadPreset("k8s");
+  </script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/solo-founder-toolkit/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100% 로컬 프라이빗 CBT 사고기록지 &amp; 6원 호흡 타이머 | Refruna 웹 컴패니언</title>
+  <meta name="description" content="서버 전송·로그인·추적 없이 브라우저 안에서만 동작하는 5단계 CBT 인지행동 성찰 워크시트 & 6원 호흡 명상 타이머. iOS 온디바이스 AI 앱 Refruna 공식 웹 체험판." />
+  <link rel="canonical" href="https://woojinlim530.github.io/solo-founder-toolkit/kr/cbt-journal/" />
+  <link rel="alternate" hreflang="en" href="https://woojinlim530.github.io/solo-founder-toolkit/cbt-journal/" />
+  <link rel="alternate" hreflang="es" href="https://woojinlim530.github.io/solo-founder-toolkit/es/cbt-journal/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://woojinlim530.github.io/solo-founder-toolkit/pt/cbt-journal/" />
+  <link rel="alternate" hreflang="ko" href="https://woojinlim530.github.io/solo-founder-toolkit/kr/cbt-journal/" />
+  <link rel="alternate" hreflang="x-default" href="https://woojinlim530.github.io/solo-founder-toolkit/cbt-journal/" />
+  <style>
+    :root { --bg:#072219; --panel:#0D2E23; --card:#12382B; --ink:#FAF5E8; --muted:#B2C9BC; --mint:#9CD6B8; --accent:#005743; --border:rgba(156,214,184,0.22); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    .top-bar { background:#005743; color:#FAF5E8; text-align:center; padding:10px 14px; font-size:0.86rem; font-weight:600; border-bottom:1px solid var(--border); }
+    .top-bar a { color:#B8F2D2; text-decoration:underline; font-weight:800; margin-left:6px; }
+    .wrap { max-width:980px; margin:0 auto; padding:28px 20px 72px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:26px; }
+    .brand { font-weight:800; font-size:1.25rem; letter-spacing:-0.01em; }
+    .trust { display:inline-block; background:rgba(156,214,184,0.14); border:1px solid var(--border); color:var(--mint); font-size:0.76rem; font-weight:700; padding:4px 11px; border-radius:999px; margin-left:8px; }
+    .cta { background:var(--mint); color:#052118; padding:10px 18px; border-radius:999px; font-weight:800; text-decoration:none; font-size:0.88rem; white-space:nowrap; }
+    .grid { display:grid; grid-template-columns:1.35fr 0.9fr; gap:22px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:20px; padding:24px; }
+    .step-badge { font-size:0.76rem; font-weight:800; color:var(--mint); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px; }
+    label { display:block; font-weight:700; font-size:0.96rem; margin-bottom:6px; color:var(--ink); }
+    .hint { font-size:0.82rem; color:var(--muted); margin-bottom:8px; }
+    textarea, input[type="text"] { width:100%; background:#061A13; border:1px solid var(--border); border-radius:12px; padding:12px 14px; color:var(--ink); font-family:inherit; font-size:0.92rem; margin-bottom:16px; }
+    textarea { min-height:78px; resize:vertical; }
+    .range-row { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+    input[type="range"] { flex:1; accent-color:var(--mint); }
+    .btn { background:var(--mint); color:#052118; border:none; padding:11px 18px; border-radius:12px; font-weight:800; cursor:pointer; font-size:0.9rem; }
+    .btn-ghost { background:transparent; border:1px solid var(--border); color:var(--ink); padding:10px 16px; border-radius:12px; font-weight:700; cursor:pointer; font-size:0.86rem; }
+    .breath-wrap { text-align:center; }
+    .flower { width:190px; height:190px; margin:20px auto; position:relative; }
+    .petal { position:absolute; width:96px; height:96px; border-radius:50%; background:rgba(156,214,184,0.28); border:1px solid rgba(156,214,184,0.45); top:47px; left:47px; transition:transform 4s ease-in-out; }
+    .flower.inhale .p1 { transform:translate(0,-34px) scale(1.12); }
+    .flower.inhale .p2 { transform:translate(30px,-17px) scale(1.12); }
+    .flower.inhale .p3 { transform:translate(30px,17px) scale(1.12); }
+    .flower.inhale .p4 { transform:translate(0,34px) scale(1.12); }
+    .flower.inhale .p5 { transform:translate(-30px,17px) scale(1.12); }
+    .flower.inhale .p6 { transform:translate(-30px,-17px) scale(1.12); }
+    .phase-txt { font-size:1.1rem; font-weight:700; color:var(--mint); margin-bottom:6px; }
+    .timer-txt { font-size:2rem; font-weight:800; font-variant-numeric:tabular-nums; margin-bottom:14px; }
+    .pills { display:flex; gap:8px; justify-content:center; margin-bottom:16px; }
+    .summary-box { margin-top:16px; background:#061A13; border:1px solid var(--border); border-radius:14px; padding:16px; white-space:pre-wrap; font-size:0.86rem; color:#DDECE4; display:none; }
+    .app-banner { margin-top:26px; background:linear-gradient(135deg,#005743,#0B2E22); border:1px solid rgba(156,214,184,0.45); border-radius:22px; padding:26px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+    .disclaimer { margin-top:22px; font-size:0.78rem; color:var(--muted); text-align:center; max-width:740px; margin-left:auto; margin-right:auto; }
+    .links { margin-top:22px; text-align:center; font-size:0.84rem; color:var(--muted); }
+    .links a { color:var(--mint); text-decoration:none; margin:0 8px; }
+    @media (max-width:820px){ .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    🌿 iPhone·iPad에서 애플 온디바이스 AI(Foundation Models) CBT 가이드와 햅틱 호흡을 함께 쓰고 싶다면?
+    <a href="https://apps.apple.com/app/id6834296619" target="_blank" rel="noopener">App Store에서 Refruna 받기 ($6.99 1회 결제 · 월 구독 없음)</a> ·
+    <a href="https://refruna.com" target="_blank" rel="noopener">refruna.com</a>
+    <span style="margin-left:12px; opacity:0.9;">|</span>
+    <a href="/solo-founder-toolkit/cbt-journal/" style="text-decoration:none; margin-left:10px;">EN</a>
+    <a href="/solo-founder-toolkit/es/cbt-journal/" style="text-decoration:none; margin-left:4px;">ES</a>
+    <a href="/solo-founder-toolkit/pt/cbt-journal/" style="text-decoration:none; margin-left:4px;">PT-BR</a>
+    <a href="/solo-founder-toolkit/kr/cbt-journal/" style="text-decoration:none; margin-left:4px; background:rgba(0,0,0,0.28); padding:2px 7px; border-radius:6px;">KR</a>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="brand">🌿 프라이빗 CBT 사고기록지</span>
+        <span class="trust">100% 브라우저 로컬 · 서버 전송 제로</span>
+      </div>
+      <a class="cta" href="https://apps.apple.com/app/id6834296619" target="_blank" rel="noopener">Refruna iOS 받기 →</a>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h1 style="font-size:1.25rem;">5단계 CBT 인지행동 성찰 워크시트</h1>
+          <button class="btn-ghost" onclick="loadExample()">예시 불러오기</button>
+        </div>
+
+        <div class="step-badge">1 / 5 · 상황 (사실만 기록)</div>
+        <label for="s1">무슨 일이 있었나요?</label>
+        <div class="hint">상대의 속마음을 추측하지 말고, 카메라가 찍은 객관적 사실만 적어보세요.</div>
+        <textarea id="s1" placeholder="예: 팀 채팅방에 아이디어를 공유했는데 2시간 동안 아무도 답장을 하지 않았다."></textarea>
+
+        <div class="step-badge">2 / 5 · 자동적 사고 &amp; 감정</div>
+        <label for="s2">그 순간 머릿속에 어떤 생각이 스쳤나요?</label>
+        <textarea id="s2" placeholder="예: 내 아이디어가 별로여서 무시당했고, 내가 실력이 부족한가 보다."></textarea>
+
+        <div class="range-row">
+          <div style="flex:1;">
+            <label for="feeling" style="margin-bottom:4px;">가장 크게 느낀 감정</label>
+            <input id="feeling" type="text" placeholder="예: 불안함, 실망감, 위축됨" style="margin-bottom:0;" />
+          </div>
+          <div style="width:180px;">
+            <label for="intensity" style="margin-bottom:4px;">감정 강도: <span id="intVal">7</span> / 10</label>
+            <input id="intensity" type="range" min="1" max="10" value="7" oninput="document.getElementById('intVal').textContent=this.value" />
+          </div>
+        </div>
+
+        <div class="step-badge">3 / 5 · 근거 살펴보기</div>
+        <label for="s3">첫 번째 생각을 뒷받침하거나 반박하는 구체적 사실은 무엇인가요?</label>
+        <textarea id="s3" placeholder="예: 팀원 대부분이 오전 스프린트 회의 중이었고, 지난주에는 내 제안 2건이 실제 반영됐다."></textarea>
+
+        <div class="step-badge">4 / 5 · 다른 관점 시도하기</div>
+        <label for="s4">지금 알고 있는 사실만 놓고 볼 때, 또 어떤 설명이 가능할까요?</label>
+        <textarea id="s4" placeholder="예: 채팅이 조용한 건 보통 각자 집중 업무 중이라는 뜻이지 내 아이디어를 부정해서가 아니다."></textarea>
+
+        <div class="step-badge">5 / 5 · 균형 잡힌 생각 &amp; 작은 행동</div>
+        <label for="s5">조금 더 균형 잡힌 생각과 오늘 할 작은 한 걸음을 적어보세요</label>
+        <textarea id="s5" placeholder="예: 지레짐작하기 전에 내일 데일리 스탠드업에서 간단히 의견을 직접 물어보자."></textarea>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn" onclick="buildSummary()">성찰 요약 만들기</button>
+          <button class="btn-ghost" onclick="copySummary()">📋 요약 복사</button>
+          <button class="btn-ghost" onclick="clearAll()">기록 즉시 지우기</button>
+        </div>
+        <div id="summaryBox" class="summary-box"></div>
+      </div>
+
+      <div class="card breath-wrap">
+        <div class="step-badge">잠시 멈춤 &amp; 리셋</div>
+        <h2 style="font-size:1.15rem; margin-bottom:6px;">6원 꽃잎 호흡 타이머</h2>
+        <p class="hint">부드러운 꽃잎 움직임에 맞춰 편안한 속도로 호흡해 보세요.</p>
+
+        <div class="flower" id="flower">
+          <div class="petal p1"></div>
+          <div class="petal p2"></div>
+          <div class="petal p3"></div>
+          <div class="petal p4"></div>
+          <div class="petal p5"></div>
+          <div class="petal p6"></div>
+        </div>
+
+        <div class="phase-txt" id="phaseTxt">편안히 자세 잡기</div>
+        <div class="timer-txt" id="timerTxt">1:00</div>
+
+        <div class="pills">
+          <button class="btn-ghost" onclick="setMins(1)">1분</button>
+          <button class="btn-ghost" onclick="setMins(3)">3분</button>
+          <button class="btn-ghost" onclick="setMins(5)">5분</button>
+        </div>
+
+        <button class="btn" id="breathBtn" onclick="toggleBreath()" style="width:100%;">호흡 시작하기</button>
+
+        <div style="margin-top:22px; text-align:left; background:#061A13; border:1px solid var(--border); border-radius:14px; padding:16px;">
+          <div style="font-size:0.78rem; font-weight:800; color:var(--mint); margin-bottom:6px;">iPhone에서 Refruna를 쓰는 이유</div>
+          <ul style="padding-left:18px; font-size:0.84rem; color:#D8E8DF; line-height:1.7;">
+            <li><strong>온디바이스 Apple Intelligence</strong>가 사실과 해석을 기기 내부에서 즉시 분리</li>
+            <li><strong>내 글에 맞춘 CBT 질문</strong>을 외부 클라우드 전송 없이 생성</li>
+            <li><strong>후속 CBT 성찰 &amp; 로컬 검색</strong> (iCloud 백업에서도 제외)</li>
+            <li><strong>부드러운 아이폰 햅틱 호흡</strong>을 글쓰기 중에도 동시 실행</li>
+            <li><strong>$6.99 1회 결제</strong> — 계정 가입·광고·월 구독료 없음</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-banner">
+      <div>
+        <div style="color:var(--mint); font-size:0.8rem; font-weight:800; margin-bottom:4px;">REFRUNA: AI REFLECTION FOR IPHONE &amp; IPAD</div>
+        <h3 style="font-size:1.2rem; margin-bottom:6px;">잠시 숨을 고르는 작은 공간. 100% 내 기기 안에서.</h3>
+        <p style="color:#D8E8DF; font-size:0.9rem; max-width:560px;">Apple Foundation Models 프레임워크로 작동해 개인 일기가 절대 외부 서버로 나가지 않습니다. English, Español, Português (BR) 지원.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="cta" href="https://apps.apple.com/app/id6834296619" target="_blank" rel="noopener">App Store ($6.99 1회) →</a>
+        <a class="btn-ghost" style="text-decoration:none;" href="https://refruna.com" target="_blank" rel="noopener">refruna.com 방문</a>
+        <a class="btn-ghost" style="text-decoration:none;" href="https://instagram.com/refruna.ai" target="_blank" rel="noopener">@refruna.ai</a>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      <strong>개인정보 &amp; 웰빙 안내:</strong> 이 페이지에 입력하는 모든 내용은 브라우저 메모리 안에만 머물며 탭을 닫거나 지우면 즉시 사라집니다. 본 도구와 Refruna는 개인 성찰 및 일반적 웰빙 목적의 앱이며, 의학적 진단·심리치료·응급 처치를 대체하지 않습니다.
+    </p>
+
+    <div class="links">
+      <a href="https://refruna.com" target="_blank" rel="noopener">Refruna 공식 사이트</a> ·
+      <a href="https://apps.apple.com/app/id6834296619" target="_blank" rel="noopener">Refruna App Store</a> ·
+      <a href="https://instagram.com/refruna.ai" target="_blank" rel="noopener">Instagram @refruna.ai</a> ·
+      <a href="/solo-founder-toolkit/">무료 로컬 웹 도구 더 보기</a>
+    </div>
+  </div>
+
+  <script>
+    let totalSec = 60, remainSec = 60, running = false, tickInt = null, phaseInt = null, inhale = false;
+    function fmt(s) { const m = Math.floor(s / 60), r = s % 60; return `${m}:${r < 10 ? "0" : ""}${r}`; }
+    function setMins(m) { stopBreath(); totalSec = remainSec = m * 60; document.getElementById("timerTxt").textContent = fmt(remainSec); }
+    function stopBreath() {
+      running = false; clearInterval(tickInt); clearInterval(phaseInt);
+      document.getElementById("flower").classList.remove("inhale");
+      document.getElementById("phaseTxt").textContent = "편안히 자세 잡기";
+      document.getElementById("breathBtn").textContent = "호흡 시작하기";
+    }
+    function toggleBreath() {
+      if (running) { stopBreath(); return; }
+      if (remainSec <= 0) remainSec = totalSec;
+      running = true;
+      document.getElementById("breathBtn").textContent = "일시 정지";
+      const cycle = () => {
+        inhale = !inhale;
+        document.getElementById("flower").classList.toggle("inhale", inhale);
+        document.getElementById("phaseTxt").textContent = inhale ? "천천히 들이마세요..." : "부드럽게 내쉬세요...";
+      };
+      inhale = false; cycle();
+      phaseInt = setInterval(cycle, 4000);
+      tickInt = setInterval(() => {
+        remainSec--;
+        document.getElementById("timerTxt").textContent = fmt(Math.max(0, remainSec));
+        if (remainSec <= 0) { stopBreath(); document.getElementById("phaseTxt").textContent = "호흡 완료. 수고하셨습니다."; }
+      }, 1000);
+    }
+    function loadExample() {
+      document.getElementById("s1").value = "오늘 오전 팀 채팅방에 아이디어를 공유했는데 2시간 동안 아무도 답장을 하지 않았다.";
+      document.getElementById("s2").value = "내 아이디어가 가치가 없어서 무시당했고, 나는 이 팀에 부족한 사람인가 보다.";
+      document.getElementById("feeling").value = "실망감";
+      document.getElementById("intensity").value = 8;
+      document.getElementById("intVal").textContent = "8";
+      document.getElementById("s3").value = "팀원 대부분이 스프린트 계획 회의 중이었고, 지난주에는 내 제안 2건이 실제 서비스에 반영됐다.";
+      document.getElementById("s4").value = "채팅방이 조용한 건 보통 다들 집중 작업 중이라는 뜻이지 내 메시지를 비난하는 게 아니다.";
+      document.getElementById("s5").value = "혼자 최악을 가정하지 말고 내일 스탠드업에서 간단히 의견을 직접 물어보자.";
+      buildSummary();
+    }
+    function getSummaryText() {
+      return [
+        "=== 프라이빗 CBT 성찰 기록 ===",
+        `일시: ${new Date().toLocaleString()}`,
+        `1. 상황: ${document.getElementById("s1").value.trim() || "-"}`,
+        `2. 자동적 사고: ${document.getElementById("s2").value.trim() || "-"}`,
+        `   감정: ${document.getElementById("feeling").value.trim() || "-"} (${document.getElementById("intensity").value}/10)`,
+        `3. 근거: ${document.getElementById("s3").value.trim() || "-"}`,
+        `4. 다른 관점: ${document.getElementById("s4").value.trim() || "-"}`,
+        `5. 균형 잡힌 생각 & 다음 행동: ${document.getElementById("s5").value.trim() || "-"}`,
+      ].join("\n");
+    }
+    function buildSummary() { const b = document.getElementById("summaryBox"); b.textContent = getSummaryText(); b.style.display = "block"; }
+    function copySummary() { buildSummary(); navigator.clipboard.writeText(getSummaryText()); }
+    function clearAll() { ["s1","s2","s3","s4","s5","feeling"].forEach(id => document.getElementById(id).value = ""); document.getElementById("summaryBox").style.display = "none"; }
+  </script>
+</body>
+</html>
