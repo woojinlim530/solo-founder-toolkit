@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" href="/solo-founder-toolkit/favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EdgeSaaS Pro — Cloudflare Workers + D1 + Web Crypto Stripe &amp; JWT Boilerplate ($49)</title>
+  <title>EdgeSaaS Pro — Cloudflare Workers + D1 + Web Crypto Stripe &amp; JWT Boilerplate ($19 Early Bird)</title>
   <meta name="description" content="Interactive demo and architecture inspector for EdgeSaaS Pro: production Cloudflare Workers + D1 SQLite + Web Crypto Stripe webhook verifier + HS256 JWT Auth + KV rate limiter + dynamic SEO." />
   <link rel="canonical" href="https://woojinlim530.github.io/solo-founder-toolkit/edgesaas-pro/" />
   <script type="application/ld+json">
@@ -58,13 +58,13 @@
 </head>
 <body>
   <div class="bar">
-    Launch Offer: Use code <strong>PH20</strong> for 20% off EdgeSaaS Pro ($39.20 instead of $49) →
+    Product Hunt Early Bird: $19 (60% off $49) — use code <strong>PH20</strong> for $15.20 total →
     <a href="https://sellerprohq.gumroad.com/l/edgesaas-pro/PH20" target="_blank" rel="noopener">Get EdgeSaaS Pro on Gumroad</a>
   </div>
   <div class="wrap">
     <header>
       <div><span class="brand">EdgeSaaS Pro</span><span class="badge">Cloudflare Workers · D1 · Web Crypto</span></div>
-      <a class="cta" href="https://sellerprohq.gumroad.com/l/edgesaas-pro/PH20" target="_blank" rel="noopener">Download Starter ($39.20 w/ PH20) →</a>
+      <a class="cta" href="https://sellerprohq.gumroad.com/l/edgesaas-pro/PH20" target="_blank" rel="noopener">Download Starter ($15.20 w/ PH20) →</a>
     </header>
 
     <section class="hero">
@@ -81,14 +81,14 @@
       </div>
       <div class="card price-box">
         <div>
-          <div style="font-size:.82rem; font-weight:800; color:#6ee7b7; margin-bottom:6px;">ONE-TIME COMMERCIAL LICENSE</div>
-          <div class="price"><span class="strike">$49</span>$39.20</div>
-          <p style="font-size:.86rem; color:#c6dfd3; margin:8px 0 16px;">Auto-applied coupon <code>PH20</code> · Unlimited commercial client &amp; SaaS projects · Full TypeScript source + tests.</p>
+          <div style="font-size:.82rem; font-weight:800; color:#6ee7b7; margin-bottom:6px;">EARLY BIRD COMMERCIAL LICENSE ($19)</div>
+          <div class="price"><span class="strike">$49</span>$15.20</div>
+          <p style="font-size:.86rem; color:#c6dfd3; margin:8px 0 16px;">Early Bird $19 + auto-applied <code>PH20</code> ($15.20) · Unlimited commercial client &amp; SaaS projects · Full TypeScript source + tests.</p>
         </div>
         <div>
           <label for="rateInput">Your hourly engineering rate (USD)</label>
           <input id="rateInput" type="number" value="75" min="15" max="500" oninput="calcRoi()" />
-          <div id="roiOut" class="status">Saves ~28 hrs (~$2,100 of setup work vs $39.20)</div>
+          <div id="roiOut" class="status">Saves ~28 hrs (~$2,100 of setup work vs $15.20)</div>
           <div class="btn-row">
             <a class="cta" style="width:100%; text-align:center;" href="https://sellerprohq.gumroad.com/l/edgesaas-pro/PH20" target="_blank" rel="noopener">Buy EdgeSaaS Pro on Gumroad →</a>
           </div>
@@ -142,7 +142,7 @@ tests/edgesaas.test.mjs   # 5 passing test suites (node --test)</pre>
     function calcRoi() {
       const rate = Math.max(15, Number(document.getElementById('rateInput').value) || 75);
       const saved = (rate * 28).toLocaleString('en-US');
-      document.getElementById('roiOut').textContent = `Saves ~28 hrs (~$${saved} of engineering time vs $39.20)`;
+      document.getElementById('roiOut').textContent = `Saves ~28 hrs (~$${saved} of engineering time vs $15.20)`;
     }
     async function signAndVerify(tamper) {
       const secret = document.getElementById('whSecret').value;
