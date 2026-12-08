@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalLLM Cockpit — Hybrid Qwen4/Ollama Router, MCP Server &amp; Savings Simulator</title>
+  <meta name="description" content="Interactive browser simulator for LocalLLM Cockpit: test local Qwen4/Qwen3.8 vs Claude Sonnet routing rules, calculate monthly cloud API savings, inspect built-in MCP JSON-RPC tools, and plan Colab T4 GPU bursts." />
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f172a;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --blue: #38bdf8;
+      --purple: #a78bfa;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+      background: radial-gradient(circle at top right, #0f203d 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .bar {
+      background: linear-gradient(90deg, #059669, #0284c7);
+      color: #fff; text-align: center; padding: 9px 14px; font-size: 0.85rem; font-weight: 700;
+    }
+    .bar a { color: #fef08a; margin-left: 6px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 18px 44px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+    .brand { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; }
+    .badge { display: inline-block; font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; background: rgba(16,185,129,0.14); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); margin-left: 8px; }
+    .cta {
+      display: inline-block; text-decoration: none; background: var(--green); color: #052e16;
+      font-weight: 800; padding: 10px 16px; border-radius: 10px; font-size: 0.88rem;
+    }
+    .cta.secondary { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .hero { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; margin-bottom: 20px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    h1 { font-size: clamp(1.55rem, 2.7vw, 2.15rem); line-height: 1.2; margin-bottom: 12px; }
+    h2 { font-size: 1.05rem; margin-bottom: 10px; color: #f8fafc; }
+    .lead { color: #cbd5e1; font-size: 0.94rem; margin-bottom: 14px; }
+    ul { margin-left: 18px; color: #cbd5e1; font-size: 0.9rem; display: grid; gap: 7px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
+    input, textarea, select {
+      width: 100%; background: #080d19; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 11px; font-size: 0.86rem; font-family: inherit;
+    }
+    button {
+      cursor: pointer; background: #17253e; color: #e2e8f0; border: 1px solid #2b3f63;
+      border-radius: 8px; padding: 7px 12px; font-weight: 700; font-size: 0.8rem;
+    }
+    button.primary { background: var(--green); color: #052e16; border-color: var(--green); }
+    .big-num { font-size: 2.1rem; font-weight: 800; color: var(--green); font-variant-numeric: tabular-nums; }
+    .pre-box {
+      margin-top: 10px; background: #070b14; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem; color: #bae6fd; white-space: pre-wrap; max-height: 220px; overflow-y: auto;
+    }
+    .row-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .bench-strip {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px;
+    }
+    .mini { background: #091020; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .mini small { display: block; font-size: 0.74rem; color: var(--muted); }
+    .mini strong { font-size: 1.05rem; color: #f8fafc; }
+    footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 18px; }
+    footer a { color: var(--blue); text-decoration: none; margin: 0 8px; }
+    @media (max-width: 860px) { .hero, .grid-2, .bench-strip { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    Qwen4 + LocalLLM Production Stack: Launch Kit now $5 ($4 with code <strong>PH20</strong>) · Interactive Simulator Free Forever →
+    <a href="https://sellerprohq.gumroad.com/l/local-llm-selfhost-kit/PH20" target="_blank" rel="noopener">Get Production Kit ($4 w/ PH20)</a>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div><span class="brand">LocalLLM Cockpit</span><span class="badge">Hybrid Router · MCP Server · $0 Local-First</span></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="cta secondary" href="https://github.com/woojinlim530/qwen4-local-kit" target="_blank" rel="noopener">Free Qwen4 CLI (GitHub)</a>
+        <a class="cta" href="https://localaihardware.dev/models/qwen4-35b-a3b" target="_blank" rel="noopener">Size Your GPU Rig →</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <h1>Stop paying cloud token bills on prompts your local GPU or Colab T4 handles for $0.</h1>
+        <p class="lead">LocalLLM Cockpit is an OpenAI-compatible <code>/v1/chat/completions</code> hybrid proxy + MCP server with hard privacy locks, daily USD spend caps, automatic local-to-cloud failover, and live cost-savings telemetry.</p>
+        <ul>
+          <li><strong>Privacy Trigger Guardrails:</strong> Prompts touching <code>.env</code>, <code>PRIVATE_KEY</code>, or <code>SECRET</code> never leave localhost.</li>
+          <li><strong>Complexity &amp; Cap Routing:</strong> Keeps 70–85% of daily coding/docs prompts on local <code>Qwen4-35B-A3B</code> or on-demand Colab <code>T4 Qwen3.8-27B</code>; escalates huge multi-file contexts until your daily USD cap hits.</li>
+          <li><strong>4 Native MCP Tools (`stdio` + HTTP):</strong> <code>cockpit_route_preview</code>, <code>cockpit_savings_report</code>, <code>cockpit_benchmark_prompt</code>, and <code>cockpit_colab_burst_plan</code>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div style="font-size:0.78rem; font-weight:800; color:#6ee7b7; margin-bottom:4px;">MONTHLY CLOUD SAVINGS ESTIMATOR</div>
+        <div id="savedMonth" class="big-num">$139.50 / mo</div>
+        <div id="savedYear" style="font-size:0.84rem; color:#cbd5e1; margin-bottom:10px;">$1,674 / year saved vs all-cloud Sonnet 4</div>
+        <label for="callsPerDay">AI coding requests per day</label>
+        <input id="callsPerDay" type="number" value="120" min="10" max="2000" oninput="calcRoi()" />
+        <label for="localPct">Routed locally at $0 (%)</label>
+        <input id="localPct" type="range" value="75" min="10" max="95" oninput="calcRoi()" />
+        <div id="pctLabel" style="font-size:0.8rem; color:var(--blue); font-weight:700;">75% Local ($0) / 25% Cloud</div>
+        <div class="row-btns" style="margin-top:14px;">
+          <a class="cta" style="width:100%; text-align:center;" href="https://sellerprohq.gumroad.com/l/local-llm-selfhost-kit/PH20" target="_blank" rel="noopener">Get Qwen4 Self-Hosting Kit ($4 w/ PH20) →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>1. Interactive Routing Simulator</h2>
+        <div class="row-btns">
+          <button type="button" onclick="setSim('code')">Code Refactor</button>
+          <button type="button" onclick="setSim('secret')">Privacy .env Secret</button>
+          <button type="button" onclick="setSim('arch')">Huge Architecture Audit</button>
+        </div>
+        <label for="simPrompt">Prompt Preview</label>
+        <textarea id="simPrompt" rows="3" oninput="evalRoute()">Write a TypeScript Stripe webhook HMAC verifier with timingSafeEqual.</textarea>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <label for="simTokens">Prompt Tokens</label>
+            <input id="simTokens" type="number" value="480" oninput="evalRoute()" />
+          </div>
+          <div>
+            <label for="simSpend">Today's Cloud Spend ($ / $5 cap)</label>
+            <input id="simSpend" type="number" value="1.20" step="0.5" oninput="evalRoute()" />
+          </div>
+        </div>
+        <div id="routeResult" class="pre-box"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Built-In MCP Server (`node src/mcp.mjs`) &amp; Colab T4 Benchmark</h2>
+        <div class="row-btns">
+          <button type="button" class="primary" onclick="showMcp('tools')">MCP tools/list</button>
+          <button type="button" onclick="showMcp('call')">tools/call (Route Preview)</button>
+          <button type="button" onclick="showMcp('colab')">Colab T4 Burst Plan</button>
+        </div>
+        <div id="mcpOut" class="pre-box"></div>
+        <div class="bench-strip">
+          <div class="mini"><small>Verified Colab T4 (15 GB)</small><strong>7.41 tok/s</strong></div>
+          <div class="mini"><small>Model Loaded (100% GPU)</small><strong>Qwen3.8-27B</strong></div>
+          <div class="mini"><small>VRAM Footprints</small><strong>11.7 / 15.0 GB</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <a href="/solo-founder-toolkit/">← All Solo Founder Tools</a> ·
+      <a href="https://localaihardware.dev/">Local AI Hardware Lab</a> ·
+      <a href="https://github.com/woojinlim530/qwen4-local-kit" target="_blank" rel="noopener">qwen4-local-kit CLI</a>
+    </footer>
+  </div>
+
+  <script>
+    function calcRoi() {
+      const calls = Math.max(1, Number(document.getElementById('callsPerDay').value) || 120);
+      const pct = Number(document.getElementById('localPct').value) || 75;
+      document.getElementById('pctLabel').textContent = pct + '% Local ($0) / ' + (100 - pct) + '% Cloud';
+      // Avg request ~3,000 in + 800 out tokens on Sonnet (~$0.021/call counterfactual)
+      const perCallUsd = 0.021;
+      const monthlySaved = calls * 30 * (pct / 100) * perCallUsd;
+      document.getElementById('savedMonth').textContent = '$' + monthlySaved.toFixed(2) + ' / mo';
+      document.getElementById('savedYear').textContent = '$' + Math.round(monthlySaved * 12).toLocaleString('en-US') + ' / year saved vs all-cloud Sonnet 4';
+    }
+
+    function setSim(kind) {
+      const p = document.getElementById('simPrompt');
+      const t = document.getElementById('simTokens');
+      const s = document.getElementById('simSpend');
+      if (kind === 'code') {
+        p.value = 'Write a TypeScript Stripe webhook HMAC verifier with timingSafeEqual.';
+        t.value = 480; s.value = 1.2;
+      } else if (kind === 'secret') {
+        p.value = 'Check this .env config containing PRIVATE_KEY and DB password for safety.';
+        t.value = 9500; s.value = 0.5;
+      } else {
+        p.value = 'Perform an architecture-review across all 18 billing microservices.';
+        t.value = 8400; s.value = 1.2;
+      }
+      evalRoute();
+    }
+
+    function evalRoute() {
+      const prompt = document.getElementById('simPrompt').value;
+      const lower = prompt.toLowerCase();
+      const tokens = Number(document.getElementById('simTokens').value) || 0;
+      const spend = Number(document.getElementById('simSpend').value) || 0;
+      const cap = 5.0;
+      const privacy = ['secret', 'private_key', 'confidential', '.env', 'password'].find(k => lower.includes(k));
+      const cloudKw = ['deep-research', 'architecture-review', 'entire-monorepo'].find(k => lower.includes(k));
+
+      let out;
+      if (privacy) {
+        out = { target: 'local', model: 'Qwen/Qwen4-35B-A3B', reason: 'privacy_trigger', matchedRule: privacy, promptTokens: tokens, estimatedSavedUsd: 0.0294 };
+      } else if (spend >= cap) {
+        out = { target: 'local', model: 'Qwen/Qwen4-35B-A3B', reason: 'daily_cap_enforced', dailySpendUsd: spend, promptTokens: tokens, estimatedSavedUsd: 0.0294 };
+      } else if (cloudKw || tokens > 6000) {
+        out = { target: 'cloud', model: 'claude-sonnet-4', reason: cloudKw ? 'cloud_keyword' : 'complexity_threshold', promptTokens: tokens, estimatedSavedUsd: 0 };
+      } else {
+        out = { target: 'local', model: 'Qwen/Qwen4-35B-A3B', reason: 'local_default', promptTokens: tokens, estimatedSavedUsd: 0.015 };
+      }
+      document.getElementById('routeResult').textContent = JSON.stringify(out, null, 2);
+    }
+
+    function showMcp(tab) {
+      const samples = {
+        tools: {
+          jsonrpc: '2.0', id: 2,
+          result: {
+            tools: [
+              'cockpit_route_preview',
+              'cockpit_savings_report',
+              'cockpit_benchmark_prompt',
+              'cockpit_colab_burst_plan'
+            ]
+          }
+        },
+        call: {
+          jsonrpc: '2.0', id: 3,
+          result: { target: 'local', reason: 'privacy_trigger', matchedRule: '.env', estimatedSavedUsd: 0.021 }
+        },
+        colab: {
+          gpu: 'T4',
+          verifiedModel: 'hf.co/unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS',
+          verifiedSpeedTokS: 7.41,
+          vramUsedMiB: 11723,
+          commands: {
+            provision: 'wsl -d Ubuntu -- ~/.local/bin/colab new -s llm --gpu T4',
+            ask: 'python scripts/colab_llm.py ask "Run workload"',
+            stopImmediately: 'python scripts/colab_llm.py stop'
+          }
+        }
+      };
+      document.getElementById('mcpOut').textContent = JSON.stringify(samples[tab], null, 2);
+    }
+
+    calcRoi();
+    evalRoute();
+    showMcp('tools');
+  </script>
+</body>
+</html>
