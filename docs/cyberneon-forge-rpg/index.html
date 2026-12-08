@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/solo-founder-toolkit/favicon.png" />
+  <title>CyberNeon Forge — Interactive 300 Sci-Fi / Cyberpunk RPG Icons &amp; Holographic HUD Demo</title>
+  <meta name="description" content="Try 24 real transparent &amp; framed sci-fi cyberpunk RPG icons live in a playable cyberdeck inventory &amp; HUD demo. 300-icon Pro pack + Holographic 9-Slice HUD UI Kit ($12) &amp; 600-Icon Mega Bundle ($19)." />
+  <meta property="og:title" content="CyberNeon Forge — Playable Cyberpunk Inventory &amp; Holographic HUD Demo" />
+  <meta property="og:description" content="Equip plasma rifles, cybernetics, and exo-helms, inject nano-stims to refill live Shield/HP/RAM bars, and preview all 300 Sci-Fi RPG icons + Holographic UI Kit." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://woojinlim530.github.io/solo-founder-toolkit/cyberneon-forge-rpg/assets/cover_1280x720.png" />
+  <style>
+    :root {
+      --bg: #05080f;
+      --bg-panel: #0a111f;
+      --bg-slot: #0e182b;
+      --border: #164e63;
+      --cyan: #22d3ee;
+      --magenta: #e879f9;
+      --amber: #fbbf24;
+      --green: #22c55e;
+      --crimson: #f43f5e;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at 18% 0%, #0d2438 0%, #05080f 55%, #03050a 100%);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 64px; }
+
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+      padding-bottom: 18px; border-bottom: 1px solid #132a3d; margin-bottom: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .badge {
+      background: linear-gradient(135deg, #0891b2, #0e7490);
+      border: 1px solid var(--cyan);
+      color: #cffafe; font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      border: 1px solid transparent; transition: transform .15s, filter .15s;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-cyan { background: linear-gradient(135deg, #22d3ee, #0891b2); color: #04131c; border-color: #67e8f9; }
+    .btn-mega { background: linear-gradient(135deg, #10b981, #059669); color: #022c22; border-color: #6ee7b7; }
+    .btn-dark { background: #0f1b2e; color: #e2e8f0; border-color: #1e3a5f; }
+
+    .hero {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center;
+      margin-bottom: 30px;
+    }
+    .hero h1 { font-size: 2.3rem; line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 12px; }
+    .hero h1 span { color: var(--cyan); }
+    .hero p { color: var(--muted); font-size: 1.02rem; margin-bottom: 18px; max-width: 60ch; }
+    .hero-specs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .spec-pill {
+      background: #0c1729; border: 1px solid #164e63; border-radius: 6px;
+      padding: 5px 10px; font-size: 0.8rem; color: #bae6fd; font-weight: 600;
+    }
+    .hero-cover {
+      border-radius: 12px; overflow: hidden; border: 1px solid #155e75;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); background: #060b14;
+    }
+    .hero-cover img { display: block; width: 100%; height: auto; }
+
+    .sandbox {
+      background: linear-gradient(180deg, #0b1324 0%, #070d19 100%);
+      border: 1.5px solid #155e75; border-radius: 16px; padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); margin-bottom: 34px;
+    }
+    .sandbox-head {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding-bottom: 16px; border-bottom: 1px solid #132a3d; margin-bottom: 18px;
+    }
+    .sandbox-head h2 { font-size: 1.2rem; color: var(--cyan); }
+    .sandbox-head small { color: var(--muted); font-size: 0.85rem; display: block; margin-top: 2px; }
+    .toggle-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .chip-btn {
+      padding: 7px 12px; border-radius: 7px; border: 1px solid #1e3a5f;
+      background: #0d182b; color: #cbd5e1; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .chip-btn.active { background: #164e63; border-color: var(--cyan); color: #fff; }
+
+    .rpg-layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 20px; align-items: start; }
+    .hud-card { background: #08101e; border: 1px solid #164e63; border-radius: 12px; padding: 16px; }
+    .bar-group { margin-bottom: 11px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; color: #e2e8f0; }
+    .bar-track { height: 12px; border-radius: 4px; background: #111d33; border: 1px solid #1e3a5f; overflow: hidden; }
+    .bar-fill { height: 100%; transition: width 0.25s ease; }
+    .sh-fill { background: linear-gradient(90deg, #0e7490, #22d3ee); }
+    .hp-fill { background: linear-gradient(90deg, #9f1239, #f43f5e); }
+    .en-fill { background: linear-gradient(90deg, #86198f, #e879f9); }
+
+    .equip-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+    .equip-slot {
+      background: #0c1628; border: 1px solid #1e3a5f; border-radius: 10px; padding: 10px;
+      display: flex; align-items: center; gap: 10px; min-height: 76px;
+    }
+    .equip-slot img { width: 52px; height: 52px; border-radius: 6px; object-fit: contain; }
+    .equip-meta { font-size: 0.76rem; }
+    .equip-meta strong { display: block; color: var(--cyan); font-size: 0.72rem; text-transform: uppercase; }
+    .equip-meta span { color: #e2e8f0; font-weight: 600; }
+
+    .log-box {
+      margin-top: 14px; padding: 10px 12px; border-radius: 8px;
+      background: #050a14; border: 1px solid #132a3d; font-size: 0.8rem; color: #a5f3fc; min-height: 48px;
+    }
+
+    .inv-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .inv-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px;
+    }
+    .inv-item {
+      background: #0b1526; border: 1px solid #1e3a5f; border-radius: 10px; padding: 8px;
+      text-align: center; cursor: pointer; transition: transform .12s, border-color .12s;
+    }
+    .inv-item:hover { transform: translateY(-2px); border-color: var(--cyan); }
+    .inv-item.checker {
+      background-image: linear-gradient(45deg, #162033 25%, transparent 25%), linear-gradient(-45deg, #162033 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #162033 75%), linear-gradient(-45deg, transparent 75%, #162033 75%);
+      background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+    .inv-item img { width: 84px; height: 84px; object-fit: contain; display: block; margin: 0 auto 6px; }
+    .inv-name { font-size: 0.74rem; font-weight: 700; color: #f1f5f9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .inv-rar { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    .rar-common { color: #94a3b8; }
+    .rar-uncommon { color: #22c55e; }
+    .rar-rare { color: #22d3ee; }
+    .rar-epic { color: #e879f9; }
+    .rar-legendary { color: #fbbf24; }
+
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 34px; }
+    .gallery-card { background: #0a1222; border: 1px solid #155e75; border-radius: 12px; overflow: hidden; }
+    .gallery-card img { display: block; width: 100%; height: auto; }
+    .gallery-card p { padding: 12px 14px; font-size: 0.86rem; color: #cbd5e1; }
+
+    .cta-box {
+      background: linear-gradient(135deg, #0b1c2e 0%, #170f29 100%);
+      border: 1.5px solid var(--cyan); border-radius: 16px; padding: 28px; text-align: center;
+    }
+    .cta-box h2 { font-size: 1.6rem; margin-bottom: 10px; }
+    .cta-box p { color: var(--muted); max-width: 66ch; margin: 0 auto 20px; }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    @media (max-width: 880px) {
+      .hero, .rpg-layout, .gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">
+        <span>CYBERNEON FORGE</span>
+        <span class="badge">300 Sci-Fi RPG Icons + Holo HUD</span>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-dark" href="../obsidian-forge-rpg/">Fantasy Sister Pack</a>
+        <a class="btn btn-dark" href="https://github.com/woojinlim530/cyberneon-forge-rpg-icons-free" target="_blank" rel="noopener">Free 24-Icon GitHub</a>
+        <a class="btn btn-cyan" href="https://sellerprohq.gumroad.com/l/cyberneon-forge-rpg-pro/PH20" target="_blank" rel="noopener">Get Pro — $9.60 (PH20)</a>
+        <a class="btn btn-mega" href="https://sellerprohq.gumroad.com/l/rpg-600-icons-mega-bundle/PH20" target="_blank" rel="noopener">600-Icon Mega Bundle ($15.20)</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <h1>300 <span>Cyberpunk &amp; Sci-Fi</span> RPG Icons + Holographic HUD Kit</h1>
+        <p>Built for Godot 4, Unity, Unreal &amp; indie sci-fi RPGs. Crisp transparent RGBA cutouts in 512px, 256px &amp; 64px, pre-framed in 5 neon rarity tiers, plus 10 sprite atlases and a complete 9-slice Holographic HUD UI Kit (PNG + SVG).</p>
+        <div class="hero-specs">
+          <span class="spec-pill">300 Unique Sci-Fi Icons</span>
+          <span class="spec-pill">512 / 256 / 64px RGBA PNG</span>
+          <span class="spec-pill">5 Chamfered Rarity Frames</span>
+          <span class="spec-pill">10 Sprite Atlases + JSON</span>
+          <span class="spec-pill">9-Slice HUD (PNG + SVG)</span>
+          <span class="spec-pill">Commercial Royalty-Free</span>
+        </div>
+        <div class="nav-actions">
+          <a class="btn btn-cyan" href="https://sellerprohq.gumroad.com/l/cyberneon-forge-rpg-pro/PH20" target="_blank" rel="noopener">Buy CyberNeon Pro ($9.60 w/ PH20)</a>
+          <a class="btn btn-mega" href="https://sellerprohq.gumroad.com/l/rpg-600-icons-mega-bundle/PH20" target="_blank" rel="noopener">Buy 600-Icon Fantasy + Sci-Fi Bundle</a>
+          <a class="btn btn-dark" href="https://sellerprohq.gumroad.com/l/cyberneon-forge-rpg-lite" target="_blank" rel="noopener">Download 24 Free Icons</a>
+        </div>
+      </div>
+      <div class="hero-cover">
+        <img src="assets/cover_1280x720.png" alt="CyberNeon Forge 300 Sci-Fi RPG Icons Cover" />
+      </div>
+    </section>
+
+    <section class="sandbox">
+      <div class="sandbox-head">
+        <div>
+          <h2>Interactive Cyberdeck Inventory &amp; HUD Sandbox (24 Live Assets)</h2>
+          <small>Click any item to equip cyberware/weapons or use stims &amp; ordnance to test live HUD bars. Toggle raw transparent PNG vs. framed icons.</small>
+        </div>
+        <div class="toggle-row">
+          <button class="chip-btn active" id="mode-framed">Framed 256px</button>
+          <button class="chip-btn" id="mode-raw">Raw Alpha (Checkerboard)</button>
+          <button class="chip-btn" id="btn-damage">Simulate Hit (-240)</button>
+        </div>
+      </div>
+
+      <div class="rpg-layout">
+        <div class="hud-card">
+          <div class="bar-group">
+            <div class="bar-label"><span>ENERGY SHIELD</span><span id="lbl-sh">780 / 1000</span></div>
+            <div class="bar-track"><div class="bar-fill sh-fill" id="bar-sh" style="width:78%"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-label"><span>BIO INTEGRITY</span><span id="lbl-hp">820 / 1000</span></div>
+            <div class="bar-track"><div class="bar-fill hp-fill" id="bar-hp" style="width:82%"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-label"><span>CYBERDECK RAM</span><span id="lbl-en">640 / 1000</span></div>
+            <div class="bar-track"><div class="bar-fill en-fill" id="bar-en" style="width:64%"></div></div>
+          </div>
+
+          <div class="equip-grid">
+            <div class="equip-slot" id="slot-weapon"><img src="assets/ui_sample/slot_empty.png" alt="" /><div class="equip-meta"><strong>Weapon</strong><span>Unarmed</span></div></div>
+            <div class="equip-slot" id="slot-armor"><img src="assets/ui_sample/slot_empty.png" alt="" /><div class="equip-meta"><strong>Exosuit</strong><span>None</span></div></div>
+            <div class="equip-slot" id="slot-cyberware"><img src="assets/ui_sample/slot_empty.png" alt="" /><div class="equip-meta"><strong>Cyberware</strong><span>Empty</span></div></div>
+            <div class="equip-slot" id="slot-gadget"><img src="assets/ui_sample/slot_empty.png" alt="" /><div class="equip-meta"><strong>Gadget / Chip</strong><span>Empty</span></div></div>
+          </div>
+
+          <div class="log-box" id="hud-log">SYSTEM READY // Click any icon on the right to equip or inject stim.</div>
+        </div>
+
+        <div>
+          <div class="inv-controls" id="cat-filters"></div>
+          <div class="inv-grid" id="inv-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery">
+      <div class="gallery-card">
+        <img src="assets/preview_contact_sheet.png" alt="CyberNeon Forge 100-Item Contact Sheet" />
+        <p><strong>100-Item Contact Sheet Preview:</strong> 10 balanced RPG categories × 30 unique sci-fi items = 300 transparent RGBA icons.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="assets/preview_hud_mockup.png" alt="CyberNeon Forge Holographic HUD Mockup" />
+        <p><strong>Complete Holographic HUD UI Kit:</strong> 9-slice panels (PNG + SVG), 5 rarity frames, 4-state buttons, cyber slots &amp; Shield/HP/RAM bars.</p>
+      </div>
+    </section>
+
+    <section class="cta-box">
+      <h2>Ship Your Sci-Fi or Hybrid RPG Faster — Save 21% with the 600-Icon Mega Bundle</h2>
+      <p>Grab CyberNeon Forge Pro (300 Sci-Fi icons + Holo HUD) for $12 ($9.60 with code <strong>PH20</strong>), or pair it with Obsidian Forge (300 Dark Fantasy icons + Gold HUD) in the 600-Icon Mega Bundle for $19 ($15.20 with <strong>PH20</strong>).</p>
+      <div class="cta-row">
+        <a class="btn btn-cyan" href="https://sellerprohq.gumroad.com/l/cyberneon-forge-rpg-pro/PH20" target="_blank" rel="noopener">CyberNeon Pro — $9.60 (PH20)</a>
+        <a class="btn btn-mega" href="https://sellerprohq.gumroad.com/l/rpg-600-icons-mega-bundle/PH20" target="_blank" rel="noopener">600-Icon Mega Bundle — $15.20 (PH20)</a>
+        <a class="btn btn-dark" href="https://github.com/woojinlim530/cyberneon-forge-rpg-icons-free" target="_blank" rel="noopener">Free 24-Icon GitHub Repo</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const ITEMS = [
+  {
+    "slug": "plasma_revolver",
+    "name": "Plasma Revolver",
+    "category": "01_energy_weapons",
+    "catLabel": "Energy Weapons",
+    "rarity": "rare",
+    "slot": "weapon",
+    "raw": "assets/icons_256/01_energy_weapons/plasma_revolver.png",
+    "framed": "assets/icons_framed_256/01_energy_weapons/plasma_revolver.png"
+  },
+  {
+    "slug": "pulse_pistol",
+    "name": "Pulse Sidearm",
+    "category": "01_energy_weapons",
+    "catLabel": "Energy Weapons",
+    "rarity": "common",
+    "slot": "weapon",
+    "raw": "assets/icons_256/01_energy_weapons/pulse_pistol.png",
+    "framed": "assets/icons_framed_256/01_energy_weapons/pulse_pistol.png"
+  },
+  {
+    "slug": "smart_pistol",
+    "name": "Smart-Link Pistol",
+    "category": "01_energy_weapons",
+    "catLabel": "Energy Weapons",
+    "rarity": "uncommon",
+    "slot": "weapon",
+    "raw": "assets/icons_256/01_energy_weapons/smart_pistol.png",
+    "framed": "assets/icons_framed_256/01_energy_weapons/smart_pistol.png"
+  },
+  {
+    "slug": "mantis_blade",
+    "name": "Mantis Cyberblade",
+    "category": "02_melee_cyberblades",
+    "catLabel": "Cyberblades",
+    "rarity": "epic",
+    "slot": "weapon",
+    "raw": "assets/icons_256/02_melee_cyberblades/mantis_blade.png",
+    "framed": "assets/icons_framed_256/02_melee_cyberblades/mantis_blade.png"
+  },
+  {
+    "slug": "neon_chainsword",
+    "name": "Ripper Chainsword",
+    "category": "02_melee_cyberblades",
+    "catLabel": "Cyberblades",
+    "rarity": "epic",
+    "slot": "weapon",
+    "raw": "assets/icons_256/02_melee_cyberblades/neon_chainsword.png",
+    "framed": "assets/icons_framed_256/02_melee_cyberblades/neon_chainsword.png"
+  },
+  {
+    "slug": "vibro_dagger",
+    "name": "Vibro-Combat Knife",
+    "category": "02_melee_cyberblades",
+    "catLabel": "Cyberblades",
+    "rarity": "common",
+    "slot": "weapon",
+    "raw": "assets/icons_256/02_melee_cyberblades/vibro_dagger.png",
+    "framed": "assets/icons_framed_256/02_melee_cyberblades/vibro_dagger.png"
+  },
+  {
+    "slug": "cyber_visor",
+    "name": "Neon Holo-Visor",
+    "category": "03_exosuits_helmets",
+    "catLabel": "Exosuits & Helms",
+    "rarity": "common",
+    "slot": "armor",
+    "raw": "assets/icons_256/03_exosuits_helmets/cyber_visor.png",
+    "framed": "assets/icons_framed_256/03_exosuits_helmets/cyber_visor.png"
+  },
+  {
+    "slug": "eva_helmet",
+    "name": "Orbital EVA Helmet",
+    "category": "03_exosuits_helmets",
+    "catLabel": "Exosuits & Helms",
+    "rarity": "uncommon",
+    "slot": "armor",
+    "raw": "assets/icons_256/03_exosuits_helmets/eva_helmet.png",
+    "framed": "assets/icons_framed_256/03_exosuits_helmets/eva_helmet.png"
+  },
+  {
+    "slug": "tactical_helm",
+    "name": "Spec-Ops Cyber Helm",
+    "category": "03_exosuits_helmets",
+    "catLabel": "Exosuits & Helms",
+    "rarity": "rare",
+    "slot": "armor",
+    "raw": "assets/icons_256/03_exosuits_helmets/tactical_helm.png",
+    "framed": "assets/icons_framed_256/03_exosuits_helmets/tactical_helm.png"
+  },
+  {
+    "slug": "kuroshi_optic",
+    "name": "Cyber-Optic Eye",
+    "category": "04_cybernetics_implants",
+    "catLabel": "Cybernetics",
+    "rarity": "rare",
+    "slot": "cyberware",
+    "raw": "assets/icons_256/04_cybernetics_implants/kuroshi_optic.png",
+    "framed": "assets/icons_framed_256/04_cybernetics_implants/kuroshi_optic.png"
+  },
+  {
+    "slug": "neural_deck",
+    "name": "Cortex Neural Deck",
+    "category": "04_cybernetics_implants",
+    "catLabel": "Cybernetics",
+    "rarity": "epic",
+    "slot": "cyberware",
+    "raw": "assets/icons_256/04_cybernetics_implants/neural_deck.png",
+    "framed": "assets/icons_framed_256/04_cybernetics_implants/neural_deck.png"
+  },
+  {
+    "slug": "sandevistan_spine",
+    "name": "Reflex Spine Booster",
+    "category": "04_cybernetics_implants",
+    "catLabel": "Cybernetics",
+    "rarity": "legendary",
+    "slot": "cyberware",
+    "raw": "assets/icons_256/04_cybernetics_implants/sandevistan_spine.png",
+    "framed": "assets/icons_framed_256/04_cybernetics_implants/sandevistan_spine.png"
+  },
+  {
+    "slug": "combat_stim",
+    "name": "Combat Adrenaline Stim",
+    "category": "05_stims_medkits",
+    "catLabel": "Stims & Medkits",
+    "rarity": "common",
+    "slot": "consumable",
+    "raw": "assets/icons_256/05_stims_medkits/combat_stim.png",
+    "framed": "assets/icons_framed_256/05_stims_medkits/combat_stim.png"
+  },
+  {
+    "slug": "health_hypo",
+    "name": "Med-Hypo Injector",
+    "category": "05_stims_medkits",
+    "catLabel": "Stims & Medkits",
+    "rarity": "common",
+    "slot": "consumable",
+    "raw": "assets/icons_256/05_stims_medkits/health_hypo.png",
+    "framed": "assets/icons_framed_256/05_stims_medkits/health_hypo.png"
+  },
+  {
+    "slug": "nano_medkit",
+    "name": "Nano-Trauma Medkit",
+    "category": "05_stims_medkits",
+    "catLabel": "Stims & Medkits",
+    "rarity": "uncommon",
+    "slot": "consumable",
+    "raw": "assets/icons_256/05_stims_medkits/nano_medkit.png",
+    "framed": "assets/icons_framed_256/05_stims_medkits/nano_medkit.png"
+  },
+  {
+    "slug": "crimson_keycard",
+    "name": "Executive Red Keycard",
+    "category": "06_chips_keycards",
+    "catLabel": "Chips & Keycards",
+    "rarity": "rare",
+    "slot": "chip",
+    "raw": "assets/icons_256/06_chips_keycards/crimson_keycard.png",
+    "framed": "assets/icons_framed_256/06_chips_keycards/crimson_keycard.png"
+  },
+  {
+    "slug": "cyan_keycard",
+    "name": "Sector-A Keycard",
+    "category": "06_chips_keycards",
+    "catLabel": "Chips & Keycards",
+    "rarity": "common",
+    "slot": "chip",
+    "raw": "assets/icons_256/06_chips_keycards/cyan_keycard.png",
+    "framed": "assets/icons_framed_256/06_chips_keycards/cyan_keycard.png"
+  },
+  {
+    "slug": "gold_keycard",
+    "name": "Omega Vault Pass",
+    "category": "06_chips_keycards",
+    "catLabel": "Chips & Keycards",
+    "rarity": "epic",
+    "slot": "chip",
+    "raw": "assets/icons_256/06_chips_keycards/gold_keycard.png",
+    "framed": "assets/icons_framed_256/06_chips_keycards/gold_keycard.png"
+  },
+  {
+    "slug": "hacking_deck",
+    "name": "Cyberdeck Terminal",
+    "category": "07_drones_gadgets",
+    "catLabel": "Drones & Gadgets",
+    "rarity": "epic",
+    "slot": "gadget",
+    "raw": "assets/icons_256/07_drones_gadgets/hacking_deck.png",
+    "framed": "assets/icons_framed_256/07_drones_gadgets/hacking_deck.png"
+  },
+  {
+    "slug": "recon_drone",
+    "name": "Recon Micro-Drone",
+    "category": "07_drones_gadgets",
+    "catLabel": "Drones & Gadgets",
+    "rarity": "uncommon",
+    "slot": "gadget",
+    "raw": "assets/icons_256/07_drones_gadgets/recon_drone.png",
+    "framed": "assets/icons_framed_256/07_drones_gadgets/recon_drone.png"
+  },
+  {
+    "slug": "spider_turret",
+    "name": "Auto-Spider Turret",
+    "category": "07_drones_gadgets",
+    "catLabel": "Drones & Gadgets",
+    "rarity": "rare",
+    "slot": "gadget",
+    "raw": "assets/icons_256/07_drones_gadgets/spider_turret.png",
+    "framed": "assets/icons_framed_256/07_drones_gadgets/spider_turret.png"
+  },
+  {
+    "slug": "emp_grenade",
+    "name": "EMP Pulse Grenade",
+    "category": "08_grenades_ordnance",
+    "catLabel": "Ordnance",
+    "rarity": "uncommon",
+    "slot": "consumable",
+    "raw": "assets/icons_256/08_grenades_ordnance/emp_grenade.png",
+    "framed": "assets/icons_framed_256/08_grenades_ordnance/emp_grenade.png"
+  },
+  {
+    "slug": "frag_grenade",
+    "name": "Smart Frag Grenade",
+    "category": "08_grenades_ordnance",
+    "catLabel": "Ordnance",
+    "rarity": "common",
+    "slot": "consumable",
+    "raw": "assets/icons_256/08_grenades_ordnance/frag_grenade.png",
+    "framed": "assets/icons_framed_256/08_grenades_ordnance/frag_grenade.png"
+  },
+  {
+    "slug": "plasma_grenade",
+    "name": "Sticky Plasma Orb",
+    "category": "08_grenades_ordnance",
+    "catLabel": "Ordnance",
+    "rarity": "rare",
+    "slot": "consumable",
+    "raw": "assets/icons_256/08_grenades_ordnance/plasma_grenade.png",
+    "framed": "assets/icons_framed_256/08_grenades_ordnance/plasma_grenade.png"
+  }
+];
+    let useFramed = true;
+    let activeFilter = "all";
+    let shield = 780, hp = 820, ram = 640;
+
+    function updateBars() {
+      document.getElementById("bar-sh").style.width = (shield / 10) + "%";
+      document.getElementById("lbl-sh").textContent = shield + " / 1000";
+      document.getElementById("bar-hp").style.width = (hp / 10) + "%";
+      document.getElementById("lbl-hp").textContent = hp + " / 1000";
+      document.getElementById("bar-en").style.width = (ram / 10) + "%";
+      document.getElementById("lbl-en").textContent = ram + " / 1000";
+    }
+
+    function logMsg(msg) {
+      document.getElementById("hud-log").textContent = msg;
+    }
+
+    function onItemClick(item) {
+      if (item.slot === "consumable") {
+        shield = Math.min(1000, shield + 180);
+        hp = Math.min(1000, hp + 150);
+        ram = Math.min(1000, ram + 120);
+        updateBars();
+        logMsg("USED [" + item.name + "] // Restored Shield, Integrity & Cyberdeck RAM.");
+        return;
+      }
+      const targetSlot = item.slot === "chip" ? "gadget" : item.slot;
+      const el = document.getElementById("slot-" + targetSlot);
+      if (el) {
+        el.querySelector("img").src = useFramed ? item.framed : item.raw;
+        el.querySelector("span").textContent = item.name;
+        logMsg("EQUIPPED [" + item.name + "] (" + item.rarity.toUpperCase() + ") -> " + targetSlot.toUpperCase() + " SLOT.");
+      }
+    }
+
+    function renderFilters() {
+      const wrap = document.getElementById("cat-filters");
+      const cats = [["all", "All (" + ITEMS.length + ")"]];
+      const seen = new Set();
+      ITEMS.forEach(it => {
+        if (!seen.has(it.category)) {
+          seen.add(it.category);
+          cats.push([it.category, it.catLabel]);
+        }
+      });
+      wrap.innerHTML = "";
+      cats.forEach(([key, label]) => {
+        const b = document.createElement("button");
+        b.className = "chip-btn" + (activeFilter === key ? " active" : "");
+        b.textContent = label;
+        b.onclick = () => { activeFilter = key; renderFilters(); renderGrid(); };
+        wrap.appendChild(b);
+      });
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("inv-grid");
+      grid.innerHTML = "";
+      ITEMS.filter(it => activeFilter === "all" || it.category === activeFilter).forEach(it => {
+        const card = document.createElement("div");
+        card.className = "inv-item" + (useFramed ? "" : " checker");
+        card.innerHTML =
+          '<img src="' + (useFramed ? it.framed : it.raw) + '" alt="' + it.name + '" loading="lazy" />' +
+          '<div class="inv-name">' + it.name + '</div>' +
+          '<div class="inv-rar rar-' + it.rarity + '">' + it.rarity + '</div>';
+        card.onclick = () => onItemClick(it);
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("mode-framed").onclick = () => {
+      useFramed = true;
+      document.getElementById("mode-framed").classList.add("active");
+      document.getElementById("mode-raw").classList.remove("active");
+      renderGrid();
+    };
+    document.getElementById("mode-raw").onclick = () => {
+      useFramed = false;
+      document.getElementById("mode-raw").classList.add("active");
+      document.getElementById("mode-framed").classList.remove("active");
+      renderGrid();
+    };
+    document.getElementById("btn-damage").onclick = () => {
+      shield = Math.max(0, shield - 240);
+      hp = Math.max(120, hp - 110);
+      ram = Math.max(80, ram - 140);
+      updateBars();
+      logMsg("WARNING // Plasma hit absorbed! Click a Stim/Medkit icon to recover.");
+    };
+
+    updateBars();
+    renderFilters();
+    renderGrid();
+  </script>
+</body>
+</html>
