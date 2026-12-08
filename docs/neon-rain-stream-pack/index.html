@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/solo-founder-toolkit/favicon.png" />
+  <title>Neon Rain Studio — Live Virtual OBS Animated Stream Package Preview</title>
+  <meta name="description" content="Test real 1080p animated cyberpunk stream scenes, VP9 alpha webcam overlays, 800ms cyber stinger transition, and broadcast sound alerts live in your browser. 1-Click OBS Stream Package ($29 / $23.20 w/ PH20)." />
+  <meta property="og:title" content="Neon Rain Studio — Interactive Virtual OBS Animated Stream Package" />
+  <meta property="og:description" content="Switch live animated lo-fi cyberpunk OBS scenes, fire the 800ms alpha stinger, and test follow/sub/donation alerts with real sound." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://woojinlim530.github.io/solo-founder-toolkit/neon-rain-stream-pack/assets/cover_1280x720.png" />
+  <style>
+    :root {
+      --bg: #05080f;
+      --panel: #0a111f;
+      --border: #155e75;
+      --cyan: #22d3ee;
+      --magenta: #e879f9;
+      --amber: #fbbf24;
+      --green: #10b981;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #10253a 0%, #05080f 55%, #03050a 100%);
+      color: var(--ink); line-height: 1.55; min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 64px; }
+
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding-bottom: 18px; border-bottom: 1px solid #132a3d; margin-bottom: 26px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; }
+    .badge {
+      background: linear-gradient(135deg, #0891b2, #a21caf); border: 1px solid var(--cyan);
+      color: #fff; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      border: 1px solid transparent; transition: transform .15s, filter .15s;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-cyan { background: linear-gradient(135deg, #22d3ee, #0891b2); color: #04131c; border-color: #67e8f9; }
+    .btn-mag { background: linear-gradient(135deg, #e879f9, #a21caf); color: #fff; border-color: #f5d0fe; }
+    .btn-dark { background: #0f1b2e; color: #e2e8f0; border-color: #1e3a5f; }
+    .btn-free { background: #064e3b; color: #a7f3d0; border-color: #10b981; }
+
+    .hero { text-align: center; margin-bottom: 26px; }
+    .hero h1 { font-size: 2.35rem; line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .hero h1 span { color: var(--cyan); }
+    .hero p { color: var(--muted); max-width: 72ch; margin: 0 auto 18px; font-size: 1.02rem; }
+    .specs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .pill {
+      background: #0c1729; border: 1px solid #164e63; border-radius: 6px;
+      padding: 5px 10px; font-size: 0.8rem; color: #bae6fd; font-weight: 600;
+    }
+
+    /* Virtual OBS Studio Stage */
+    .obs-shell {
+      background: linear-gradient(180deg, #0b1324 0%, #070d19 100%);
+      border: 1.5px solid var(--border); border-radius: 16px; padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); margin-bottom: 32px;
+    }
+    .obs-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding-bottom: 12px; border-bottom: 1px solid #132a3d; margin-bottom: 14px;
+    }
+    .obs-bar h2 { font-size: 1.05rem; color: var(--cyan); display: flex; align-items: center; gap: 8px; }
+    .live-dot { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 10px #ef4444; display: inline-block; }
+
+    .stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; background: #03060c;
+      border-radius: 12px; overflow: hidden; border: 1px solid #1e3a5f;
+    }
+    .stage video#scene-vid {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .stage video#webcam-vid {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 58%; height: auto; pointer-events: none; display: none; z-index: 3;
+    }
+    .stage .webcam-placeholder {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 56%; aspect-ratio: 16/9; display: none; z-index: 2;
+      background: radial-gradient(circle at 50% 40%, #1e293b 0%, #0b1120 100%);
+      align-items: center; justify-content: center; flex-direction: column; color: #94a3b8;
+      font-weight: 700; font-size: 1rem; border-radius: 8px;
+    }
+    .stage video#alert-vid {
+      position: absolute; left: 50%; top: 7%; transform: translateX(-50%);
+      width: 48%; height: auto; pointer-events: none; display: none; z-index: 5;
+    }
+    .stage video#stinger-vid {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      pointer-events: none; display: none; z-index: 10;
+    }
+
+    .deck {
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-top: 16px;
+    }
+    .deck-box {
+      background: #08101e; border: 1px solid #164e63; border-radius: 10px; padding: 12px;
+    }
+    .deck-box h3 {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); margin-bottom: 10px;
+    }
+    .deck-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .scene-btn {
+      padding: 8px 12px; border-radius: 7px; border: 1px solid #1e3a5f;
+      background: #0e1a2f; color: #e2e8f0; font-size: 0.83rem; font-weight: 700; cursor: pointer;
+    }
+    .scene-btn.active { background: #164e63; border-color: var(--cyan); color: #fff; }
+    .alert-btn {
+      padding: 8px 12px; border-radius: 7px; border: 1px solid #701a75;
+      background: #230d2b; color: #f5d0fe; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .alert-btn:hover { background: #4a044e; border-color: var(--magenta); }
+
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 32px; }
+    .card { background: #0a1222; border: 1px solid #155e75; border-radius: 12px; overflow: hidden; }
+    .card img { display: block; width: 100%; height: auto; }
+    .card p { padding: 12px 14px; font-size: 0.86rem; color: #cbd5e1; }
+
+    .cta {
+      background: linear-gradient(135deg, #0b1c2e 0%, #1d0e2e 100%);
+      border: 1.5px solid var(--cyan); border-radius: 16px; padding: 28px; text-align: center;
+    }
+    .cta h2 { font-size: 1.65rem; margin-bottom: 10px; }
+    .cta p { color: var(--muted); max-width: 66ch; margin: 0 auto 20px; }
+
+    @media (max-width: 860px) {
+      .deck, .gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">
+        <span>NEON RAIN STUDIO</span>
+        <span class="badge">1-Click Animated OBS Suite</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-free" href="https://github.com/woojinlim530/neon-rain-obs-overlay-free" target="_blank" rel="noopener">Free Starter Pack</a>
+        <a class="btn btn-cyan" href="https://sellerprohq.gumroad.com/l/neon-rain-obs-stream-pack/PH20" target="_blank" rel="noopener">Get Pro — $23.20 (PH20)</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <h1>Upgrade Your Stream in <span>60 Seconds</span> with Neon Rain Studio</h1>
+      <p>Complete animated 1080p OBS Stream Package for Twitch, YouTube Live &amp; Kick. Real 3D depth-parallax rain loops, DMCA-safe lo-fi BGM, animated VP9 alpha webcam frames, 800ms cyber stingers, 18 transparent emotes/badges, 16 panels, 10 OBS `.cube` LUTs &amp; 12 broadcast SFX.</p>
+      <div class="specs">
+        <span class="pill">4 Seamless 1080p Loops (Clean + Titled)</span>
+        <span class="pill">5 Alpha WebM Webcam Frames</span>
+        <span class="pill">6 Animated Alerts + 2 Stingers</span>
+        <span class="pill">18 Emotes &amp; Sub Badges</span>
+        <span class="pill">10 OBS .cube 3D LUTs</span>
+        <span class="pill">12 SFX + 2 DMCA-Free Lo-Fi BGM</span>
+        <span class="pill">1-Click OBS JSON Import</span>
+      </div>
+    </section>
+
+    <section class="obs-shell">
+      <div class="obs-bar">
+        <h2><span class="live-dot"></span> VIRTUAL OBS STUDIO PREVIEWER (REAL ASSETS PLAYING LIVE)</h2>
+        <div class="btn-row">
+          <button class="scene-btn" id="btn-audio">Unmute Lo-Fi Rain BGM</button>
+          <button class="alert-btn" id="btn-stinger">Fire 800ms Cyber Stinger</button>
+        </div>
+      </div>
+
+      <div class="stage">
+        <video id="scene-vid" src="assets/01_starting_soon_web.mp4" autoplay loop muted playsinline></video>
+        <div class="webcam-placeholder" id="cam-placeholder">
+          <span>YOUR WEBCAM FEED HERE</span>
+          <small style="color:#22d3ee;margin-top:6px;">(Animated VP9 Alpha Frame Composited Live Above)</small>
+        </div>
+        <video id="webcam-vid" src="assets/webcam_16x9_cyan.webm" autoplay loop muted playsinline></video>
+        <video id="alert-vid" playsinline muted></video>
+        <video id="stinger-vid" src="assets/stinger_cyan_wipe.webm" playsinline muted></video>
+      </div>
+
+      <div class="deck">
+        <div class="deck-box">
+          <h3>OBS Scenes (Click to Switch w/ Cyber Stinger)</h3>
+          <div class="deck-btns">
+            <button class="scene-btn active" data-scene="01_starting_soon_web.mp4" data-cam="0">01 · Starting Soon</button>
+            <button class="scene-btn" data-scene="04_just_chatting_bg_web.mp4" data-cam="1">02 · Just Chatting + Alpha Cam</button>
+            <button class="scene-btn" data-scene="02_be_right_back_web.mp4" data-cam="0">03 · Be Right Back</button>
+            <button class="scene-btn" data-scene="03_stream_ending_web.mp4" data-cam="0">04 · Stream Ending</button>
+          </div>
+        </div>
+        <div class="deck-box">
+          <h3>Trigger Live Animated Alerts + Sound</h3>
+          <div class="deck-btns">
+            <button class="alert-btn" data-alert="alert_follower.webm" data-sfx="sfx_follow_chime.mp3">Test Follow</button>
+            <button class="alert-btn" data-alert="alert_subscriber.webm" data-sfx="sfx_sub_fanfare.mp3">Test Sub</button>
+            <button class="alert-btn" data-alert="alert_donation.webm" data-sfx="sfx_donation_synth.mp3">Test Donation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery">
+      <div class="card">
+        <img src="assets/preview_scenes_grid.png" alt="All 4 Neon Rain Animated Scenes" />
+        <p><strong>4 Seamless 1080p Animated Scenes + Offline Banner:</strong> Delivered in both Broadcast Titled and Clean Textless versions with DMCA-safe Lo-Fi Cyberpunk Rain BGM.</p>
+      </div>
+      <div class="card">
+        <img src="assets/preview_overlays_emotes_luts.png" alt="18 Emotes, 16 Panels, Alpha Overlays and 10 LUTs" />
+        <p><strong>Complete Channel Branding:</strong> 12 Cyberpunk Cat/Tech Emotes + 6 Tiered Sub Badges (512/112/56/28px), 16 Channel Panels, 10 OBS <code>.cube</code> Webcam LUTs &amp; 12 Broadcast SFX.</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Download the Free Starter or Unlock the Full Pro Suite</h2>
+      <p>Try the free starter in OBS right now (1 animated scene + alpha webcam frame + 2 LUTs + 4 emotes), or grab the complete 1-Click Pro Suite for <strong>$29</strong> (<strong>$23.20</strong> with code <strong>PH20</strong>).</p>
+      <div class="btn-row" style="justify-content:center;">
+        <a class="btn btn-cyan" href="https://sellerprohq.gumroad.com/l/neon-rain-obs-stream-pack/PH20" target="_blank" rel="noopener">Get Full Pro Suite — $23.20 (PH20)</a>
+        <a class="btn btn-free" href="https://sellerprohq.gumroad.com/l/neon-rain-obs-starter" target="_blank" rel="noopener">Free Starter Pack ($0+ on Gumroad)</a>
+        <a class="btn btn-dark" href="https://github.com/woojinlim530/neon-rain-obs-overlay-free" target="_blank" rel="noopener">GitHub Free Starter Repo</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const sceneVid = document.getElementById("scene-vid");
+    const camVid = document.getElementById("webcam-vid");
+    const camPh = document.getElementById("cam-placeholder");
+    const alertVid = document.getElementById("alert-vid");
+    const stingerVid = document.getElementById("stinger-vid");
+    const audioBtn = document.getElementById("btn-audio");
+
+    let audioEnabled = false;
+    audioBtn.onclick = () => {
+      audioEnabled = !audioEnabled;
+      sceneVid.muted = !audioEnabled;
+      audioBtn.textContent = audioEnabled ? "Mute Lo-Fi Rain BGM" : "Unmute Lo-Fi Rain BGM";
+      audioBtn.classList.toggle("active", audioEnabled);
+    };
+
+    function playSound(file) {
+      const a = new Audio("assets/" + file);
+      a.volume = 0.7;
+      a.play().catch(() => {});
+    }
+
+    function fireStinger(onMidpoint) {
+      stingerVid.style.display = "block";
+      stingerVid.currentTime = 0;
+      stingerVid.play().catch(() => {});
+      playSound("sfx_stinger_whoosh_cyan.mp3");
+      if (onMidpoint) setTimeout(onMidpoint, 760);
+      stingerVid.onended = () => { stingerVid.style.display = "none"; };
+    }
+
+    document.getElementById("btn-stinger").onclick = () => fireStinger(null);
+
+    document.querySelectorAll("[data-scene]").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("[data-scene]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const nextSrc = "assets/" + btn.dataset.scene;
+        const showCam = btn.dataset.cam === "1";
+        fireStinger(() => {
+          sceneVid.src = nextSrc;
+          sceneVid.muted = !audioEnabled;
+          sceneVid.play().catch(() => {});
+          camVid.style.display = showCam ? "block" : "none";
+          camPh.style.display = showCam ? "flex" : "none";
+        });
+      };
+    });
+
+    document.querySelectorAll("[data-alert]").forEach(btn => {
+      btn.onclick = () => {
+        alertVid.src = "assets/" + btn.dataset.alert;
+        alertVid.style.display = "block";
+        alertVid.currentTime = 0;
+        alertVid.play().catch(() => {});
+        playSound(btn.dataset.sfx);
+        alertVid.onended = () => { alertVid.style.display = "none"; };
+      };
+    });
+  </script>
+</body>
+</html>
