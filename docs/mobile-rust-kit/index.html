@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/solo-founder-toolkit/favicon.png" />
+  <title>MobileRust UniFFI Kit — iOS Swift &amp; Android Kotlin Rust Porting Simulator</title>
+  <meta name="description" content="Interactive Rust-to-Swift &amp; Kotlin UniFFI FFI mapping explorer, Android 16KB ELF alignment &amp; R8 checklist, and shared Rust core boilerplate." />
+  <style>
+    :root {
+      --bg: #0c1117;
+      --card: #151c26;
+      --line: #263244;
+      --ink: #ecf2f8;
+      --muted: #9aa7b8;
+      --rust: #f97316;
+      --swift: #fb7185;
+      --kotlin: #a855f7;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #241914 0%, #0c1117 48%);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 60px; }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; }
+    .badge {
+      background: rgba(249, 115, 22, 0.16); border: 1px solid var(--rust); color: #fdba74;
+      font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; text-transform: uppercase;
+    }
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 9px;
+      font-weight: 700; font-size: 0.86rem; cursor: pointer; border: 1px solid var(--line); background: #1a2330;
+    }
+    .btn-rust { background: #ea580c; border-color: #fb923c; color: #fff; }
+    .btn:hover { filter: brightness(1.08); }
+
+    .hero { margin-bottom: 28px; }
+    .hero h1 { font-size: 2.2rem; line-height: 1.18; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .hero h1 span { color: #fb923c; }
+    .hero p { color: var(--muted); max-width: 72ch; font-size: 1rem; margin-bottom: 16px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      background: #141b24; border: 1px solid var(--line); border-radius: 7px; padding: 5px 10px;
+      font-size: 0.78rem; color: #cbd5e1; font-weight: 600;
+    }
+
+    .panel {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 24px;
+    }
+    .panel h2 { font-size: 1.15rem; margin-bottom: 6px; }
+    .panel small { display: block; color: var(--muted); margin-bottom: 14px; font-size: 0.86rem; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: #10161f;
+      color: var(--muted); font-size: 0.85rem; font-weight: 650; cursor: pointer;
+    }
+    .tab-btn.active { background: #ea580c; border-color: #fb923c; color: #fff; }
+
+    .code-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .code-box {
+      background: #0b0f14; border: 1px solid #233042; border-radius: 12px; padding: 14px; overflow: hidden;
+    }
+    .code-head {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+      font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .lang-rust { color: var(--rust); }
+    .lang-swift { color: var(--swift); }
+    .lang-kotlin { color: var(--kotlin); }
+    pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem; line-height: 1.5; color: #e2e8f0; white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+
+    .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 10px;
+      background: #10161f; border: 1px solid #222d3d; margin-bottom: 8px; cursor: pointer;
+    }
+    .check-item input { margin-top: 4px; accent-color: var(--green); width: 16px; height: 16px; }
+    .check-item strong { display: block; font-size: 0.9rem; }
+    .check-item span { font-size: 0.8rem; color: var(--muted); }
+    .score-box {
+      background: #0f1620; border: 1px solid #283649; border-radius: 12px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .score-big { font-size: 2.4rem; font-weight: 900; color: var(--green); font-variant-numeric: tabular-nums; }
+
+    @media (max-width: 960px) {
+      .code-grid, .check-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">
+        <span>MobileRust UniFFI Kit</span>
+        <span class="badge">iOS Swift + Android Kotlin</span>
+      </div>
+      <div class="nav-actions">
+        <a class="btn" href="https://github.com/woojinlim530/mobile-rust-uniffi-kit" target="_blank" rel="noopener">MIT GitHub Repo</a>
+        <a class="btn btn-rust" href="https://sellerprohq.gumroad.com/l/mobile-rust-uniffi-kit/PH20" target="_blank" rel="noopener">Get Pro Bundle ($15.20 w/ PH20)</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <h1>Port iOS &amp; Android Core Logic to <span>One Shared Rust Engine</span></h1>
+      <p>Interactive UniFFI 0.28 cross-language binding explorer showing exact Rust → Swift (<code>async/await</code> + <code>OSLog</code>) and Kotlin (Coroutines <code>suspend fun</code> + <code>Logcat</code>) mappings, pure-Rust cryptography without OpenSSL headaches, and Google Play 16KB ELF alignment checks.</p>
+      <div class="pills">
+        <span class="pill">UniFFI 0.28 Proc-Macros (No UDL)</span>
+        <span class="pill">Tokio Async FFI Bridge</span>
+        <span class="pill">Zero OpenSSL (ChaCha20-Poly1305 + HKDF)</span>
+        <span class="pill">Google Play 16KB Page Aligned</span>
+        <span class="pill">R8 / ProGuard Consumer Rules Included</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Live Rust ↔ Swift ↔ Kotlin UniFFI Mapping Explorer</h2>
+      <small>Select a mobile porting pattern to inspect the exact verified Rust signature alongside the generated Swift and Kotlin call sites.</small>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-pattern="async">1. Async Tokio Batch Sync</button>
+        <button type="button" class="tab-btn" data-pattern="crypto">2. Pure-Rust AEAD Crypto</button>
+        <button type="button" class="tab-btn" data-pattern="callback">3. OSLog / Logcat CallbackInterface</button>
+        <button type="button" class="tab-btn" data-pattern="errors">4. Typed Errors &amp; Conflict Policy</button>
+      </div>
+
+      <div class="code-grid">
+        <div class="code-box">
+          <div class="code-head"><span class="lang-rust">Rust (crates/mobile_core)</span><span>UniFFI 0.28</span></div>
+          <pre id="code-rust"></pre>
+        </div>
+        <div class="code-box">
+          <div class="code-head"><span class="lang-swift">iOS Swift (SwiftUI / Async)</span><span>Swift 5.9+</span></div>
+          <pre id="code-swift"></pre>
+        </div>
+        <div class="code-box">
+          <div class="code-head"><span class="lang-kotlin">Android Kotlin (Coroutines)</span><span>API 24+</span></div>
+          <pre id="code-kotlin"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Store Submission &amp; Cross-Compile Readiness Checker</h2>
+      <small>Audit your Rust mobile port before shipping App Store Connect &amp; Google Play Store builds.</small>
+      <div class="check-grid">
+        <div id="checklist">
+          <label class="check-item"><input type="checkbox" checked /><div><strong>16KB ELF Page-Size Alignment</strong><span>Passed <code>-C link-arg=-Wl,-z,max-page-size=16384</code> for arm64-v8a / x86_64 `.so` binaries</span></div></label>
+          <label class="check-item"><input type="checkbox" checked /><div><strong>Zero OpenSSL C Cross-Compile</strong><span>Pure-Rust crypto (<code>chacha20poly1305</code>, <code>hkdf</code>, <code>sha2</code>, <code>getrandom</code>)</span></div></label>
+          <label class="check-item"><input type="checkbox" checked /><div><strong>R8 / ProGuard Consumer Rules</strong><span><code>-keep class com.sun.jna.**</code> &amp; <code>-keep class uniffi.**</code> prevent release crashes</span></div></label>
+          <label class="check-item"><input type="checkbox" checked /><div><strong>XCFramework Header Modulemap</strong><span><code>module.modulemap</code> copied beside <code>*FFI.h</code> for <code>xcodebuild -create-xcframework</code></span></div></label>
+          <label class="check-item"><input type="checkbox" /><div><strong>Dual-Platform GitHub Actions CI</strong><span>Verified `cargo test`, Android NDK `.so`, and macOS `XCFramework` on every push</span></div></label>
+        </div>
+        <div class="score-box">
+          <div>
+            <small style="margin-bottom:4px">Porting Readiness Score</small>
+            <div class="score-big" id="readiness-pct">80%</div>
+            <p id="readiness-note" style="font-size:0.88rem;color:#cbd5e1;margin-top:6px">4 of 5 production guards enabled. Run dual-platform CI to unlock 100%.</p>
+          </div>
+          <div>
+            <a class="btn btn-rust" style="width:100%;justify-content:center;padding:12px" href="https://sellerprohq.gumroad.com/l/mobile-rust-uniffi-kit/PH20" target="_blank" rel="noopener">Get Full MobileRust Kit + Playbook ($15.20 w/ PH20)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const PATTERNS = {
+      async: {
+        rust: `#[uniffi::export(async_runtime = "tokio")]
+impl MobileCoreClient {
+  pub async fn sync_and_index_async(
+    &self,
+    local: Vec<SyncRecord>,
+    remote: Vec<SyncRecord>,
+    policy: ConflictPolicy,
+  ) -> Result<SyncMergeResult, MobileCoreError> {
+    tokio::task::spawn_blocking(move || {
+      merge_records(local, remote, policy)
+    }).await?
+  }
+}`,
+        swift: `// Safe to await on @MainActor SwiftUI Task
+let merged = try await client.syncAndIndexAsync(
+    local: localDrafts,
+    remote: serverDelta,
+    policy: .lastWriteWins
+)
+metrics = try client.metrics()`,
+        kotlin: `// Maps directly to Kotlin suspend fun
+val merged = withContext(Dispatchers.Default) {
+    client.syncAndIndexAsync(
+        local = localDrafts,
+        remote = serverDelta,
+        policy = ConflictPolicy.LAST_WRITE_WINS
+    )
+}`
+      },
+      crypto: {
+        rust: `pub fn seal_payload(
+  &self,
+  key_id: String,
+  plaintext: Vec<u8>,
+  aad: Vec<u8>,
+) -> Result<SealedPayload, MobileCoreError> {
+  // Pure Rust HKDF-SHA256 + ChaCha20-Poly1305
+  seal_bytes(&self.master_key, &key_id, &plaintext, &aad)
+}`,
+        swift: `let sealed = try client.sealPayload(
+    keyId: "session-key",
+    plaintext: Data("secret-token".utf8),
+    aad: Data("ios-v1".utf8)
+)
+let plain = try client.openPayload(
+    sealed: sealed,
+    aad: Data("ios-v1".utf8)
+)`,
+        kotlin: `val sealed = client.sealPayload(
+    keyId = "session-key",
+    plaintext = "secret-token".toByteArray(),
+    aad = "android-v1".toByteArray()
+)
+val plain = client.openPayload(sealed, "android-v1".toByteArray())`
+      },
+      callback: {
+        rust: `#[uniffi::export(callback_interface)]
+pub trait LogSink: Send + Sync {
+  fn log(
+    &self,
+    level: LogLevel,
+    target: String,
+    message: String,
+  );
+}`,
+        swift: `final class AppleOSLogSink: LogSink, @unchecked Sendable {
+  private let logger = Logger(subsystem: "dev.mobilerust", category: "Core")
+  func log(level: LogLevel, target: String, message: String) {
+    logger.info("[\\(target)] \\(message)")
+  }
+}`,
+        kotlin: `class AndroidLogcatSink : LogSink {
+  override fun log(level: LogLevel, target: String, message: String) {
+    when (level) {
+      LogLevel.INFO -> Log.i("MobileRust", "[\$target] \$message")
+      LogLevel.ERROR -> Log.e("MobileRust", "[\$target] \$message")
+      else -> Log.d("MobileRust", "[\$target] \$message")
+    }
+  }
+}`
+      },
+      errors: {
+        rust: `#[derive(Debug, thiserror::Error, uniffi::Error)]
+pub enum MobileCoreError {
+  #[error("Invalid input: {reason}")]
+  InvalidInput { reason: String },
+  #[error("Crypto failed: {reason}")]
+  CryptoFailure { reason: String },
+  #[error("Sync conflict: {reason}")]
+  ConflictError { reason: String },
+}`,
+        swift: `do {
+  let res = try client.mergeSyncRecords(
+    local: a, remote: b, policy: .failOnConflict
+  )
+} catch MobileCoreError.ConflictError(let reason) {
+  print("Resolve UI conflict: \\(reason)")
+}`,
+        kotlin: `try {
+  val res = client.mergeSyncRecords(a, b, ConflictPolicy.FAIL_ON_CONFLICT)
+} catch (e: MobileCoreException.ConflictException) {
+  showConflictDialog(e.reason)
+}`
+      }
+    };
+
+    function showPattern(key) {
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.pattern === key));
+      document.getElementById('code-rust').textContent = PATTERNS[key].rust;
+      document.getElementById('code-swift').textContent = PATTERNS[key].swift;
+      document.getElementById('code-kotlin').textContent = PATTERNS[key].kotlin;
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.onclick = () => showPattern(btn.dataset.pattern);
+    });
+
+    function updateReadiness() {
+      const boxes = [...document.querySelectorAll('#checklist input[type="checkbox"]')];
+      const checked = boxes.filter((b) => b.checked).length;
+      const pct = Math.round((checked / boxes.length) * 100);
+      document.getElementById('readiness-pct').textContent = `${pct}%`;
+      document.getElementById('readiness-note').textContent = `${checked} of ${boxes.length} production guards enabled.`;
+    }
+    document.querySelectorAll('#checklist input').forEach((b) => (b.onchange = updateReadiness));
+
+    showPattern('async');
+    updateReadiness();
+  </script>
+</body>
+</html>
