@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/solo-founder-toolkit/favicon.png" />
+  <title>Obsidian Forge — Interactive 300 Dark Fantasy RPG Icons &amp; HUD UI Kit Demo</title>
+  <meta name="description" content="Try 24 real transparent &amp; framed dark-fantasy RPG icons live in a playable inventory paperdoll &amp; HUD demo. 300-icon Pro pack + 9-slice HUD UI Kit ($12) &amp; 24-icon Free Lite pack." />
+  <meta property="og:title" content="Obsidian Forge — Playable RPG Inventory &amp; HUD UI Kit Demo" />
+  <meta property="og:description" content="Equip dark-fantasy swords, armor, spells, and rings, drink potions to watch live HUD bars refill, and preview all 300 RPG icons + 9-slice UI frames." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://woojinlim530.github.io/solo-founder-toolkit/obsidian-forge-rpg/assets/cover_1280x720.png" />
+  <style>
+    :root {
+      --bg: #0b0b12;
+      --bg-panel: #141320;
+      --bg-slot: #1c1a2a;
+      --border: #322c4a;
+      --gold: #eab308;
+      --gold-soft: #fde047;
+      --purple: #a855f7;
+      --blue: #38bdf8;
+      --green: #22c55e;
+      --crimson: #ef4444;
+      --ink: #f3f1fa;
+      --muted: #a19bb8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #23183b 0%, #0b0b12 52%, #07070b 100%);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 64px; }
+
+    /* Top Nav */
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+      padding-bottom: 18px; border-bottom: 1px solid #262238; margin-bottom: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .badge {
+      background: linear-gradient(135deg, #7e22ce, #4c1d95);
+      border: 1px solid #a855f7;
+      color: #f5d0fe; font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 9px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      border: 1px solid transparent; transition: transform .15s, filter .15s, border-color .15s;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #ca8a04); color: #161002; border-color: #fde047; }
+    .btn-dark { background: #1c192b; color: #e9e4fa; border-color: #3d3659; }
+    .btn-free { background: #143326; color: #86efac; border-color: #22c55e; }
+
+    /* Hero */
+    .hero {
+      display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: center;
+      margin-bottom: 30px;
+    }
+    .hero h1 { font-size: 2.3rem; line-height: 1.16; letter-spacing: -0.03em; margin-bottom: 12px; }
+    .hero h1 span { color: var(--gold-soft); }
+    .hero p { color: var(--muted); font-size: 1.02rem; margin-bottom: 18px; max-width: 60ch; }
+    .hero-specs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .spec-pill {
+      background: #171526; border: 1px solid #302b47; border-radius: 7px;
+      padding: 5px 10px; font-size: 0.8rem; color: #d8d2ef; font-weight: 600;
+    }
+    .hero-cover {
+      border-radius: 14px; overflow: hidden; border: 1px solid #3b335a;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); background: #0e0c18;
+    }
+    .hero-cover img { display: block; width: 100%; height: auto; }
+
+    /* Playable RPG Sandbox */
+    .sandbox {
+      background: linear-gradient(180deg, #161425 0%, #100f1b 100%);
+      border: 1.5px solid #383056;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      margin-bottom: 34px;
+    }
+    .sandbox-head {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding-bottom: 16px; border-bottom: 1px solid #28233d; margin-bottom: 18px;
+    }
+    .sandbox-head h2 { font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+    .sandbox-head small { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 2px; }
+    .toggle-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .chip-btn {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid #342d4d;
+      background: #1a182a; color: #c8c1e3; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .chip-btn.active { background: #3b2366; border-color: #a855f7; color: #fff; }
+
+    .rpg-layout {
+      display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 20px; align-items: start;
+    }
+
+    /* Left: HUD + Paperdoll */
+    .hud-card {
+      background: #12101d; border: 1px solid #2f2947; border-radius: 14px; padding: 16px;
+    }
+    .bar-group { margin-bottom: 11px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; color: #dcd6f2; }
+    .bar-track {
+      height: 12px; border-radius: 999px; background: #1e1b2d; border: 1px solid #2d2842; overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .hp-fill { background: linear-gradient(90deg, #991b1b, #ef4444); }
+    .mp-fill { background: linear-gradient(90deg, #1d4ed8, #38bdf8); }
+    .xp-fill { background: linear-gradient(90deg, #a16207, #eab308); }
+
+    .paperdoll {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0;
+    }
+    .equip-slot {
+      background: var(--bg-slot); border: 1.5px dashed #3d365c; border-radius: 11px;
+      padding: 8px; min-height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; text-align: center; position: relative; transition: border-color .15s, background .15s;
+    }
+    .equip-slot.filled { border-style: solid; background: #211d34; }
+    .equip-slot:hover { border-color: var(--gold); }
+    .equip-slot span { font-size: 0.68rem; color: #8c84a8; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+    .equip-slot img { width: 52px; height: 52px; object-fit: contain; }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px;
+      border-top: 1px solid #28233d; padding-top: 12px;
+    }
+    .stat-box { background: #181628; border: 1px solid #2b2542; border-radius: 8px; padding: 8px 10px; }
+    .stat-box small { display: block; font-size: 0.7rem; color: #8f88aa; }
+    .stat-box strong { font-size: 1rem; color: #fef08a; font-variant-numeric: tabular-nums; }
+
+    .hud-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .hud-actions button { flex: 1; font-size: 0.78rem; padding: 8px 10px; }
+
+    /* Right: Inventory Grid + Inspector */
+    .inv-panel {
+      background: #12101d; border: 1px solid #2f2947; border-radius: 14px; padding: 16px;
+    }
+    .inv-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .inv-grid {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;
+    }
+    .inv-slot {
+      aspect-ratio: 1; background: var(--bg-slot); border: 1.5px solid #352f4f; border-radius: 11px;
+      display: flex; align-items: center; justify-content: center; padding: 7px;
+      cursor: pointer; position: relative; transition: transform .12s, border-color .12s, box-shadow .12s;
+    }
+    .inv-slot:hover { transform: translateY(-2px); border-color: #c084fc; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); }
+    .inv-slot.selected { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.35); }
+    .inv-slot.equipped-badge::after {
+      content: "E"; position: absolute; top: 4px; right: 5px; font-size: 0.65rem; font-weight: 900;
+      background: var(--gold); color: #161002; border-radius: 4px; padding: 0 4px;
+    }
+    .inv-slot img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+
+    /* Rarity Border Colors */
+    .r-common { border-color: #64748b !important; }
+    .r-uncommon { border-color: #22c55e !important; }
+    .r-rare { border-color: #38bdf8 !important; }
+    .r-epic { border-color: #a855f7 !important; }
+    .r-legendary { border-color: #eab308 !important; }
+
+    /* Item Inspector */
+    .inspector {
+      margin-top: 16px; background: #191629; border: 1px solid #383055; border-radius: 12px;
+      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .insp-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .insp-left img { width: 64px; height: 64px; background: #110f1b; border: 1px solid #352f4f; border-radius: 10px; padding: 6px; object-fit: contain; }
+    .insp-meta h3 { font-size: 1.02rem; margin-bottom: 2px; }
+    .insp-meta p { font-size: 0.85rem; color: var(--muted); }
+    .rarity-tag { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+    .t-common { color: #cbd5e1; }
+    .t-uncommon { color: #4ade80; }
+    .t-rare { color: #38bdf8; }
+    .t-epic { color: #c084fc; }
+    .t-legendary { color: #fde047; }
+
+    /* Showcase Sections */
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 34px;
+    }
+    .gallery-card {
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    .gallery-card h3 { font-size: 1rem; margin-bottom: 4px; }
+    .gallery-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .gallery-card img { width: 100%; border-radius: 10px; border: 1px solid #2d2743; display: block; }
+
+    /* Comparison Box */
+    .compare-box {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 34px;
+    }
+    .tier {
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      display: flex; flex-direction: column;
+    }
+    .tier.pro { border-color: #eab308; background: linear-gradient(180deg, #1b172c 0%, #13111e 100%); }
+    .tier h3 { font-size: 1.25rem; margin-bottom: 6px; }
+    .price { font-size: 2rem; font-weight: 900; color: var(--gold-soft); margin: 8px 0 14px; }
+    .price small { font-size: 0.86rem; color: var(--muted); font-weight: 600; }
+    .tier ul { list-style: none; margin-bottom: 20px; color: #dcd6f0; font-size: 0.92rem; }
+    .tier ul li { padding: 5px 0; border-bottom: 1px solid #242038; }
+    .tier .btn { margin-top: auto; width: 100%; padding: 12px; font-size: 0.96rem; }
+
+    .combat-toast {
+      font-size: 0.84rem; color: #86efac; margin-top: 10px; min-height: 22px; font-weight: 600;
+    }
+
+    @media (max-width: 920px) {
+      .hero, .rpg-layout, .gallery-grid, .compare-box { grid-template-columns: 1fr; }
+      .inv-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">
+        <span>Obsidian Forge RPG Kit</span>
+        <span class="badge">300 Icons + HUD UI</span>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-dark" href="https://github.com/woojinlim530/obsidian-forge-rpg-icons-free" target="_blank" rel="noopener">GitHub Free Sample</a>
+        <a class="btn btn-free" href="https://sellerprohq.gumroad.com/l/obsidian-forge-rpg-lite" target="_blank" rel="noopener">Download 24 Icons Free ($0+)</a>
+        <a class="btn btn-gold" href="https://sellerprohq.gumroad.com/l/obsidian-forge-rpg-pro/PH20" target="_blank" rel="noopener">Get 300-Icon Pro ($9.60 w/ PH20)</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <h1>Test 24 Real Dark-Fantasy RPG Icons Live <span>Before You Download</span></h1>
+        <p>Click any weapon, armor, ring, spell, or potion below to equip your hero, watch HP/MP HUD bars animate, and inspect raw transparent PNG cutouts alongside framed rarity slots. Unlock all <strong>300 icons + 9-slice HUD &amp; Inventory UI Kit</strong> cleanly packaged for Godot, Unity, Unreal &amp; Web.</p>
+        <div class="hero-specs">
+          <span class="spec-pill">300 Unique Icons (10 Categories)</span>
+          <span class="spec-pill">512px · 256px · 128px Transparent PNG</span>
+          <span class="spec-pill">5 Rarity Slot Frames</span>
+          <span class="spec-pill">9-Slice HUD Panels + Bars + SVG</span>
+          <span class="spec-pill">Commercial Royalty-Free License</span>
+        </div>
+        <div class="nav-actions">
+          <a class="btn btn-gold" href="https://sellerprohq.gumroad.com/l/obsidian-forge-rpg-pro/PH20" target="_blank" rel="noopener">Buy Full 300-Icon Pro ($9.60 w/ PH20)</a>
+          <a class="btn btn-free" href="https://sellerprohq.gumroad.com/l/obsidian-forge-rpg-lite" target="_blank" rel="noopener">Try Free 24-Icon Lite Pack</a>
+        </div>
+      </div>
+      <div class="hero-cover">
+        <img src="./assets/cover_1280x720.png" alt="Obsidian Forge 300 Dark Fantasy RPG Icons and HUD UI Kit cover" />
+      </div>
+    </section>
+
+    <section class="sandbox" aria-label="Playable RPG Inventory and HUD Sandbox">
+      <div class="sandbox-head">
+        <div>
+          <h2>Interactive Inventory &amp; HUD Sandbox <span class="badge">24 Real Assets</span></h2>
+          <small>Click slots to inspect, equip/consume items, or switch between transparent cutouts and rarity-framed icons.</small>
+        </div>
+        <div class="toggle-row">
+          <button type="button" class="chip-btn active" id="mode-framed">Framed Rarity View</button>
+          <button type="button" class="chip-btn" id="mode-raw">Raw Transparent PNGs</button>
+        </div>
+      </div>
+
+      <div class="rpg-layout">
+        <aside class="hud-card">
+          <div class="bar-group">
+            <div class="bar-label"><span>Health (HP)</span><span id="hp-text">420 / 600</span></div>
+            <div class="bar-track"><div class="bar-fill hp-fill" id="hp-bar" style="width:70%"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-label"><span>Mana (MP)</span><span id="mp-text">180 / 320</span></div>
+            <div class="bar-track"><div class="bar-fill mp-fill" id="mp-bar" style="width:56%"></div></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-label"><span>Level 28 XP</span><span id="xp-text">78%</span></div>
+            <div class="bar-track"><div class="bar-fill xp-fill" style="width:78%"></div></div>
+          </div>
+
+          <div class="paperdoll">
+            <div class="equip-slot" data-slot="melee" title="Click to unequip Melee Weapon"><span>Melee</span></div>
+            <div class="equip-slot" data-slot="armor" title="Click to unequip Armor"><span>Armor</span></div>
+            <div class="equip-slot" data-slot="ranged" title="Click to unequip Ranged/Arcane"><span>Ranged</span></div>
+            <div class="equip-slot" data-slot="ring" title="Click to unequip Ring"><span>Ring</span></div>
+            <div class="equip-slot" data-slot="spell" title="Click to unequip Active Spell"><span>Spell</span></div>
+            <div class="equip-slot" data-slot="food" title="Click to eat/clear Ration"><span>Ration</span></div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box"><small>Attack Power</small><strong id="stat-atk">45</strong></div>
+            <div class="stat-box"><small>Defense</small><strong id="stat-def">20</strong></div>
+            <div class="stat-box"><small>Spell / Crit</small><strong id="stat-mag">18</strong></div>
+            <div class="stat-box"><small>Max HP Bonus</small><strong id="stat-hp">+0</strong></div>
+          </div>
+
+          <div class="hud-actions">
+            <button type="button" class="btn btn-dark" id="btn-damage">Take Boss Hit (-160 HP)</button>
+            <button type="button" class="btn btn-dark" id="btn-cast">Cast Spell (-90 MP)</button>
+          </div>
+          <div class="combat-toast" id="combat-toast">Equip weapons/armor or drink potions in your bag.</div>
+        </aside>
+
+        <div class="inv-panel">
+          <div class="inv-filters" role="group" aria-label="Filter RPG bag">
+            <button type="button" class="chip-btn active" data-cat="all">All (24)</button>
+            <button type="button" class="chip-btn" data-cat="gear">Weapons &amp; Armor</button>
+            <button type="button" class="chip-btn" data-cat="consumables">Potions &amp; Food</button>
+            <button type="button" class="chip-btn" data-cat="magic">Rings, Spells &amp; Ores</button>
+          </div>
+
+          <div class="inv-grid" id="inv-grid"></div>
+
+          <div class="inspector" id="inspector">
+            <div class="insp-left">
+              <img id="insp-img" src="./assets/framed/obsidian_greatsword.png" alt="Selected RPG item preview" />
+              <div class="insp-meta">
+                <span class="rarity-tag t-legendary" id="insp-rarity">Legendary · Melee</span>
+                <h3 id="insp-name">Obsidian Greatsword</h3>
+                <p id="insp-desc">+94 ATK · Forged volcanic glass blade with ember veins.</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-gold" id="insp-action">Equip Item</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-grid" aria-label="Pack Visual Previews">
+      <div class="gallery-card">
+        <h3>300-Icon Pro Sheet Sample (All 10 RPG Categories)</h3>
+        <p>Weapons, Ranged, Armor &amp; Shields, Potions, Rings, Spells, Ores, Food, Quest Relics, Monster Drops — all alpha-cutout PNGs in 512px, 256px, framed 256px, and 128px.</p>
+        <img src="./assets/preview_contact_sheet.png" alt="Obsidian Forge RPG Icons Contact Sheet Preview" loading="lazy" />
+      </div>
+      <div class="gallery-card">
+        <h3>9-Slice HUD, Rarity Frames &amp; Interactive Widgets</h3>
+        <p>Modular SVG + PNG panels, Common-to-Legendary borders, 4-state buttons, and live HP/MP/Stamina/XP bars ready for Godot 4, Unity UI, and Unreal UMG.</p>
+        <img src="./assets/preview_hud_mockup.png" alt="Obsidian Forge Dark Fantasy HUD UI Kit Mockup" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="compare-box" aria-label="Lite vs Pro Comparison">
+      <div class="tier">
+        <h3>Obsidian Forge LITE</h3>
+        <div class="price">$0+ <small>(Pay What You Want · Commercial OK)</small></div>
+        <ul>
+          <li><strong>24 transparent 256px PNGs</strong> across 8 core categories</li>
+          <li><strong>24 rarity-framed 256px PNGs</strong> (matching Lite sample set)</li>
+          <li>Clean transparent alpha cutouts verified for dark UIs</li>
+          <li>Commercial &amp; personal game jam usage allowed</li>
+        </ul>
+        <a class="btn btn-free" href="https://sellerprohq.gumroad.com/l/obsidian-forge-rpg-lite" target="_blank" rel="noopener">Get Free 24-Icon Lite Pack</a>
+      </div>
+
+      <div class="tier pro">
+        <h3>Obsidian Forge PRO — Complete Studio Pack</h3>
+        <div class="price">$9.60 <small>(Reg. $12 · auto-applied code PH20)</small></div>
+        <ul>
+          <li><strong>300 unique RPG icons</strong> across all 10 categories (1,256 total files)</li>
+          <li><strong>4 resolutions included:</strong> 512px, 256px, 256px framed, 128px</li>
+          <li><strong>Complete 9-Slice HUD &amp; UI Kit:</strong> panels, slots, 4-state buttons, bars, SVGs</li>
+          <li>Zero attribution required · lifetime royalty-free commercial license</li>
+        </ul>
+        <a class="btn btn-gold" href="https://sellerprohq.gumroad.com/l/obsidian-forge-rpg-pro/PH20" target="_blank" rel="noopener">Download All 300 Icons + HUD Kit ($9.60)</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const ITEMS = [
+      { id: 'obsidian_greatsword', name: 'Obsidian Greatsword', file: 'obsidian_greatsword.png', slot: 'melee', group: 'gear', rarity: 'legendary', atk: 94, def: 4, mag: 12, hp: 40, desc: '+94 ATK · Forged volcanic glass blade pulsing with ancient ember runes.' },
+      { id: 'knight_broadsword', name: 'Knight Broadsword', file: 'knight_broadsword.png', slot: 'melee', group: 'gear', rarity: 'rare', atk: 48, def: 6, mag: 0, hp: 15, desc: '+48 ATK · Tempered steel broadsword issued to citadel paladins.' },
+      { id: 'iron_shortsword', name: 'Iron Shortsword', file: 'iron_shortsword.png', slot: 'melee', group: 'gear', rarity: 'common', atk: 24, def: 2, mag: 0, hp: 0, desc: '+24 ATK · Reliable adventurer sidearm for dungeon delves.' },
+      { id: 'obsidian_greatbow', name: 'Obsidian Greatbow', file: 'obsidian_greatbow.png', slot: 'ranged', group: 'gear', rarity: 'legendary', atk: 86, def: 0, mag: 20, hp: 20, desc: '+86 ATK, +20 CRIT · Fires shadow-tipped arrows across castle battlements.' },
+      { id: 'elven_longbow', name: 'Elven Longbow', file: 'elven_longbow.png', slot: 'ranged', group: 'gear', rarity: 'epic', atk: 62, def: 0, mag: 14, hp: 10, desc: '+62 ATK, +14 CRIT · Moonwood bow strung with silver sinew.' },
+      { id: 'oak_shortbow', name: 'Oak Shortbow', file: 'oak_shortbow.png', slot: 'ranged', group: 'gear', rarity: 'uncommon', atk: 32, def: 0, mag: 6, hp: 0, desc: '+32 ATK · Lightweight hunting bow for forest scouts.' },
+      { id: 'obsidian_plate', name: 'Obsidian Plate', file: 'obsidian_plate.png', slot: 'armor', group: 'gear', rarity: 'legendary', atk: 8, def: 88, mag: 10, hp: 180, desc: '+88 DEF, +180 Max HP · Runed basalt breastplate forged against dragonfire.' },
+      { id: 'iron_breastplate', name: 'Iron Breastplate', file: 'iron_breastplate.png', slot: 'armor', group: 'gear', rarity: 'rare', atk: 0, def: 46, mag: 0, hp: 90, desc: '+46 DEF, +90 Max HP · Heavy riveted iron chestplate.' },
+      { id: 'leather_jerkin', name: 'Leather Jerkin', file: 'leather_jerkin.png', slot: 'armor', group: 'gear', rarity: 'common', atk: 2, def: 20, mag: 4, hp: 30, desc: '+20 DEF, +30 Max HP · Boiled leather armor favored by rogues.' },
+      { id: 'greater_health_potion', name: 'Greater Health Potion', file: 'greater_health_potion.png', slot: 'potion', group: 'consumables', rarity: 'epic', healHp: 240, desc: 'Restores +240 HP immediately with a warm crimson draught.' },
+      { id: 'minor_health_potion', name: 'Minor Health Potion', file: 'minor_health_potion.png', slot: 'potion', group: 'consumables', rarity: 'uncommon', healHp: 110, desc: 'Restores +110 HP · Standard alchemist field vial.' },
+      { id: 'mana_potion', name: 'Arcane Mana Potion', file: 'mana_potion.png', slot: 'potion', group: 'consumables', rarity: 'rare', healMp: 160, desc: 'Restores +160 MP · Condensed sapphire ether.' },
+      { id: 'ruby_ring', name: 'Crimson Ruby Ring', file: 'ruby_ring.png', slot: 'ring', group: 'magic', rarity: 'epic', atk: 22, def: 12, mag: 28, hp: 60, desc: '+22 ATK, +28 CRIT · Blood-ruby signet amplifying arcane fury.' },
+      { id: 'silver_signet', name: 'Silver Signet', file: 'silver_signet.png', slot: 'ring', group: 'magic', rarity: 'rare', atk: 8, def: 14, mag: 16, hp: 35, desc: '+14 DEF, +16 CRIT · Ward-etched silver ring.' },
+      { id: 'copper_band', name: 'Copper Band', file: 'copper_band.png', slot: 'ring', group: 'magic', rarity: 'common', atk: 4, def: 5, mag: 6, hp: 10, desc: '+5 DEF, +6 CRIT · Simple enchanted band.' },
+      { id: 'spell_meteor', name: 'Tome: Meteor Storm', file: 'spell_meteor.png', slot: 'spell', group: 'magic', rarity: 'legendary', atk: 30, def: 0, mag: 68, hp: 0, desc: '+68 Spell Power · Summons molten obsidian meteors over an area.' },
+      { id: 'spell_fireball', name: 'Scroll: Pyre Fireball', file: 'spell_fireball.png', slot: 'spell', group: 'magic', rarity: 'rare', atk: 12, def: 0, mag: 36, hp: 0, desc: '+36 Spell Power · Classic explosive flame invocation.' },
+      { id: 'spell_frostbolt', name: 'Scroll: Frostbolt', file: 'spell_frostbolt.png', slot: 'spell', group: 'magic', rarity: 'uncommon', atk: 6, def: 8, mag: 24, hp: 0, desc: '+24 Spell Power · Chills enemies and slows attack speed.' },
+      { id: 'gold_ore', name: 'Raw Gold Ore', file: 'gold_ore.png', slot: 'material', group: 'magic', rarity: 'rare', desc: 'Crafting material · Smelt into gilded trims and legendary hilt inlays.' },
+      { id: 'iron_ore', name: 'Iron Ore Vein', file: 'iron_ore.png', slot: 'material', group: 'magic', rarity: 'uncommon', desc: 'Crafting material · Essential forge ore for weapons and heavy plate.' },
+      { id: 'copper_ore', name: 'Copper Ore', file: 'copper_ore.png', slot: 'material', group: 'magic', rarity: 'common', desc: 'Crafting material · Used for basic tinkers and alchemy vessels.' },
+      { id: 'roasted_meat', name: 'Spiced Roasted Meat', file: 'roasted_meat.png', slot: 'food', group: 'consumables', rarity: 'rare', atk: 10, def: 5, mag: 0, hp: 80, healHp: 90, desc: 'Ration slot: +90 HP & +80 Max HP well-fed buff.' },
+      { id: 'cheese_wheel', name: 'Aged Tavern Cheese', file: 'cheese_wheel.png', slot: 'food', group: 'consumables', rarity: 'uncommon', atk: 0, def: 10, mag: 0, hp: 45, healHp: 60, desc: 'Ration slot: +60 HP & +10 DEF stamina buff.' },
+      { id: 'baked_bread', name: 'Hearthstone Bread', file: 'baked_bread.png', slot: 'food', group: 'consumables', rarity: 'common', atk: 0, def: 4, mag: 0, hp: 20, healHp: 40, desc: 'Ration slot: +40 HP & modest travel vigor.' }
+    ];
+
+    let viewMode = 'framed';
+    let activeCat = 'all';
+    let selectedId = 'obsidian_greatsword';
+    let equipped = { melee: 'knight_broadsword', armor: 'iron_breastplate', ranged: null, ring: 'silver_signet', spell: 'spell_fireball', food: null };
+    let hp = 420;
+    let mp = 180;
+
+    function imgSrc(file) {
+      return `./assets/${viewMode === 'framed' ? 'framed' : 'icons'}/${file}`;
+    }
+
+    function calcStats() {
+      let atk = 25, def = 10, mag = 10, bonusHp = 0;
+      for (const id of Object.values(equipped)) {
+        if (!id) continue;
+        const item = ITEMS.find((x) => x.id === id);
+        if (!item) continue;
+        atk += item.atk || 0;
+        def += item.def || 0;
+        mag += item.mag || 0;
+        bonusHp += item.hp || 0;
+      }
+      const maxHp = 500 + bonusHp;
+      const maxMp = 280 + Math.round(mag * 1.5);
+      hp = Math.min(hp, maxHp);
+      mp = Math.min(mp, maxMp);
+      document.getElementById('stat-atk').textContent = atk;
+      document.getElementById('stat-def').textContent = def;
+      document.getElementById('stat-mag').textContent = mag;
+      document.getElementById('stat-hp').textContent = `+${bonusHp}`;
+      document.getElementById('hp-text').textContent = `${hp} / ${maxHp}`;
+      document.getElementById('mp-text').textContent = `${mp} / ${maxMp}`;
+      document.getElementById('hp-bar').style.width = `${Math.max(4, Math.round((hp / maxHp) * 100))}%`;
+      document.getElementById('mp-bar').style.width = `${Math.max(4, Math.round((mp / maxMp) * 100))}%`;
+    }
+
+    function renderPaperdoll() {
+      document.querySelectorAll('.equip-slot').forEach((el) => {
+        const slot = el.dataset.slot;
+        const itemId = equipped[slot];
+        const label = slot.charAt(0).toUpperCase() + slot.slice(1);
+        el.className = 'equip-slot';
+        if (itemId) {
+          const item = ITEMS.find((x) => x.id === itemId);
+          if (item) {
+            el.classList.add('filled', `r-${item.rarity}`);
+            el.innerHTML = `<img src="${imgSrc(item.file)}" alt="${item.name}" /><span>${label}</span>`;
+            return;
+          }
+        }
+        el.innerHTML = `<span>${label}</span>`;
+      });
+    }
+
+    function renderInspector() {
+      const item = ITEMS.find((x) => x.id === selectedId) || ITEMS[0];
+      document.getElementById('insp-img').src = imgSrc(item.file);
+      const rEl = document.getElementById('insp-rarity');
+      rEl.className = `rarity-tag t-${item.rarity}`;
+      rEl.textContent = `${item.rarity} · ${item.slot}`;
+      document.getElementById('insp-name').textContent = item.name;
+      document.getElementById('insp-desc').textContent = item.desc;
+
+      const act = document.getElementById('insp-action');
+      if (item.slot === 'potion') {
+        act.textContent = 'Drink Potion';
+        act.disabled = false;
+      } else if (item.slot === 'material') {
+        act.textContent = 'Crafting Ore';
+        act.disabled = true;
+      } else {
+        const isEq = equipped[item.slot] === item.id;
+        act.textContent = isEq ? 'Unequip Item' : item.slot === 'food' ? 'Equip & Eat Ration' : 'Equip Item';
+        act.disabled = false;
+      }
+    }
+
+    function renderBag() {
+      const grid = document.getElementById('inv-grid');
+      const eqSet = new Set(Object.values(equipped).filter(Boolean));
+      const list = activeCat === 'all' ? ITEMS : ITEMS.filter((x) => x.group === activeCat);
+      grid.innerHTML = '';
+      for (const item of list) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `inv-slot r-${item.rarity}` + (item.id === selectedId ? ' selected' : '') + (eqSet.has(item.id) ? ' equipped-badge' : '');
+        btn.title = `${item.name} (${item.rarity})`;
+        btn.innerHTML = `<img src="${imgSrc(item.file)}" alt="${item.name}" />`;
+        btn.onclick = () => {
+          selectedId = item.id;
+          renderBag();
+          renderInspector();
+        };
+        btn.ondblclick = () => useOrEquip(item);
+        grid.appendChild(btn);
+      }
+    }
+
+    function useOrEquip(item) {
+      const toast = document.getElementById('combat-toast');
+      if (item.slot === 'potion') {
+        if (item.healHp) hp += item.healHp;
+        if (item.healMp) mp += item.healMp;
+        toast.textContent = `Consumed ${item.name}! Bars restored.`;
+      } else if (item.slot === 'material') {
+        toast.textContent = `${item.name} is a smithing / alchemy reagent in the full pack.`;
+      } else {
+        if (equipped[item.slot] === item.id) {
+          equipped[item.slot] = null;
+          toast.textContent = `Unequipped ${item.name}.`;
+        } else {
+          equipped[item.slot] = item.id;
+          if (item.healHp) hp += item.healHp;
+          toast.textContent = `Equipped ${item.name} into ${item.slot} slot.`;
+        }
+      }
+      calcStats();
+      renderPaperdoll();
+      renderBag();
+      renderInspector();
+    }
+
+    document.getElementById('insp-action').onclick = () => {
+      const item = ITEMS.find((x) => x.id === selectedId);
+      if (item) useOrEquip(item);
+    };
+
+    document.querySelectorAll('.equip-slot').forEach((el) => {
+      el.onclick = () => {
+        const slot = el.dataset.slot;
+        if (equipped[slot]) {
+          selectedId = equipped[slot];
+          equipped[slot] = null;
+          document.getElementById('combat-toast').textContent = `Unequipped ${slot} slot.`;
+          calcStats();
+          renderPaperdoll();
+          renderBag();
+          renderInspector();
+        }
+      };
+    });
+
+    document.getElementById('mode-framed').onclick = () => {
+      viewMode = 'framed';
+      document.getElementById('mode-framed').classList.add('active');
+      document.getElementById('mode-raw').classList.remove('active');
+      renderPaperdoll();
+      renderBag();
+      renderInspector();
+    };
+    document.getElementById('mode-raw').onclick = () => {
+      viewMode = 'raw';
+      document.getElementById('mode-raw').classList.add('active');
+      document.getElementById('mode-framed').classList.remove('active');
+      renderPaperdoll();
+      renderBag();
+      renderInspector();
+    };
+
+    document.querySelectorAll('.inv-filters button').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('.inv-filters button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cat;
+        renderBag();
+      };
+    });
+
+    document.getElementById('btn-damage').onclick = () => {
+      hp = Math.max(40, hp - 160);
+      calcStats();
+      document.getElementById('combat-toast').textContent = 'Boss struck for 160 damage! Drink a Health Potion in your bag.';
+    };
+
+    document.getElementById('btn-cast').onclick = () => {
+      mp = Math.max(10, mp - 90);
+      calcStats();
+      document.getElementById('combat-toast').textContent = 'Spell cast (-90 MP)! Drink an Arcane Mana Potion to recharge.';
+    };
+
+    calcStats();
+    renderPaperdoll();
+    renderBag();
+    renderInspector();
+  </script>
+</body>
+</html>
